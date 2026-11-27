@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <rect width="1200" height="750" fill="#0B1120"/>
+  <rect x="64" y="64" width="1072" height="622" rx="18" fill="#0F172A" stroke="#1E293B" stroke-width="2"/>
+  <rect x="64" y="64" width="1072" height="52" rx="18" fill="#1E293B"/>
+  <text x="110" y="96" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="16">zsh — envguard check --strict</text>
+  <text x="108" y="182" fill="#818CF8" font-family="ui-monospace, monospace" font-size="22">$ npx envguard check --ci</text>
+  <text x="108" y="238" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="19">Scanning 148 TypeScript modules for process.env contracts...</text>
+  <text x="108" y="294" fill="#34D399" font-family="ui-monospace, monospace" font-size="20">PASS  DATABASE_URL (required, postgresql://)</text>
+  <text x="108" y="336" fill="#34D399" font-family="ui-monospace, monospace" font-size="20">PASS  GEMINI_API_KEY (server-only, non-empty)</text>
+  <text x="108" y="378" fill="#34D399" font-family="ui-monospace, monospace" font-size="20">PASS  APP_URL (https:// validated)</text>
+  <text x="108" y="420" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="20">WARN  STRIPE_WEBHOOK_SECRET missing in .env.example (app/api/stripe/route.ts:14)</text>
+  <rect x="108" y="484" width="984" height="128" rx="12" fill="#111827" stroke="#334155"/>
+  <text x="140" y="534" fill="#F8FAFC" font-family="ui-monospace, monospace" font-size="20">Completed in 118ms · 0 runtime dependencies · 1 contract warning</text>
+  <text x="140" y="576" fill="#818CF8" font-family="ui-monospace, monospace" font-size="18">Hint: Run `envguard sync` to update .env.example safely</text>
+</svg>

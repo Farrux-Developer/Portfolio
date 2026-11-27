@@ -1,0 +1,34 @@
+---
+title: "Zero-Layout-Shift Architecture in the Next.js App Router"
+date: "2026-09-18"
+category: "Architecture"
+summary: "How moving auth checks, cart state, and font metrics to Server Components eliminated 400ms of client hydration flicker across production apps."
+---
+
+Every millisecond spent waiting for client-side JavaScript to re-layout a page costs user trust. When a header badge jumps from zero to three items after hydration, or a headline shifts height because a webfont swapped late, visitors feel the interface stutter before reading a single sentence.
+
+## 1. Keep State Boundaries at the Edge
+
+Instead of shipping a giant `<ClientProvider>` around your entire tree, push dynamic reads to Server Components and pass resolved primitives down to tiny interactive islands.
+
+```tsx
+// app/layout.tsx — resolved before first byte
+import { cookies } from 'next/headers';
+
+export default async function Layout({ children }: { children: React.ReactNode }) {
+  const cookieStore = await cookies();
+  const initialCount = Number(cookieStore.get('items')?.value ?? 0);
+
+  return <Shell initialCount={initialCount}>{children}</Shell>;
+}
+```
+
+By hydrating the exact count in HTML on the initial response, Cumulative Layout Shift (CLS) stays locked at `0.00`.
+
+## 2. Reserve Exact Geometry for Media
+
+Whether rendering case-study diagrams or product previews, always bind explicit `width` and `height` ratios (`aspect-[16/10]`) alongside `next/font` CSS variables. Never allow async content to push below-the-fold sections downward.
+
+## 3. Measure What Ships to the Browser
+
+Inspecting `.next/static/chunks` during code review catches accidental `'use client'` imports early. A clean rule of thumb: if a component only formats data and renders markup, it belongs on the server.

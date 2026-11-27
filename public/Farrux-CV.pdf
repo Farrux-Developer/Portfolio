@@ -1,0 +1,51 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+5 0 obj << /Length 1355 >>
+stream
+BT
+/F1 11 Tf
+50 750 Td
+16 TL
+(Farrux - Full-Stack Developer) Tj
+T* (GitHub: https://github.com/Farrux-Developer | Email: hello@farrux.dev) Tj
+T* (Location: Tashkent / Remote [EDIT ME]) Tj
+T* () Tj
+T* (SUMMARY) Tj
+T* (Full-stack developer specializing in TypeScript, React 19, Next.js App Router,) Tj
+T* (and PostgreSQL. Focused on sub-second performance, accessible UIs, and) Tj
+T* (maintainable type-safe architectures.) Tj
+T* () Tj
+T* (CORE STACK) Tj
+T* (TypeScript, React 19, Next.js, Node.js, PostgreSQL, Tailwind CSS, Zod, Prisma) Tj
+T* () Tj
+T* (SELECTED EXPERIENCE) Tj
+T* (Senior Full-Stack Developer - FinStack Labs [EDIT ME] \(2024 - Present\)) Tj
+T* (- Built Next.js customer portal serving 45k+ monthly users at 98 Lighthouse score.) Tj
+T* (- Cut PostgreSQL reporting p95 latency from 920ms to 64ms.) Tj
+T* () Tj
+T* (Full-Stack Engineer - CloudPulse Studio [EDIT ME] \(2022 - 2024\)) Tj
+T* (- Led React Server Components migration, shrinking client JS bundle by 47%.) Tj
+T* (- Built idempotent Stripe webhook billing microservice \($1.2M+ ARR\).) Tj
+T* () Tj
+T* (SELECTED PROJECTS) Tj
+T* (- PulseBoard: Edge deployment & latency console \(-64% incident triage time\).) Tj
+T* (- FlowCraft: Schema-driven workflow & form compiler \(14d -> 45m iteration\).) Tj
+T* (- EnvGuard: Zero-dependency CI environment contract linter \(120ms runs\).) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+1717
+%%EOF
