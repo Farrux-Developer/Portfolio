@@ -1,91 +1,99 @@
+'use client';
+
 import Link from 'next/link';
-import { Github, Linkedin, Mail, Send } from 'lucide-react';
+import { ArrowRight, Github, Mail, Send, Youtube } from 'lucide-react';
 import { siteConfig } from '@/config';
+import { useLanguage } from '@/components/language-provider';
+import { Button } from '@/components/ui/button';
 
 export function Footer() {
+  const { t } = useLanguage();
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-slate-200 bg-slate-50 dark:border-slate-800/90 dark:bg-[#0F172A]">
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-12 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
-        <div className="space-y-2">
-          <Link
-            href="/"
-            className="font-display text-lg font-bold tracking-tight text-slate-950 dark:text-[#F8FAFC]"
-          >
-            {siteConfig.brandMark}
-          </Link>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
-            Full-Stack Developer · {siteConfig.location}
+    <footer className="border-t border-slate-200/80 bg-white dark:border-slate-800/80 dark:bg-[#0F172A]">
+      {/* Conversion CTA Panel */}
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="rounded-2xl border border-slate-800 bg-[#0F172A] px-6 py-12 text-center text-[#F8FAFC] sm:px-12 sm:py-16 dark:bg-slate-900/60">
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-indigo-400">
+            {t.footer.kicker}
           </p>
-        </div>
-
-        <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-6 text-sm">
-          <Link
-            href="/projects"
-            className="text-slate-600 transition-colors hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
-          >
-            Projects
-          </Link>
-          <Link
-            href="/about"
-            className="text-slate-600 transition-colors hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
-          >
-            About
-          </Link>
-          <Link
-            href="/blog"
-            className="text-slate-600 transition-colors hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
-          >
-            Blog
-          </Link>
-          <Link
-            href="/contact"
-            className="text-slate-600 transition-colors hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
-          >
-            Contact
-          </Link>
-        </nav>
-
-        <div className="flex items-center gap-3">
-          <a
-            href={siteConfig.socials.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Farrux on GitHub"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:border-indigo-500/40 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400 dark:hover:text-white"
-          >
-            <Github className="h-4 w-4" aria-hidden="true" />
-          </a>
-          <a
-            href={siteConfig.socials.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Farrux on LinkedIn"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:border-indigo-500/40 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400 dark:hover:text-white"
-          >
-            <Linkedin className="h-4 w-4" aria-hidden="true" />
-          </a>
-          <a
-            href={siteConfig.socials.telegram}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Farrux on Telegram"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:border-indigo-500/40 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400 dark:hover:text-white"
-          >
-            <Send className="h-4 w-4" aria-hidden="true" />
-          </a>
-          <a
-            href={siteConfig.socials.email}
-            aria-label="Email Farrux"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:border-indigo-500/40 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400 dark:hover:text-white"
-          >
-            <Mail className="h-4 w-4" aria-hidden="true" />
-          </a>
+          <h2 className="mx-auto mt-4 max-w-2xl text-balance font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+            {t.footer.headingBefore}
+            <span className="bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] bg-clip-text text-transparent">
+              {t.footer.headingGradient}
+            </span>
+          </h2>
+          <p className="mx-auto mt-4 max-w-[60ch] text-sm leading-relaxed text-slate-300 sm:text-base">
+            {t.footer.body}
+          </p>
+          <div className="mt-8 flex justify-center">
+            <Button asChild size="lg">
+              <Link href="/contact">
+                <span>{t.footer.cta}</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </Button>
+          </div>
         </div>
       </div>
-      <div className="border-t border-slate-200/70 py-5 text-center text-xs text-slate-500 dark:border-slate-800/70 dark:text-slate-500">
-        © {year} {siteConfig.name}. Built with Next.js, TypeScript, and Tailwind CSS.
+
+      {/* Bottom Bar */}
+      <div className="border-t border-slate-200/80 dark:border-slate-800/80">
+        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+          <div>
+            <Link
+              href="/"
+              className="font-display text-base font-bold tracking-wider text-slate-900 dark:text-[#F8FAFC]"
+            >
+              {siteConfig.brandMark}
+            </Link>
+            <p className="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
+              {t.footer.roleLine} · {siteConfig.location}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-5 text-sm">
+            <a
+              href={siteConfig.socials.telegram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-slate-600 transition-colors hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400"
+            >
+              <Send className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Telegram</span>
+            </a>
+            <a
+              href={siteConfig.socials.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-slate-600 transition-colors hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400"
+            >
+              <Github className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>GitHub</span>
+            </a>
+            <a
+              href={siteConfig.socials.youtube}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-slate-600 transition-colors hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400"
+            >
+              <Youtube className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>YouTube</span>
+            </a>
+            <a
+              href={siteConfig.socials.email}
+              className="inline-flex items-center gap-1.5 text-slate-600 transition-colors hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400"
+            >
+              <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Email</span>
+            </a>
+          </div>
+
+          <p className="font-mono text-xs text-slate-500 dark:text-slate-400">
+            © {year} {siteConfig.name}. {t.footer.rights}
+          </p>
+        </div>
       </div>
     </footer>
   );

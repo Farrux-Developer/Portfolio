@@ -1,30 +1,60 @@
 import type { Metadata } from 'next';
 import { siteConfig } from '@/config';
-import { ProjectsGrid } from '@/components/projects-grid';
+import { ProjectsCatalogView } from '@/components/localized-pages';
 
 export const metadata: Metadata = {
   title: 'Projects',
   description:
-    'Selected full-stack platforms, frontend workflow engines, and open-source developer tools built by Farrux.',
+    'Selected full-stack platforms, frontend architecture systems, and developer tools by Farrux — featuring UMOMAX, KINORA, RepoAudit, and Play-Learn.',
+  alternates: {
+    canonical: '/projects',
+  },
+  openGraph: {
+    title: `Projects · ${siteConfig.name}`,
+    description:
+      'Explore production case studies including UMOMAX, KINORA, RepoAudit, and Play-Learn.',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `Projects · ${siteConfig.name}`,
+    description:
+      'Production case studies including UMOMAX, KINORA, RepoAudit, and Play-Learn by Farrux.',
+  },
 };
 
 export default function ProjectsPage() {
-  return (
-    <section className="py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <header className="max-w-2xl">
-          <h1 className="text-balance font-display text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl dark:text-[#F8FAFC]">
-            Projects & Case Studies
-          </h1>
-          <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
-            Filter by architecture layer to inspect problem statements, trade-offs, and production metrics.
-          </p>
-        </header>
+  const baseUrl = siteConfig.siteUrl.replace(/\/$/, '');
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: `Projects · ${siteConfig.name}`,
+      url: `${baseUrl}/projects`,
+      hasPart: siteConfig.projects.map((p) => ({
+        '@type': 'SoftwareSourceCode',
+        name: p.title,
+        url: `${baseUrl}/projects/${p.slug}`,
+        codeRepository: p.githubUrl,
+      })),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: baseUrl },
+        { '@type': 'ListItem', position: 2, name: 'Projects', item: `${baseUrl}/projects` },
+      ],
+    },
+  ];
 
-        <div className="mt-10">
-          <ProjectsGrid projects={siteConfig.projects} />
-        </div>
-      </div>
-    </section>
+  return (
+    <>
+      <ProjectsCatalogView projects={siteConfig.projects} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+    </>
   );
 }

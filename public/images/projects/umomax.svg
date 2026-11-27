@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <rect width="1200" height="750" fill="#FAFAFA"/>
+  <defs>
+    <pattern id="g1" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#09090B" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="url(#g1)"/>
+  <rect x="64" y="48" width="1072" height="64" rx="14" fill="#FFFFFF" stroke="#E4E4E7"/>
+  <text x="96" y="88" fill="#09090B" font-family="ui-sans-serif, sans-serif" font-size="22" font-weight="700" letter-spacing="2">UMOMAX</text>
+  <rect x="920" y="64" width="184" height="32" rx="8" fill="#09090B"/>
+  <text x="1012" y="85" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="13">UZ · RU · EN</text>
+  <text x="96" y="218" fill="#09090B" font-family="Georgia, serif" font-style="italic" font-size="68" font-weight="700">Architectural</text>
+  <text x="96" y="294" fill="#09090B" font-family="ui-sans-serif, sans-serif" font-size="68" font-weight="700" letter-spacing="-2">Luxury Living</text>
+  <rect x="96" y="340" width="460" height="20" rx="4" fill="#E4E4E7"/>
+  <rect x="96" y="376" width="380" height="20" rx="4" fill="#E4E4E7"/>
+  <rect x="96" y="436" width="210" height="52" rx="12" fill="#09090B"/>
+  <text x="201" y="468" text-anchor="middle" fill="#FFFFFF" font-family="ui-sans-serif, sans-serif" font-size="16" font-weight="600">Explore Residences</text>
+  <rect x="660" y="156" width="476" height="520" rx="24" fill="#09090B"/>
+  <rect x="696" y="196" width="404" height="280" rx="16" fill="#18181B" stroke="#27272A"/>
+  <path d="M740 430 L840 280 L940 360 L1030 240 L1070 430 Z" fill="#27272A"/>
+  <text x="696" y="530" fill="#FFFFFF" font-family="ui-sans-serif, sans-serif" font-size="24" font-weight="600">GSAP + Lenis 60 FPS</text>
+  <text x="696" y="566" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="16">react-i18next · MUI Theme · ScrollTrigger</text>
+  <rect x="696" y="606" width="160" height="36" rx="8" fill="#FFFFFF"/>
+  <text x="776" y="629" text-anchor="middle" fill="#09090B" font-family="ui-sans-serif, sans-serif" font-size="14" font-weight="600">Case Preview</text>
+</svg>

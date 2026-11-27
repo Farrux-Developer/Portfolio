@@ -5,9 +5,14 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { AlertCircle, CheckCircle2, Loader2, Send } from 'lucide-react';
 import { contactSchema, type ContactFormValues } from '@/lib/portfolio';
-import { siteConfig } from '@/config';
+import { useLanguage } from '@/components/language-provider';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
 
-export function ContactForm() {
+export function ContactForm({ initialSpec = '' }: { initialSpec?: string }) {
+  const { t } = useLanguage();
   const [serverState, setServerState] = React.useState<{
     status: 'idle' | 'success' | 'error';
     message?: string;
@@ -24,7 +29,7 @@ export function ContactForm() {
     defaultValues: {
       name: '',
       email: '',
-      message: '',
+      message: initialSpec,
     },
   });
 
@@ -41,22 +46,20 @@ export function ContactForm() {
       if (!response.ok || !data.ok) {
         setServerState({
           status: 'error',
-          message:
-            data.message ||
-            `Could not send message right now. You can email me directly at ${siteConfig.email}.`,
+          message: data.message || t.contactPage.errorFallback,
         });
         return;
       }
 
       setServerState({
         status: 'success',
-        message: `Thanks, ${values.name}. Your note is in — ${siteConfig.contact.responsePromise}`,
+        message: `${t.contactPage.successPrefix}, ${values.name}. ${t.contactPage.responsePromise}`,
       });
-      reset();
+      reset({ name: '', email: '', message: '' });
     } catch {
       setServerState({
         status: 'error',
-        message: `Network error while sending. Please email me directly at ${siteConfig.email}.`,
+        message: t.contactPage.errorFallback,
       });
     }
   };
@@ -68,21 +71,16 @@ export function ContactForm() {
       className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-slate-900/60"
     >
       <div>
-        <label
-          htmlFor="contact-name"
-          className="block text-sm font-medium text-slate-900 dark:text-slate-100"
-        >
-          Name
-        </label>
-        <input
+        <Label htmlFor="contact-name">{t.contactPage.nameLabel}</Label>
+        <Input
           id="contact-name"
           type="text"
           autoComplete="name"
-          placeholder="Elena Rostova"
+          placeholder={t.contactPage.namePlaceholder}
           aria-invalid={Boolean(errors.name)}
           aria-describedby={errors.name ? 'contact-name-error' : undefined}
           {...register('name')}
-          className="mt-2 block w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-950 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 dark:border-slate-700 dark:bg-slate-950/70 dark:text-slate-100 dark:placeholder:text-slate-500"
+          className="mt-2"
         />
         {errors.name && (
           <p
@@ -97,21 +95,16 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label
-          htmlFor="contact-email"
-          className="block text-sm font-medium text-slate-900 dark:text-slate-100"
-        >
-          Email
-        </label>
-        <input
+        <Label htmlFor="contact-email">{t.contactPage.emailLabel}</Label>
+        <Input
           id="contact-email"
           type="email"
           autoComplete="email"
-          placeholder="elena@company.com"
+          placeholder={t.contactPage.emailPlaceholder}
           aria-invalid={Boolean(errors.email)}
           aria-describedby={errors.email ? 'contact-email-error' : undefined}
           {...register('email')}
-          className="mt-2 block w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-950 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 dark:border-slate-700 dark:bg-slate-950/70 dark:text-slate-100 dark:placeholder:text-slate-500"
+          className="mt-2"
         />
         {errors.email && (
           <p
@@ -126,20 +119,15 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label
-          htmlFor="contact-message"
-          className="block text-sm font-medium text-slate-900 dark:text-slate-100"
-        >
-          Message
-        </label>
-        <textarea
+        <Label htmlFor="contact-message">{t.contactPage.messageLabel}</Label>
+        <Textarea
           id="contact-message"
           rows={5}
-          placeholder="Tell me about your team, project scope, or role..."
+          placeholder={t.contactPage.messagePlaceholder}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? 'contact-message-error' : undefined}
           {...register('message')}
-          className="mt-2 block w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-950 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 dark:border-slate-700 dark:bg-slate-950/70 dark:text-slate-100 dark:placeholder:text-slate-500"
+          className="mt-2"
         />
         {errors.message && (
           <p
@@ -174,26 +162,22 @@ export function ContactForm() {
       )}
 
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#4F46E5] px-6 py-3 text-sm font-semibold text-white transition-all duration-150 hover:bg-indigo-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-60"
-        >
+        <Button type="submit" size="lg" disabled={isSubmitting}>
           {isSubmitting ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-              Sending...
+              {t.contactPage.sending}
             </>
           ) : (
             <>
               <Send className="h-4 w-4" aria-hidden="true" />
-              Send Message
+              {t.contactPage.submit}
             </>
           )}
-        </button>
+        </Button>
 
         <p className="text-xs text-slate-500 dark:text-slate-400">
-          {siteConfig.contact.responsePromise}
+          {t.contactPage.responsePromise}
         </p>
       </div>
     </form>

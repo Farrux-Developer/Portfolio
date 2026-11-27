@@ -6,11 +6,19 @@
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-code), ui-monospace, SFMono-Regular, monospace;
+}
 
-  --color-canvas-dark: #0F172A;
-  --color-ink-dark: #F8FAFC;
-  --color-accent: #4F46E5;
-  --color-accent-secondary: #7C3AED;
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+
+.animate-marquee {
+  animation: marquee var(--duration, 34s) linear infinite;
 }
 
 @layer base {
@@ -26,27 +34,27 @@
 
   body {
     font-family: var(--font-sans);
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
+    text-wrap: balance;
   }
 }
 
-.bg-blueprint-grid {
+.bg-swiss-grid {
   background-image:
-    linear-gradient(to right, rgb(148 163 184 / 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(148 163 184 / 0.04) 1px, transparent 1px);
-  background-size: 40px 40px;
+    linear-gradient(to right, rgb(15 23 42 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(15 23 42 / 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-.bg-dot-grid {
-  background-image: radial-gradient(rgb(148 163 184 / 0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-.dark .bg-dot-grid {
-  background-image: radial-gradient(rgb(248 250 252 / 0.04) 1px, transparent 1px);
+.dark .bg-swiss-grid {
+  background-image:
+    linear-gradient(to right, rgb(248 250 252 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(248 250 252 / 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
 }

@@ -1,15 +1,22 @@
-# Farrux — Developer Portfolio
+# Farrux — Full-Stack Developer Portfolio
 
-Production-ready personal portfolio built with **Next.js App Router**, **React 19**, **TypeScript (strict mode)**, **Tailwind CSS v4**, and **Framer Motion (`motion`)**.
+Production-ready personal portfolio built with **Next.js App Router**, **React 19**, **TypeScript (strict mode)**, **Tailwind CSS v4**, **Framer Motion (`motion`)**, **shadcn/ui**, **Magic UI**, **Aceternity UI**, **next-themes** (dark default `#0F172A`), and **React Hook Form + Zod**.
 
-## Content Editing
+## Featured Repositories
 
-All portfolio copy, projects, skills, work history, testimonials, and social links live in a single typed file:
+- **UMOMAX** — Multilingual commercial showcase (`React`, `GSAP`, `Lenis`, `i18next`)
+- **KINORA** — Full-stack cinema discovery engine (`Next.js`, `PostgreSQL`, `Prisma`, `NextAuth`, `Three.js`, `Zod`)
+- **RepoAudit** — AI-assisted repository architecture auditor (`TypeScript`, `Next.js`, `Gemini API`)
+- **Play-Learn** — Offline-capable EdTech workspace (`Next.js`, `Three.js`, `Rough.js`, `IndexedDB`, `Vitest`, `axe-core`)
 
-- `config/index.ts` — Search for `[EDIT ME]` markers to swap in your real repositories, metrics, bio, and contact details.
-- `content/blog/*.mdx` — Add or edit Markdown/MDX engineering articles.
+## Content Editing (`[EDIT ME]` Markers)
+
+All copy, projects, case studies, skills, experience, testimonials, and social links live in `config/index.ts` and `config/i18n.ts`:
+
+- Search for `[EDIT ME]` across `config/` to replace placeholder business KPIs, company names, endorsements, contact email, and CV/portrait assets.
+- `content/blog/*.mdx` — Engineering articles rendered statically via `react-markdown`.
 - `public/Farrux-CV.pdf` — Replace with your latest exported PDF resume.
-- `public/images/farrux-portrait.svg` — Replace with your portrait image and update `about.photoUrl` in `config/index.ts`.
+- `public/images/farrux-portrait.svg` — Replace with your real portrait photo and update `about.photoUrl`.
 
 ## Local Development
 
@@ -19,7 +26,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Run unit tests and checks:
+Run tests, linting, and production build checks:
 
 ```bash
 npx --yes tsx --test lib/portfolio.test.ts
@@ -29,8 +36,8 @@ npm run build
 
 ## 5-Step Vercel Deployment Checklist
 
-1. **Customize `config/index.ts`**: Replace every `[EDIT ME]` marker, verify `github.com/Farrux-Developer` project links, and place your real resume at `public/Farrux-CV.pdf`.
-2. **Push to GitHub**: Commit all changes to a clean repository (`git init && git add . && git commit -m "feat: portfolio launch"`).
-3. **Import in Vercel**: Connect the repository in Vercel (`Framework Preset: Next.js`, zero extra build config needed).
-4. **Configure Environment Variables**: Set `APP_URL` to your production domain (e.g. `https://farrux.dev`) so `sitemap.xml`, `robots.txt`, and OpenGraph tags resolve to your live URL.
-5. **Verify Live Lighthouse & Metadata**: Run a Lighthouse audit on your deployed Vercel URL and inspect `/sitemap.xml`, `/robots.txt`, and `/opengraph-image` in a social card validator.
+1. **Customize `config/index.ts` & `config/i18n.ts`**: Fill in every `[EDIT ME]` marker, confirm your LinkedIn/email links, and place your PDF resume at `public/Farrux-CV.pdf`.
+2. **Push to GitHub**: Commit your clean codebase (`git add . && git commit -m "feat: portfolio upgrade"`).
+3. **Import in Vercel**: Select your repository (`Framework Preset: Next.js` — zero extra build configuration required).
+4. **Configure `APP_URL`**: Add `APP_URL=https://your-domain.vercel.app` in Vercel Environment Variables so `sitemap.xml`, `robots.txt`, and OpenGraph tags resolve accurately.
+5. **Verify Live Lighthouse & Routes**: Audit `/` and `/projects/kinora` in Lighthouse and check `/sitemap.xml`, `/robots.txt`, and `/opengraph-image`.

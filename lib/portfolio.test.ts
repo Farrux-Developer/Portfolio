@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { siteConfig } from '../config';
+import { dictionaries, LOCALES } from '../config/i18n';
+import { calculateEstimate, formatUsd } from './calculator';
 import {
   filterProjects,
   getFeaturedProjects,
@@ -10,66 +12,85 @@ import {
   contactSchema,
 } from './portfolio';
 
-test('filterProjects returns all projects when filter is All', () => {
-  const result = filterProjects(siteConfig.projects, 'All');
-  assert.equal(result.length, siteConfig.projects.length);
+test('trilingual dictionaries contain all non-empty localized keys for uz, ru, us', () => {
+  assert.equal(LOCALES.length, 3);
+  for (const loc of ['uz', 'ru', 'us'] as const) {
+    const d = dictionaries[loc];
+    assert.ok(d.hero.titleBefore.length > 0);
+    assert.ok(d.hero.titleGradient.length > 0);
+    assert.equal(d.hero.roles.length, 3);
+    assert.ok(d.calculator.lockSpecCta.length > 0);
+    assert.ok(d.nav.projects.length > 0);
+  }
 });
 
-test('filterProjects filters accurately by category', () => {
-  const fullstack = filterProjects(siteConfig.projects, 'Full-stack');
-  assert.ok(fullstack.length >= 1);
-  assert.ok(fullstack.every((p) => p.category === 'Full-stack'));
+test('siteConfig contains exactly 4 projects with zero HabitTracker traces', () => {
+  assert.equal(siteConfig.projects.length, 4);
+  assert.deepEqual(
+    siteConfig.projects.map((p) => p.slug),
+    ['umomax', 'kinora', 'repoaudit', 'play-learn']
+  );
 
-  const tools = filterProjects(siteConfig.projects, 'Tools');
-  assert.ok(tools.length >= 1);
-  assert.ok(tools.every((p) => p.category === 'Tools'));
-});
+  const serialized = JSON.stringify(siteConfig).toLowerCase();
+  assert.equal(serialized.includes('habit'), false);
 
-test('getFeaturedProjects returns the top 3 featured projects', () => {
   const featured = getFeaturedProjects(siteConfig.projects, 3);
   assert.equal(featured.length, 3);
-  assert.ok(featured.every((p) => p.featured === true));
+  assert.deepEqual(
+    featured.map((p) => p.slug),
+    ['umomax', 'kinora', 'repoaudit']
+  );
 });
 
-test('getProjectBySlug locates existing project and returns undefined for unknown slug', () => {
-  const found = getProjectBySlug(siteConfig.projects, 'pulseboard-observability');
-  assert.ok(found);
-  assert.equal(found?.slug, 'pulseboard-observability');
-
-  const missing = getProjectBySlug(siteConfig.projects, 'non-existent-slug');
-  assert.equal(missing, undefined);
+test('filterProjects recalculates cleanly for All, Full-stack, Frontend, and Tools', () => {
+  assert.equal(filterProjects(siteConfig.projects, 'All').length, 4);
+  assert.equal(filterProjects(siteConfig.projects, 'Full-stack').length, 1);
+  assert.equal(filterProjects(siteConfig.projects, 'Frontend').length, 2);
+  const tools = filterProjects(siteConfig.projects, 'Tools');
+  assert.equal(tools.length, 1);
+  assert.equal(tools[0].slug, 'repoaudit');
 });
 
-test('getAdjacentProjects wraps around cleanly for first and last projects', () => {
-  const first = siteConfig.projects[0];
-  const last = siteConfig.projects[siteConfig.projects.length - 1];
+test('getProjectBySlug and getAdjacentProjects navigate cleanly', () => {
+  const kinora = getProjectBySlug(siteConfig.projects, 'kinora');
+  assert.ok(kinora);
+  assert.equal(kinora?.githubUrl, 'https://github.com/Farrux-Developer/Kinora');
 
-  const fromFirst = getAdjacentProjects(siteConfig.projects, first.slug);
-  assert.equal(fromFirst.previous?.slug, last.slug);
-  assert.equal(fromFirst.next?.slug, siteConfig.projects[1].slug);
-
-  const fromLast = getAdjacentProjects(siteConfig.projects, last.slug);
-  assert.equal(fromLast.next?.slug, first.slug);
+  const adj = getAdjacentProjects(siteConfig.projects, 'repoaudit');
+  assert.equal(adj.next?.slug, 'play-learn');
 });
 
-test('estimateReadingTimeMinutes calculates positive reading duration', () => {
-  assert.equal(estimateReadingTimeMinutes('short note'), 1);
-  const longText = Array.from({ length: 450 }, () => 'architecture').join(' ');
-  assert.equal(estimateReadingTimeMinutes(longText), 3);
-});
-
-test('contactSchema rejects invalid input and accepts valid messages', () => {
-  const invalid = contactSchema.safeParse({
-    name: 'A',
-    email: 'not-an-email',
-    message: 'hi',
+test('calculateEstimate computes accurate USD budget and timeline across tiers', () => {
+  const minimal = calculateEstimate({
+    solutionType: 'promo',
+    complexity: 'minimalist',
+    pageScale: 'landing',
+    addons: [],
   });
-  assert.equal(invalid.success, false);
+  assert.equal(minimal.totalUsd, 2500);
+  assert.equal(minimal.estimatedWeeks, 3);
+  assert.equal(minimal.workingDays, 15);
 
-  const valid = contactSchema.safeParse({
-    name: 'Elena Rostova',
-    email: 'elena@acme.dev',
-    message: 'We are hiring a Senior Full-Stack Engineer to lead our Next.js platform.',
+  const complexSaas = calculateEstimate({
+    solutionType: 'saas',
+    complexity: 'immersive',
+    pageScale: 'portal',
+    addons: ['i18n', 'seo', 'payments'],
   });
-  assert.equal(valid.success, true);
+  // (5800 + 3400) * 1.55 + (450 + 600 + 750) = 14260 + 1800 = 16060
+  assert.equal(complexSaas.totalUsd, 16060);
+  assert.equal(formatUsd(complexSaas.totalUsd), '$16,060');
+  assert.ok(complexSaas.estimatedWeeks >= 12);
+});
+
+test('estimateReadingTimeMinutes and contactSchema validate properly', () => {
+  assert.equal(estimateReadingTimeMinutes('one two three'), 1);
+  const bad = contactSchema.safeParse({ name: 'A', email: 'bad', message: 'short' });
+  assert.equal(bad.success, false);
+  const good = contactSchema.safeParse({
+    name: 'Farrux Partner',
+    email: 'partner@company.com',
+    message: 'Looking to collaborate on a Next.js + PostgreSQL architecture.',
+  });
+  assert.equal(good.success, true);
 });

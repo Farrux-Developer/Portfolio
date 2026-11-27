@@ -2,10 +2,13 @@
 
 import * as React from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { siteConfig } from '@/config';
+import { siteConfig, pickLocale } from '@/config';
+import { useLanguage } from '@/components/language-provider';
 import { Reveal } from '@/components/motion-primitives';
+import { GlowCard } from '@/components/aceternity/glow-card';
 
 export function ExperienceTimeline() {
+  const { locale, t } = useLanguage();
   const containerRef = React.useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
@@ -19,57 +22,54 @@ export function ExperienceTimeline() {
   return (
     <section
       aria-labelledby="experience-heading"
-      className="border-t border-slate-200/70 py-24 lg:py-32 dark:border-slate-800/70"
+      className="border-t border-slate-200/80 bg-white py-24 lg:py-32 dark:border-slate-800/80 dark:bg-[#0F172A]"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="max-w-2xl">
             <h2
               id="experience-heading"
-              className="text-balance font-display text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl dark:text-[#F8FAFC]"
+              className="text-balance font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-[#F8FAFC]"
             >
-              Experience
+              {t.experience.heading}
             </h2>
-            <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
-              Measurable delivery across full-stack platforms, billing pipelines, and frontend architecture.
+            <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+              {t.experience.subheading}
             </p>
           </div>
         </Reveal>
 
         <div ref={containerRef} className="relative mt-14 pl-8 sm:pl-10">
-          {/* Background track */}
           <div
             aria-hidden="true"
             className="absolute bottom-2 left-3 top-2 w-px bg-slate-200 dark:bg-slate-800"
           />
 
-          {/* Scroll-animated progress line */}
           <motion.div
             aria-hidden="true"
             style={prefersReducedMotion ? undefined : { scaleY, originY: 0 }}
             className="absolute bottom-2 left-3 top-2 w-px bg-gradient-to-b from-[#4F46E5] to-[#7C3AED]"
           />
 
-          <div className="space-y-10">
+          <div className="space-y-8">
             {siteConfig.experience.map((item, idx) => (
-              <Reveal key={item.id} delay={idx * 0.06}>
-                <article className="relative rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-200 hover:-translate-y-1 hover:border-indigo-500/40 sm:p-7 dark:border-slate-800 dark:bg-slate-900/60">
-                  {/* Timeline marker */}
+              <Reveal key={item.id} delay={idx * 0.08}>
+                <GlowCard className="p-6 sm:p-8">
                   <span
                     aria-hidden="true"
-                    className="absolute -left-[25px] top-8 h-3 w-3 rounded-full border-2 border-[#4F46E5] bg-slate-50 sm:-left-[33px] dark:bg-[#0F172A]"
+                    className="absolute -left-[25px] top-8 h-3 w-3 rounded-full border-2 border-indigo-500 bg-white sm:-left-[33px] dark:bg-[#0F172A]"
                   />
 
                   <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
                     <div>
-                      <h3 className="font-display text-lg font-bold text-slate-950 dark:text-[#F8FAFC]">
-                        {item.role}
+                      <h3 className="font-display text-lg font-bold text-slate-900 dark:text-[#F8FAFC]">
+                        {pickLocale(item.role, locale)}
                       </h3>
-                      <p className="mt-0.5 text-sm font-medium text-indigo-600 dark:text-indigo-400">
+                      <p className="mt-0.5 text-sm font-medium text-slate-600 dark:text-slate-400">
                         {item.company} · {item.location}
                       </p>
                     </div>
-                    <p className="shrink-0 font-mono text-xs tabular-nums text-slate-500 dark:text-slate-400">
+                    <p className="shrink-0 font-mono text-xs tabular-nums text-indigo-600 dark:text-indigo-400">
                       {item.period}
                     </p>
                   </div>
@@ -81,11 +81,11 @@ export function ExperienceTimeline() {
                           aria-hidden="true"
                           className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-500"
                         />
-                        <span>{bullet}</span>
+                        <span className="max-w-[65ch]">{pickLocale(bullet, locale)}</span>
                       </li>
                     ))}
                   </ul>
-                </article>
+                </GlowCard>
               </Reveal>
             ))}
           </div>
