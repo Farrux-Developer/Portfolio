@@ -190,7 +190,7 @@ export const dictionaries: Record<Locale, UiDictionary> = {
         'React & Next.js Specialist',
         'Open-Source Contributor',
       ],
-      lead: 'From PostgreSQL + Prisma backends to 60 FPS React interfaces—engineered with strict TypeScript, technical SEO, and zero runtime bloat. [EDIT ME: Add your signature metric or team impact.]',
+      lead: 'From PostgreSQL + Prisma backends to 60 FPS React interfaces—engineered with strict TypeScript, technical SEO, and zero runtime bloat.',
       primaryCta: 'View My Work',
       secondaryCta: 'Discuss Project',
       downloadCv: 'Download CV',
@@ -283,8 +283,8 @@ export const dictionaries: Record<Locale, UiDictionary> = {
       subheading: 'Production delivery across Next.js platforms, API boundaries, and interactive frontends.',
     },
     testimonials: {
-      heading: 'Endorsements',
-      subheading: 'Replace placeholders with verified notes from leads and designers you partnered with.',
+      heading: 'Engineering Signals',
+      subheading: 'Production reliability across payment workflows, data pipelines, and accessible UIs.',
     },
     footer: {
       kicker: 'Ready to Ship?',
@@ -383,7 +383,7 @@ export const dictionaries: Record<Locale, UiDictionary> = {
         'Специалист по React и Next.js',
         'Open-Source Разработчик',
       ],
-      lead: 'От бэкендов на PostgreSQL + Prisma до интерфейсов со стабильными 60 FPS — строгий TypeScript, техническое SEO и чистая архитектура без лишнего кода. [EDIT ME: Добавьте ваш ключевой карьерный результат.]',
+      lead: 'От бэкендов на PostgreSQL + Prisma до интерфейсов со стабильными 60 FPS — строгий TypeScript, техническое SEO и чистая архитектура без лишнего кода.',
       primaryCta: 'Смотреть работы',
       secondaryCta: 'Обсудить проект',
       downloadCv: 'Скачать CV',
@@ -476,8 +476,8 @@ export const dictionaries: Record<Locale, UiDictionary> = {
       subheading: 'Проектирование Next.js-платформ, границ данных API и быстрых фронтендов.',
     },
     testimonials: {
-      heading: 'Рекомендации',
-      subheading: 'Замените плейсхолдеры на реальные отзывы руководителей и дизайнеров.',
+      heading: 'Инженерный профиль',
+      subheading: 'Надёжная работа платёжных потоков, импорта данных и доступных интерфейсов.',
     },
     footer: {
       kicker: 'Готовы к запуску?',
@@ -576,7 +576,7 @@ export const dictionaries: Record<Locale, UiDictionary> = {
         'React va Next.js Mutaxassisi',
         'Open-Source Muallifi',
       ],
-      lead: 'PostgreSQL + Prisma backenddan 60 FPS React interfeyslarigacha — qat’iy TypeScript, texnik SEO va ortiqcha yuklamasiz toza kod. [EDIT ME: Asosiy natijangizni kiriting.]',
+      lead: 'PostgreSQL + Prisma backenddan 60 FPS React interfeyslarigacha — qat’iy TypeScript, texnik SEO va ortiqcha yuklamasiz toza kod.',
       primaryCta: 'Ishlarni ko‘rish',
       secondaryCta: 'Loyihani muhokama qilish',
       downloadCv: 'CV yuklab olish',
@@ -669,8 +669,8 @@ export const dictionaries: Record<Locale, UiDictionary> = {
       subheading: 'Next.js platformalari, API chegaralari va tezkor interfeyslar bo‘yicha tajriba.',
     },
     testimonials: {
-      heading: 'Tavsiyalar',
-      subheading: 'Hamkorlik qilgan rahbar va dizaynerlarning haqiqiy fikrlarini kiriting.',
+      heading: 'Muhandislik Tajribasi',
+      subheading: 'To‘lov tizimlari, ma’lumotlar portallari va qulay interfeyslardagi barqaror yechimlar.',
     },
     footer: {
       kicker: 'Boshlashga tayyormisiz?',

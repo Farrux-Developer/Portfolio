@@ -5,8 +5,10 @@ import {
   formatEstimateAmount,
 } from '../config/pricing.config';
 import {
+  buildMailtoOrderHref,
   checkSlidingWindowRateLimit,
   escapeTelegramHtml,
+  formatOrderEmailText,
   formatTelegramOrderHtml,
   generateOrderReference,
   orderSubmissionSchema,
@@ -119,3 +121,33 @@ test('SEO locale helpers generate clean as-needed URLs and alternates', () => {
   assert.ok(alternates?.languages?.uz?.toString().endsWith('/uz/services/landing-page'));
   assert.ok(alternates?.languages?.['x-default']?.toString().endsWith('/services/landing-page'));
 });
+
+test('formatOrderEmailText and buildMailtoOrderHref target farruxwebsitedeveloper@gmail.com with structured brief', () => {
+  const payload = orderSubmissionSchema.parse({
+    projectType: 'web-app-dashboard',
+    designTier: 'interactive',
+    timeline: 'standard',
+    integrations: ['multilang', 'payme-click'],
+    budgetBracket: '3k-7k',
+    currency: 'USD',
+    name: 'Sardor Karimov',
+    company: 'Tashkent Tech',
+    contactChannel: 'telegram',
+    contactValue: '@sardor_k',
+    email: 'sardor@example.com',
+    notes: 'Building a bilingual B2B portal with Payme checkout and role-based dashboard.',
+    locale: 'uz',
+    websiteUrl: '',
+  });
+
+  const text = formatOrderEmailText('FD-261128-XY12', payload);
+  assert.ok(text.includes('New Website Order · FD-261128-XY12'));
+  assert.ok(text.includes('Client: Sardor Karimov (Tashkent Tech)'));
+  assert.ok(text.includes('Preferred channel: telegram — @sardor_k'));
+  assert.ok(text.includes('Integrations: multilang, payme-click'));
+
+  const mailto = buildMailtoOrderHref('FD-261128-XY12', payload);
+  assert.ok(mailto.startsWith('mailto:farruxwebsitedeveloper@gmail.com?subject='));
+  assert.ok(mailto.includes('FD-261128-XY12'));
+});
+

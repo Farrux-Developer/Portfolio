@@ -1,43 +1,41 @@
-# Farrux — Full-Stack Developer Portfolio
+# Farrux Igamberdiev — Full-Stack Developer Portfolio
 
-Production-ready personal portfolio built with **Next.js App Router**, **React 19**, **TypeScript (strict mode)**, **Tailwind CSS v4**, **Framer Motion (`motion`)**, **shadcn/ui**, **Magic UI**, **Aceternity UI**, **next-themes** (dark default `#0F172A`), and **React Hook Form + Zod**.
+Production portfolio and website-intake platform built with **Next.js App Router**, **React 19**, **TypeScript (strict mode)**, **Tailwind CSS v4**, **next-intl** (`en`, `ru`, `uz`), and **Zod**.
 
-## Featured Repositories
+## Featured Case Studies & Repositories
 
-- **UMOMAX** — Multilingual commercial showcase (`React`, `GSAP`, `Lenis`, `i18next`)
-- **KINORA** — Full-stack cinema discovery engine (`Next.js`, `PostgreSQL`, `Prisma`, `NextAuth`, `Three.js`, `Zod`)
-- **RepoAudit** — AI-assisted repository architecture auditor (`TypeScript`, `Next.js`, `Gemini API`)
-- **Play-Learn** — Offline-capable EdTech workspace (`Next.js`, `Three.js`, `Rough.js`, `IndexedDB`, `Vitest`, `axe-core`)
+- **Kinora** — Cinema & series discovery platform (`Next.js`, `React 19`, `PostgreSQL`, `Prisma`, `NextAuth`, `Three.js`, `Lenis`, `Zod`)
+- **RepoAudit** — AI-assisted repository architecture auditor (`Next.js`, `TypeScript`, `Tailwind CSS`, `Gemini API`, `Zod`, `Node Test Runner`)
+- **UMOMAX** — Multilingual commercial web experience (`React 19`, `TypeScript`, `GSAP`, `Lenis`, `Framer Motion`, `i18next`)
+- **CORE-CODE** — Swiss-grid agency design system (`React 19`, `TypeScript`, `Tailwind CSS v4`, `Motion`)
 
-## Content Editing (`[EDIT ME]` Markers)
+## Configuration & Content Architecture
 
-All copy, projects, case studies, skills, experience, testimonials, and social links live in `config/index.ts` and `config/i18n.ts`:
-
-- Search for `[EDIT ME]` across `config/` to replace placeholder business KPIs, company names, endorsements, contact email, and CV/portrait assets.
-- `content/blog/*.mdx` — Engineering articles rendered statically via `react-markdown`.
-- `public/Farrux-CV.pdf` — Replace with your latest exported PDF resume.
-- `public/images/farrux-portrait.svg` — Replace with your real portrait photo and update `about.photoUrl`.
+- `config/index.ts` — Owner profile, contact metadata (`farruxwebsitedeveloper@gmail.com`, `@farrux_igamberdiev`), service definitions, and project repositories.
+- `config/pricing.config.ts` — Pricing brackets, timelines, and order estimate calculation logic.
+- `messages/{en,ru,uz}.json` — Localized UI copy, case studies, service descriptions, and order wizard labels.
+- `lib/order-service.ts` & `app/api/order/route.ts` — Validated, rate-limited website order processing with Resend email delivery (`ORDER_TO_EMAIL` defaulting to `farruxwebsitedeveloper@gmail.com`) and optional Telegram Bot alerts.
+- `public/Farrux-CV.pdf` — Printable one-page PDF resume linked from the About and hero views.
 
 ## Local Development
 
 ```bash
-npm install
+bun install
 cp .env.example .env.local
-npm run dev
+bun run dev
 ```
 
-Run tests, linting, and production build checks:
+Run typechecking, unit tests, linting, and production build checks:
 
 ```bash
-npx --yes tsx --test lib/portfolio.test.ts
-npm run lint
-npm run build
+bun run typecheck
+npx --yes tsx --test lib/order-and-pricing.test.ts
+bun run lint
+NODE_ENV=production bun run build
 ```
 
-## 5-Step Vercel Deployment Checklist
+## Vercel Deployment Checklist
 
-1. **Customize `config/index.ts` & `config/i18n.ts`**: Fill in every `[EDIT ME]` marker, confirm your LinkedIn/email links, and place your PDF resume at `public/Farrux-CV.pdf`.
-2. **Push to GitHub**: Commit your clean codebase (`git add . && git commit -m "feat: portfolio upgrade"`).
-3. **Import in Vercel**: Select your repository (`Framework Preset: Next.js` — zero extra build configuration required).
-4. **Configure `APP_URL`**: Add `APP_URL=https://your-domain.vercel.app` in Vercel Environment Variables so `sitemap.xml`, `robots.txt`, and OpenGraph tags resolve accurately.
-5. **Verify Live Lighthouse & Routes**: Audit `/` and `/projects/kinora` in Lighthouse and check `/sitemap.xml`, `/robots.txt`, and `/opengraph-image`.
+1. **Configure Environment Variables**: Set `APP_URL`, `NEXT_PUBLIC_APP_URL`, `RESEND_API_KEY`, `ORDER_FROM_EMAIL`, `ORDER_TO_EMAIL=farruxwebsitedeveloper@gmail.com`, and optional Telegram / Turnstile / Upstash keys in Vercel.
+2. **Deploy via GitHub**: Connect the repository (`Framework Preset: Next.js`) with zero custom build overrides.
+3. **Verify Routes & Delivery**: Test `/`, `/work/kinora`, `/order`, `POST /api/order`, `/sitemap.xml`, `/robots.txt`, and `/opengraph-image`.

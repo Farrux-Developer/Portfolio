@@ -429,8 +429,10 @@
       "title": "Thank you! Your request is logged.",
       "referenceLabel": "Reference ID",
       "body": "I will review your brief and respond via your chosen contact channel.",
+      "emailNote": "Delivered to farruxwebsitedeveloper@gmail.com.",
       "telegramNote": "Telegram alert delivered.",
-      "fallbackNote": "Saved — if urgent, feel free to ping directly on Telegram.",
+      "fallbackNote": "Saved — if urgent, send your prefilled email draft or message on Telegram.",
+      "emailDraftCta": "Send email draft",
       "newOrder": "Configure another brief",
       "backHome": "Return home"
     },

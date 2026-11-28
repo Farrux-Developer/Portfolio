@@ -183,6 +183,7 @@ export default async function ServiceDetailPage({
                     src={matchedCase.desktopImage}
                     alt={`${matchedCase.title} preview`}
                     fill
+                    priority
                     sizes="(max-width: 1024px) 100vw, 420px"
                     referrerPolicy="no-referrer"
                     className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"

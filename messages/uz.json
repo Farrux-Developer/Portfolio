@@ -429,8 +429,10 @@
       "title": "Rahmat! So‘rovingiz ro‘yxatga olindi.",
       "referenceLabel": "Murojaat raqami",
       "body": "Loyihangiz tafsilotlarini ko‘rib chiqib, siz tanlagan aloqa kanali orqali javob beraman.",
+      "emailNote": "farruxwebsitedeveloper@gmail.com manziliga yuborildi.",
       "telegramNote": "Telegram xabarnomasi yuborildi.",
-      "fallbackNote": "Saqlandi — shoshilinch bo‘lsa, Telegramdan bevosita yozishingiz mumkin.",
+      "fallbackNote": "Saqlandi — shoshilinch bo‘lsa, tayyor xatni yuboring yoki Telegramdan yozing.",
+      "emailDraftCta": "Email orqali yuborish",
       "newOrder": "Yangi brif yuborish",
       "backHome": "Bosh sahifaga qaytish"
     },

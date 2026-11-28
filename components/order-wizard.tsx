@@ -26,6 +26,7 @@ import {
   type TimelineTierId,
 } from '@/config/pricing.config';
 import { env, isPricingPublic } from '@/lib/env';
+import { buildMailtoOrderHref } from '@/lib/order-helpers';
 import { submitWebsiteOrder } from '@/app/actions/order';
 import { trackEvent } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
@@ -114,6 +115,8 @@ export function OrderWizard() {
   const [receipt, setReceipt] = React.useState<{
     referenceId: string;
     telegramDelivered: boolean;
+    emailDelivered: boolean;
+    mailtoHref: string;
   } | null>(null);
 
   React.useEffect(() => {
@@ -150,9 +153,13 @@ export function OrderWizard() {
     }
   }, [state]);
 
+  const turnstileEnabled =
+    process.env.NODE_ENV === 'production' &&
+    Boolean(env.NEXT_PUBLIC_TURNSTILE_SITE_KEY);
+
   React.useEffect(() => {
     const siteKey = env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
-    if (!siteKey || state.step !== 5) return;
+    if (!turnstileEnabled || !siteKey || state.step !== 5) return;
 
     const w = window as Window & {
       onOrderTurnstileSuccess?: (token: string) => void;
@@ -174,7 +181,7 @@ export function OrderWizard() {
     return () => {
       delete w.onOrderTurnstileSuccess;
     };
-  }, [state.step]);
+  }, [state.step, turnstileEnabled]);
 
   const estimate = React.useMemo(
     () =>
@@ -251,6 +258,29 @@ export function OrderWizard() {
       setReceipt({
         referenceId: result.referenceId,
         telegramDelivered: result.telegramDelivered,
+        emailDelivered: result.emailDelivered,
+        mailtoHref: buildMailtoOrderHref(
+          result.referenceId,
+          {
+            projectType: state.projectType,
+            designTier: state.designTier,
+            timeline: state.timeline,
+            integrations: state.integrations,
+            budgetBracket: state.budgetBracket,
+            currency: state.currency,
+            name: state.name,
+            company: state.company,
+            contactChannel: state.contactChannel,
+            contactValue: state.contactValue,
+            email: state.email,
+            referenceCase: state.referenceCase,
+            notes: state.notes,
+            locale,
+            websiteUrl: honeypot,
+            turnstileToken,
+          },
+          siteConfig.contact.email
+        ),
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
       toast.success(`${t('success.title')} (${result.referenceId})`);
@@ -312,9 +342,11 @@ export function OrderWizard() {
           {t('success.body')}
         </p>
         <p className="mt-2 font-mono text-xs text-zinc-500 dark:text-zinc-400">
-          {receipt.telegramDelivered
-            ? t('success.telegramNote')
-            : t('success.fallbackNote')}
+          {receipt.emailDelivered
+            ? t('success.emailNote')
+            : receipt.telegramDelivered
+              ? t('success.telegramNote')
+              : t('success.fallbackNote')}
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3">
@@ -325,6 +357,14 @@ export function OrderWizard() {
           >
             {t('success.newOrder')}
           </button>
+          {!receipt.emailDelivered && (
+            <a
+              href={receipt.mailtoHref}
+              className="inline-flex min-h-[44px] items-center rounded-xl border border-zinc-300 px-5 py-2.5 text-sm font-medium text-zinc-800 hover:border-zinc-950 dark:border-zinc-700 dark:text-zinc-200"
+            >
+              {t('success.emailDraftCta')}
+            </a>
+          )}
           <Link
             href="/"
             className="inline-flex min-h-[44px] items-center rounded-xl border border-zinc-300 px-5 py-2.5 text-sm font-medium text-zinc-800 hover:border-zinc-950 dark:border-zinc-700 dark:text-zinc-200"
@@ -369,7 +409,7 @@ export function OrderWizard() {
                 aria-label={`${t('stepLabel')} ${num}`}
                 aria-current={state.step === num ? 'step' : undefined}
                 className={cn(
-                  'h-2.5 rounded-full transition-all',
+                  'h-2.5 rounded-full transition-[width,background-color]',
                   state.step === num
                     ? 'w-7 bg-zinc-950 dark:bg-white'
                     : num < state.step
@@ -754,7 +794,7 @@ export function OrderWizard() {
               )}
             </div>
 
-            {env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && (
+            {turnstileEnabled && env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && (
               <div className="rounded-xl border border-zinc-200 bg-[#FCFBF9] p-3 text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="h-4 w-4 text-zinc-700 dark:text-zinc-300" aria-hidden="true" />

@@ -65,14 +65,14 @@ export const siteConfig = {
   socials: {
     github: 'https://github.com/Farrux-Developer',
     linkedin: 'https://www.linkedin.com/in/farrux-igamberdiev-64186a430',
-    telegramDm: 'https://t.me/far_rux0',
+    telegramDm: 'https://t.me/farrux_igamberdiev',
     telegramChannel: 'https://t.me/FrontEndandBackEndDevelopement',
     youtube: 'https://www.youtube.com/channel/UC96bbw9mTZi9bT_QZcKBnSA',
     email: 'mailto:farruxwebsitedeveloper@gmail.com',
   },
   contact: {
     email: 'farruxwebsitedeveloper@gmail.com',
-    telegramDm: 'https://t.me/far_rux0',
+    telegramDm: 'https://t.me/farrux_igamberdiev',
     phoneHref: 'tel:+998333030340',
     whatsappHref: 'https://wa.me/998333030340',
     responsePromise: 'I usually reply within 24 hours.',

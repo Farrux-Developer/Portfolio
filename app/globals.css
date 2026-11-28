@@ -11,15 +11,16 @@
 
 @keyframes marquee {
   from {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translateX(calc(-100% - var(--gap, 1.5rem)));
+    transform: translate3d(calc(-100% - var(--gap, 1.5rem)), 0, 0);
   }
 }
 
 .animate-marquee {
   animation: marquee var(--duration, 36s) linear infinite;
+  will-change: transform;
 }
 
 @layer base {

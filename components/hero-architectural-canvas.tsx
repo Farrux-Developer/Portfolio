@@ -3,8 +3,8 @@
 import * as React from 'react';
 
 export function HeroArchitecturalCanvas() {
+  const spotlightRef = React.useRef<HTMLDivElement>(null);
   const [enhanced, setEnhanced] = React.useState(false);
-  const [pointer, setPointer] = React.useState({ x: 50, y: 35 });
 
   React.useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -43,9 +43,12 @@ export function HeroArchitecturalCanvas() {
       const clientY = e.clientY;
       raf = window.requestAnimationFrame(() => {
         raf = 0;
+        const el = spotlightRef.current;
+        if (!el) return;
         const x = Math.round((clientX / width) * 100);
         const y = Math.round((clientY / height) * 100);
-        setPointer({ x, y });
+        el.style.setProperty('--sx', `${x}%`);
+        el.style.setProperty('--sy', `${y}%`);
       });
     };
 
@@ -63,13 +66,16 @@ export function HeroArchitecturalCanvas() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden select-none"
     >
-      {/* Subtle monochrome spotlight on capable desktop devices */}
+      {/* Subtle monochrome spotlight updated via CSS variables without React re-renders */}
       <div
+        ref={spotlightRef}
         className="absolute inset-0 transition-opacity duration-500"
         style={{
+          ['--sx' as string]: '50%',
+          ['--sy' as string]: '30%',
           opacity: enhanced ? 1 : 0.45,
           background: enhanced
-            ? `radial-gradient(640px circle at ${pointer.x}% ${pointer.y}%, rgb(37 99 235 / 0.06), transparent 65%)`
+            ? 'radial-gradient(640px circle at var(--sx) var(--sy), rgb(37 99 235 / 0.06), transparent 65%)'
             : 'radial-gradient(640px circle at 50% 30%, rgb(9 9 11 / 0.03), transparent 65%)',
         }}
       />

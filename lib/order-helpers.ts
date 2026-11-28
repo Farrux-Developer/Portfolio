@@ -115,6 +115,43 @@ export function formatTelegramOrderHtml(
   return lines.join('\n');
 }
 
+export function formatOrderEmailText(
+  refId: string,
+  data: OrderSubmissionInput
+): string {
+  const lines = [
+    `New Website Order · ${refId}`,
+    '',
+    `Client: ${data.name}${data.company ? ` (${data.company})` : ''}`,
+    `Preferred channel: ${data.contactChannel} — ${data.contactValue}`,
+    data.email ? `Email: ${data.email}` : null,
+    `Project type: ${data.projectType}`,
+    `Design tier: ${data.designTier}`,
+    `Timeline: ${data.timeline}`,
+    `Budget: ${data.budgetBracket} (${data.currency})`,
+    `Integrations: ${data.integrations.length > 0 ? data.integrations.join(', ') : 'None'}`,
+    data.referenceCase ? `Inspired by: ${data.referenceCase}` : null,
+    `Locale: ${data.locale.toUpperCase()}`,
+    '',
+    'Project brief:',
+    data.notes,
+  ].filter((line): line is string => line !== null);
+
+  return lines.join('\n');
+}
+
+export function buildMailtoOrderHref(
+  refId: string,
+  data: OrderSubmissionInput,
+  recipient = 'farruxwebsitedeveloper@gmail.com'
+): string {
+  const subject = encodeURIComponent(
+    `Website Order · ${refId} (${data.projectType})`
+  );
+  const body = encodeURIComponent(formatOrderEmailText(refId, data));
+  return `mailto:${recipient}?subject=${subject}&body=${body}`;
+}
+
 const memoryBuckets = new Map<string, number[]>();
 
 export async function checkSlidingWindowRateLimit(

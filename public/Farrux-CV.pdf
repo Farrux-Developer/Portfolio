@@ -1,51 +1,155 @@
 %PDF-1.4
-1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
-2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
-3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >> endobj
-4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
-5 0 obj << /Length 1355 >>
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 2288 >>
 stream
 BT
-/F1 11 Tf
-50 750 Td
-16 TL
-(Farrux - Full-Stack Developer) Tj
-T* (GitHub: https://github.com/Farrux-Developer | Email: hello@farrux.dev) Tj
-T* (Location: Tashkent / Remote [EDIT ME]) Tj
-T* () Tj
-T* (SUMMARY) Tj
-T* (Full-stack developer specializing in TypeScript, React 19, Next.js App Router,) Tj
-T* (and PostgreSQL. Focused on sub-second performance, accessible UIs, and) Tj
-T* (maintainable type-safe architectures.) Tj
-T* () Tj
-T* (CORE STACK) Tj
-T* (TypeScript, React 19, Next.js, Node.js, PostgreSQL, Tailwind CSS, Zod, Prisma) Tj
-T* () Tj
-T* (SELECTED EXPERIENCE) Tj
-T* (Senior Full-Stack Developer - FinStack Labs [EDIT ME] \(2024 - Present\)) Tj
-T* (- Built Next.js customer portal serving 45k+ monthly users at 98 Lighthouse score.) Tj
-T* (- Cut PostgreSQL reporting p95 latency from 920ms to 64ms.) Tj
-T* () Tj
-T* (Full-Stack Engineer - CloudPulse Studio [EDIT ME] \(2022 - 2024\)) Tj
-T* (- Led React Server Components migration, shrinking client JS bundle by 47%.) Tj
-T* (- Built idempotent Stripe webhook billing microservice \($1.2M+ ARR\).) Tj
-T* () Tj
-T* (SELECTED PROJECTS) Tj
-T* (- PulseBoard: Edge deployment & latency console \(-64% incident triage time\).) Tj
-T* (- FlowCraft: Schema-driven workflow & form compiler \(14d -> 45m iteration\).) Tj
-T* (- EnvGuard: Zero-dependency CI environment contract linter \(120ms runs\).) Tj
+/F2 15 Tf
+54 748 Td
+(Farrux Igamberdiev - Full-Stack Web Developer) Tj
+ET
+BT
+/F1 10 Tf
+54 728 Td
+(GitHub: https://github.com/Farrux-Developer  |  Telegram: @farrux_igamberdiev) Tj
+ET
+BT
+/F1 10 Tf
+54 713 Td
+(Email: farruxwebsitedeveloper@gmail.com  |  Tashkent, Uzbekistan / Remote Worldwide) Tj
+ET
+BT
+/F2 11 Tf
+54 685 Td
+(SUMMARY) Tj
+ET
+BT
+/F1 10 Tf
+54 669 Td
+(Full-stack web developer focused on JavaScript/TypeScript, PostgreSQL and SQLite) Tj
+ET
+BT
+/F1 10 Tf
+54 655 Td
+(database design, flexible API layers, technical SEO, and smooth 60fps React UIs.) Tj
+ET
+BT
+/F2 11 Tf
+54 627 Td
+(CORE STACK) Tj
+ET
+BT
+/F1 10 Tf
+54 611 Td
+(Frontend: TypeScript, JavaScript, React 19, Next.js App Router, Vue 3, Tailwind CSS) Tj
+ET
+BT
+/F1 10 Tf
+54 597 Td
+(Backend & Data: Node.js, PostgreSQL, SQLite, Prisma, Zod, NextAuth, REST APIs) Tj
+ET
+BT
+/F1 10 Tf
+54 583 Td
+(Motion & Tooling: GSAP, Lenis, Three.js, Framer Motion, Git, Linux) Tj
+ET
+BT
+/F2 11 Tf
+54 555 Td
+(PRODUCTION FOCUS) Tj
+ET
+BT
+/F1 10 Tf
+54 539 Td
+(- Insurance Platforms: End-to-end Payme and Click payment workflows with strict) Tj
+ET
+BT
+/F1 10 Tf
+54 525 Td
+(  server-side schema validation and reliable status synchronization.) Tj
+ET
+BT
+/F1 10 Tf
+54 509 Td
+(- Data Processing Portals: Automated Excel spreadsheet ingestion into structured) Tj
+ET
+BT
+/F1 10 Tf
+54 495 Td
+(  SQLite and PostgreSQL schemas with predictable query performance.) Tj
+ET
+BT
+/F2 11 Tf
+54 467 Td
+(SELECTED REPOSITORIES) Tj
+ET
+BT
+/F1 10 Tf
+54 451 Td
+(- Kinora: Full-stack cinema discovery app \(Next.js, React 19, PostgreSQL, Prisma,) Tj
+ET
+BT
+/F1 10 Tf
+54 437 Td
+(  NextAuth, Three.js, Lenis, Zod\) -> https://kinora-gilt.vercel.app) Tj
+ET
+BT
+/F1 10 Tf
+54 421 Td
+(- RepoAudit: AI-assisted codebase architecture auditor \(Next.js, TypeScript, Zod,) Tj
+ET
+BT
+/F1 10 Tf
+54 407 Td
+(  Gemini API, Node Test Runner\) -> https://repo-audit-psi.vercel.app) Tj
+ET
+BT
+/F1 10 Tf
+54 391 Td
+(- UMOMAX: Multilingual commercial showcase \(React 19, TypeScript, GSAP, Lenis,) Tj
+ET
+BT
+/F1 10 Tf
+54 377 Td
+(  i18next\) -> https://github.com/Farrux-Developer/UMOMAX) Tj
+ET
+BT
+/F1 10 Tf
+54 361 Td
+(- CORE-CODE: Swiss-grid design system and web architecture \(React 19, TypeScript,) Tj
+ET
+BT
+/F1 10 Tf
+54 347 Td
+(  Tailwind CSS v4, Motion\) -> https://core-code-rho.vercel.app) Tj
 ET
 endstream
 endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
 xref
-0 6
+0 7
 0000000000 65535 f 
 0000000009 00000 n 
 0000000058 00000 n 
 0000000115 00000 n 
-0000000241 00000 n 
-0000000311 00000 n 
-trailer << /Size 6 /Root 1 0 R >>
+0000000251 00000 n 
+0000002591 00000 n 
+0000002661 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
 startxref
-1717
+2736
 %%EOF
