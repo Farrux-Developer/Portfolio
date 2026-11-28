@@ -4,7 +4,8 @@
 
 @theme {
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-editorial), ui-serif, Georgia, serif;
   --font-mono: var(--font-code), ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -13,12 +14,12 @@
     transform: translateX(0);
   }
   to {
-    transform: translateX(calc(-100% - var(--gap)));
+    transform: translateX(calc(-100% - var(--gap, 1.5rem)));
   }
 }
 
 .animate-marquee {
-  animation: marquee var(--duration, 34s) linear infinite;
+  animation: marquee var(--duration, 36s) linear infinite;
 }
 
 @layer base {
@@ -47,14 +48,25 @@
 
 .bg-swiss-grid {
   background-image:
-    linear-gradient(to right, rgb(15 23 42 / 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(15 23 42 / 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(to right, rgb(9 9 11 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(9 9 11 / 0.045) 1px, transparent 1px);
+  background-size: 60px 60px;
 }
 
 .dark .bg-swiss-grid {
   background-image:
-    linear-gradient(to right, rgb(248 250 252 / 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(248 250 252 / 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(to right, rgb(250 250 250 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(250 250 250 / 0.045) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.perf-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
 }

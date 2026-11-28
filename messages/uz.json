@@ -1,0 +1,504 @@
+{
+  "meta": {
+    "siteTitle": "Farrux Igamberdiyev — Full-Stack Web Architect",
+    "siteDescription": "Toshkent va masofadan butun dunyo bo‘ylab tezkor veb-saytlar, veb-ilovalar, Payme/Click to‘lovlari va ma’lumotlar portallari ishlab chiqish.",
+    "homeTitle": "Farrux Igamberdiyev — Full-Stack Dasturchi va Veb-Arxitektor",
+    "workTitle": "Loyihalar va Tahlillar — Farrux Igamberdiyev",
+    "workDescription": "GitHub’dagi haqiqiy ishlar: Kinora, RepoAudit, UMOMAX va CORE-CODE arxitekturasi hamda jonli demolari.",
+    "servicesTitle": "Veb-dasturlash xizmatlari — Farrux Igamberdiyev",
+    "servicesDescription": "Lending sahifalar, ko‘p tilli biznes saytlar, maxsus panellar, Payme/Click integratsiyasi va Excel-dan SQL-ga avtomatlashtirish.",
+    "orderTitle": "Sayt buyurtma qilish — Farrux Igamberdiyev",
+    "orderDescription": "Sayt turi, integratsiyalar, muddat va byudjetni 5 ta aniq bosqichda tanlang.",
+    "aboutTitle": "Dasturchi haqida — Farrux Igamberdiyev",
+    "aboutDescription": "Toshkentlik Full-stack dasturchi: JavaScript, TypeScript, React, Next.js, Vue, Node.js, PostgreSQL va SQLite.",
+    "privacyTitle": "Maxfiylik siyosati — Farrux Igamberdiyev",
+    "privacyDescription": "Buyurtma shakli orqali yuborilgan aloqa va loyiha ma’lumotlari qanday qayta ishlanishi haqida."
+  },
+  "nav": {
+    "services": "Xizmatlar",
+    "work": "Loyihalar",
+    "process": "Jarayon",
+    "about": "Men haqimda",
+    "orderCta": "Sayt buyurtma berish",
+    "commandHint": "Qidiruv (⌘K)",
+    "openMenu": "Menyuni ochish",
+    "closeMenu": "Menyuni yopish",
+    "themeDark": "Qorong‘i rejimga o‘tish",
+    "themeLight": "Yorug‘ rejimga o‘tish"
+  },
+  "hero": {
+    "eyebrow": "Toshkent, O‘zbekiston · Buyurtmalar va Full-Stack loyihalar uchun ochiq",
+    "headlineBefore": "Tezlik va natija uchun ",
+    "headlineItalic": "loyihalangan",
+    "headlineAfter": " veb-saytlar va ilovalar.",
+    "lead": "Next.js, TypeScript va PostgreSQL asosida lendinglar, ko‘p tilli biznes saytlari, Payme/Click to‘lov tizimlari va ma’lumotlar portallarini yarataman.",
+    "primaryCta": "Sayt buyurtma berish",
+    "secondaryCta": "Loyihalarni ko‘rish",
+    "contactLink": "To‘g‘ridan-to‘g‘ri yozish",
+    "canvasHint": "Interaktiv me’moriy geometriya",
+    "proofStripLabel": "Tasdiqlangan stek va yo‘nalishlar"
+  },
+  "proof": {
+    "items": [
+      { "value": "7+", "label": "GitHub’da ochiq va jonli loyihalar" },
+      { "value": "UZ · RU · EN", "label": "SEO uchun to‘liq SSR ko‘p tillilik" },
+      { "value": "Payme / Click", "label": "To‘lov va sug‘urta formalari tajribasi" },
+      { "value": "Postgres / SQLite", "label": "Ma’lumotlar bazasi va Excel sinxronizatsiyasi" }
+    ]
+  },
+  "services": {
+    "kicker": "Xizmatlar",
+    "headingBefore": "Biznes va jamoalar uchun ",
+    "headingItalic": "nima yarataman",
+    "subheading": "Tezkor taqdimot sahifalaridan tortib himoyalangan full-stack tizimlar va ichki avtomatlashtirishgacha.",
+    "fromCaseLabel": "Namuna",
+    "exploreService": "Batafsil ko‘rish",
+    "orderSimilar": "Loyihani hisoblash",
+    "backToServices": "Barcha xizmatlar",
+    "forWhomLabel": "Kimlar uchun",
+    "deliverablesLabel": "Nimalar kiradi",
+    "stackLabel": "Asosiy texnologiyalar",
+    "matchedCaseLabel": "Haqiqiy namuna",
+    "readyToStartLabel": "Hajm va muddatni sozlash",
+    "items": {
+      "landing-page": {
+        "title": "01. Sotuvchan Lending Sahifa",
+        "tagline": "Tashrifchilarni mijozga aylantiruvchi tezkor va aniq sahifalar.",
+        "summary": "Shveytsariya panjarasi uslubidagi tipografika, kuchli qurilmalarda ravon GPU-animatsiya, mobil qulaylik va Telegramga tezkor ariza yuborish.",
+        "forWhom": "Mahsulot taqdimotlari, qurilish kompaniyalari, agentliklar va xizmatlar.",
+        "deliverables": [
+          "Next.js + Tailwind CSS’da moslashuvchan zamonaviy interfeys",
+          "Texnik SEO, OpenGraph kartochkalari, sitemap va schema.org",
+          "Telegram va elektron pochtaga darhol ariza kelishi",
+          "prefers-reduced-motion qoidasiga mos yengil animatsiyalar"
+        ]
+      },
+      "business-website": {
+        "title": "02. Ko‘p Tilli Biznes Sayti",
+        "tagline": "UZ / RU / EN SSR arxitekturasi — har bir til qidiruv tizimida alohida chiqadi.",
+        "summary": "Har bir til uchun alohida URL manzilga ega kompaniya sayti, tezkor statik yuklanish va tartibli xizmatlar yoki mahsulotlar katalogi.",
+        "forWhom": "O‘zbekiston va MDH bozorida ishlovchi B2B kompaniyalar, klinikalar va brendlar.",
+        "deliverables": [
+          "To‘liq / , /ru , /uz yo‘nalishlari, hreflang va canonical teglari",
+          "Kontentni oson boshqarish uchun toza tuzilma",
+          "Yorug‘/qorong‘i mavzu, ⌘K qidiruv va klaviatura qulayligi",
+          "Core Web Vitals va analitika optimallashtirish"
+        ]
+      },
+      "web-app-dashboard": {
+        "title": "03. Maxsus Veb-Ilova va Boshqaruv Paneli",
+        "tagline": "Avtorizatsiya, foydalanuvchi rollari va ishonchli PostgreSQL bazasi.",
+        "summary": "NextAuth/JWT himoyasi, Prisma ORM, PostgreSQL yoki SQLite sxemalari hamda Zod bilan tekshiriladigan TypeScript tizimlari.",
+        "forWhom": "SaaS asoschilari, ichki boshqaruv tizimlari va media kataloglar.",
+        "deliverables": [
+          "PostgreSQL / SQLite sxemalari va Prisma migratsiyalari",
+          "Xavfsiz sessiyalar, rollar va API tekshiruvlari",
+          "Kalitlarni brauzerga chiqarmaydigan server API keshlash qatlami",
+          "Avtomatik birlik va brauzer testlari"
+        ]
+      },
+      "payments-integration": {
+        "title": "04. To‘lov va Sug‘urta Tizimlari (Payme / Click)",
+        "tagline": "Ishonchli to‘lov shlyuzlari, polis rasmiylashtirish va qat’iy tekshiruv.",
+        "summary": "Sug‘urta va xizmat portallari uchun Payme hamda Click to‘lovlarini ulash, ko‘p bosqichli murakkab formalarni xatosiz tekshirish.",
+        "forWhom": "Sug‘urta kompaniyalari, bron qilish xizmatlari va onlayn savdo.",
+        "deliverables": [
+          "Payme va Click to‘lovlarini boshlash va callback tasdiqlash",
+          "Xatolarni aniq ko‘rsatuvchi ko‘p bosqichli formalar",
+          "SQL bazasida tranzaksiyalar holatini ishonchli saqlash",
+          "Xavfsizlik sarlavhalari, rate-limit va botlardan himoya"
+        ]
+      },
+      "data-automation": {
+        "title": "05. Ma’lumotlar Portali va Excel -> SQL Sinxronizatsiyasi",
+        "tagline": "Excel jadvallarini tartibli va tez qidiriladigan SQL bazaga aylantirish.",
+        "summary": "Excel fayllarini o‘qish, har bir qatorni sxema bo‘yicha tekshirish va SQLite yoki PostgreSQL bazasiga avtomatik yuklash tizimlari.",
+        "forWhom": "Sug‘urta bo‘limlari, hisob-kitob va ichki operatsion jamoalar.",
+        "deliverables": [
+          "Excel/CSV fayllarni qator-qator Zod tekshiruvi bilan o‘qish",
+          "SQLite yoki PostgreSQL bilan avtomatik sinxronizatsiya",
+          "Qidiruv va eksportga ega ichki admin jadvallari",
+          "Node.js yoki Python avtomatlashtirish ulagichlari"
+        ]
+      }
+    }
+  },
+  "work": {
+    "kicker": "Asosiy Loyihalar",
+    "headingBefore": "Tanlangan ",
+    "headingItalic": "ishlab chiqarilgan ishlar",
+    "subheading": "Haqiqiy arxitektura, texnologiyalar tanlovi va jonli havolalari bilan to‘rtta ochiq repozitoriy.",
+    "viewAll": "Barcha loyihalar",
+    "readCase": "Tahlilni ochish",
+    "liveSite": "Jonli sayt",
+    "sourceCode": "GitHub kodi",
+    "orderSimilar": "Shunga o‘xshash buyurtma",
+    "problemLabel": "Vazifa",
+    "solutionLabel": "Muhandislik yondashuvi",
+    "architectureLabel": "Arxitektura tafsilotlari",
+    "desktopPreview": "Kompyuter (1440px)",
+    "mobilePreview": "Telefon (390px)",
+    "filterAll": "Barcha loyihalar",
+    "backToWork": "Barcha loyihalar",
+    "codeLabel": "Haqiqiy kod namunasi",
+    "stackLabel": "Texnologiyalar steki",
+    "prevCase": "Oldingi loyiha",
+    "nextCase": "Keyingi loyiha",
+    "cases": {
+      "kinora": {
+        "tagline": "Kino va seriallar katalogi · PostgreSQL + Prisma + Three.js",
+        "summary": "TMDB API so‘rovlarini faqat serverda keshlaydigan, PostgreSQL va Prisma 7 orqali shaxsiy ro‘yxatlarni saqlaydigan hamda Three.js 3D sahnali full-stack kino platformasi.",
+        "problem": "Brauzerdan tashqi API’larga murojaat qilish maxfiy kalitlarni ochiq qoldiradi, yuklanishni sekinlashtiradi va shaxsiy ro‘yxatlarni saqlashni qiyinlashtiradi.",
+        "solution": "TMDB so‘rovlarini server-only va Zod bilan himoyalangan Next.js server komponentlariga o‘tkazdim, /api/tv/[id]/season/[n] orqali qismlarni kerak paytda yukladim va NextAuth v5 + Prisma uladim.",
+        "highlights": [
+          "User va ListItem jadvallari noyob indeks bilan takroriy saqlashni oldini oladi",
+          "NextAuth v5 + bcryptjs himoyasi ostidagi /library shaxsiy ro‘yxati",
+          "Mavsum qismlarini talab bo‘yicha yuklab, boshlang‘ich sahifani yengillashtirish",
+          "React Three Fiber 3D sahnasi va Lenis ravon skrolli"
+        ]
+      },
+      "repoaudit": {
+        "tagline": "Repozitoriy auditi studiyasi · Next.js + Gemini API + Zod",
+        "summary": "Ochiq GitHub repozitoriylari yoki yuklangan fayllarni tahlil qilib, xavfsizlik topilmalari, refaktoring kartalari, harakat rejasi, halol README va intervyu savollarini tayyorlovchi tizim.",
+        "problem": "Yangi repozitoriyni ishga tushirishdan oldin konfiguratsiya, API marshrutlari va maxfiy kalitlarni qo‘lda tekshirish ko‘p soat vaqt oladi.",
+        "solution": "/api/github/fetch, /api/audit, /api/refactor, /api/readme va /api/interview marshrutlariga ega App Router konsolini Zod sxemalari va lib/audit-engine.test.ts testlari bilan qurdik.",
+        "highlights": [
+          "Uch xil kirish usuli: tayyor namunalar, GitHub havolasi yoki fayllarni joylash",
+          "Sozlanadigan audit (EN/RU tili, topilmalar soni, tezkor tuzatish byudjeti)",
+          "Markdown diff ko‘rinishidagi RefactorCardDrawer va intervyu tayyorgarligi",
+          "Qat’iy qoidalar tekshiruvi va serverdagi @google/genai tahlili"
+        ]
+      },
+      "umomax": {
+        "tagline": "O‘zbekistonda tayyor uylar vitrinasi · React + GSAP + i18next",
+        "summary": "Toshkent, Samarqand va viloyatlardagi tayyor uylarni namoyish etuvchi tijoriy ko‘chmas mulk sayti: obyektlar katalogi, i18next orqali RU/UZ tillari, GSAP ScrollTrigger va Lenis silliq skrolli.",
+        "problem": "Katta suratlar va skroll animatsiyalariga boy saytlar o‘rta qurilmalarda qotib qolishi va til o‘zgarganda dizayn o‘lchamlarini buzishi mumkin.",
+        "solution": "@fontsource/manrope va @fontsource/playfair-display shriftlarini lokal joyladim, GSAP ScrollTrigger’ni faqat GPU transformlariga chekladim va react-i18next lug‘atlarini ajratdim.",
+        "highlights": [
+          "Sarlavha yuklanishida shrift sakrashisiz (Zero-FOUT) lokal shriftlar",
+          "Maydon, xonalar soni, manzil va to‘g‘ridan-to‘g‘ri qo‘ng‘iroqli katalog",
+          "Lenis skrolli bilan sinxronlashtirilgan GSAP ScrollTrigger paralaksi",
+          "react-i18next yordamida RU / UZ tillariga tezkor o‘tish"
+        ]
+      },
+      "core-code": {
+        "tagline": "Me’moriy agentlik konsepsiyasi va dizayn DNK · Vite + Tailwind v4 + Motion",
+        "summary": "Yorug‘ #FCFBF9 va chuqur qora #111111 yuzalar almashinuvchi, Playfair Display kursiv urg‘uli, 60px panjarali va prujinali animatsiyalarga ega Shveytsariya uslubidagi prototip.",
+        "problem": "Ko‘pgina dasturchi portfoliolari bir xil qora shablonlarga o‘xshab qolib, o‘qilish va kontrastni yo‘qotadi.",
+        "solution": "60px me’moriy panjara, keng bo‘shliq va kontrastli yirik tipografika ritmini yaratdim va ushbu Next.js tizimida yanada takomillashtirdim.",
+        "highlights": [
+          "Yorug‘ qog‘oz (#FCFBF9) va qora (#111111) bloklarning kontrast almashinuvi",
+          "Ortiqcha bezaksiz 60px me’moriy panjara",
+          "Prujinali mikro-interaksiyalar va qulay mobil menyu",
+          "Ushbu SSR portfolioda asos sifatida olingan va kengaytirilgan dizayn tili"
+        ]
+      }
+    }
+  },
+  "process": {
+    "kicker": "Ish Jarayoni",
+    "headingBefore": "Brifdan ishga tushirishgacha ",
+    "headingItalic": "to‘rt aniq bosqich",
+    "subheading": "Har bir bosqichda jonli ko‘rib chiqish havolasi va loyihaning to‘liq egasi siz bo‘lishingiz kafolatlanadi.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Brif va texnik arxitektura",
+        "description": "5 bosqichli buyurtma shaklini to‘ldirasiz yoki Telegramda yozasiz. Vazifa, integratsiyalar va muddatni kelishib olamiz."
+      },
+      {
+        "number": "02",
+        "title": "Prototip va dizayn tizimi",
+        "description": "Katta kodlashdan oldin kompyuter va telefonda O‘zbek, Rus yoki Ingliz tilidagi haqiqiy matn bilan maketni tekshiramiz."
+      },
+      {
+        "number": "03",
+        "title": "Full-stack dasturlash va bosqichma-bosqich ko‘rish",
+        "description": "Toza TypeScript, ma’lumotlar bazasi, Payme/Click yoki Telegram ulanishlari hamda tayyor modullarning jonli havolalari."
+      },
+      {
+        "number": "04",
+        "title": "SEO, tezlik auditi va topshirish",
+        "description": "Brauzer testlari, Lighthouse tekshiruvi, sitemap/OpenGraph sozlamalari va GitHub repozitoriy + hujjatlarni topshirish."
+      }
+    ]
+  },
+  "packages": {
+    "kicker": "Yo‘nalishlar va baholash",
+    "headingBefore": "Tayyor paketlar va ",
+    "headingItalic": "loyiha kalkulyatori",
+    "subheading": "Mos formatni tanlang yoki 5 bosqichli buyurtma ustasida kerakli integratsiyalarni belgilang.",
+    "quoteBadge": "So‘rov bo‘yicha",
+    "startingFrom": "Boshlanishi",
+    "openWizard": "Buyurtmani sozlash",
+    "currencyUsd": "USD",
+    "currencyUzs": "UZS",
+    "timelineUnitWeeks": "hafta",
+    "timelineUnitDays": "ish kuni"
+  },
+  "about": {
+    "kicker": "Dasturchi haqida",
+    "headingBefore": "Muallif: ",
+    "headingItalic": "Farrux Igamberdiyev",
+    "lead": "O‘zbekiston, Toshkent shahridan Full-stack veb-dasturchi. G‘oyalarni frontend nafisligidan tortib ma’lumotlar bazasi arxitekturasigacha toza TypeScript kodiga aylantiraman.",
+    "details": [
+      {
+        "label": "Frontend mahorati",
+        "text": "JavaScript, TypeScript, React 19, Next.js App Router, Vue 3, Tailwind CSS, GSAP, Three.js va maxsus animatsiya mexanikalari."
+      },
+      {
+        "label": "Backend va ma’lumotlar",
+        "text": "Node.js API, PostgreSQL, SQLite, Prisma ORM, NextAuth avtorizatsiyasi, Excel -> SQLite sinxronizatsiyasi va Payme/Click to‘lovlari."
+      },
+      {
+        "label": "Muhit va rivojlanish",
+        "text": "Linux, Git, VS Code. Hozirda murakkab Next.js arxitekturasi va mikroservislarni chuqur o‘rganmoqdaman."
+      }
+    ],
+    "readMore": "To‘liq ma’lumot va aloqa",
+    "profileKicker": "Muhandis profili",
+    "focusTitle": "Asosiy yo‘nalishlar",
+    "experienceTitle": "Amaliy tajriba",
+    "experienceItems": [
+      {
+        "title": "Sug‘urta platformalari va to‘lovlar",
+        "desc": "Payme va Click to‘lov tizimlarini ulash hamda murakkab ko‘p bosqichli formalarni tekshirish."
+      },
+      {
+        "title": "Ma’lumotlar portallari va avtomatlashtirish",
+        "desc": "Excel jadvallarini tartibli SQLite va PostgreSQL bazalariga sinxronizatsiya qilish."
+      },
+      {
+        "title": "Interaktiv UI va 3D animatsiyalar",
+        "desc": "GSAP skroll xoreografiyasi, Three.js sahnalari va qulay ishlovchi mikro-interaksiyalar."
+      }
+    ],
+    "channelsTitle": "Aloqa kanallari",
+    "phoneAction": "Qo‘ng‘iroq",
+    "whatsappAction": "WhatsApp",
+    "downloadCv": "Rezyumeni yuklab olish (PDF)"
+  },
+  "lab": {
+    "kicker": "Laboratoriya",
+    "headingBefore": "Boshqa ochiq ",
+    "headingItalic": "repozitoriylar",
+    "subheading": "Vue 3, Three.js admin panellar va Tailwind v4 bo‘yicha ishlanmalar.",
+    "liveLink": "Jonli",
+    "repoLink": "GitHub",
+    "items": {
+      "core-code": "Shveytsariya panjarasi asosidagi monoxrom prototip — ushbu sayt dizaynining manbasi.",
+      "admin-panel": "Recharts grafiklari, Three.js, Zustand va JOSE JWT himoyasiga ega Next.js 16 admin paneli.",
+      "vue-app": "Vue 3.5 + Vite asosida qurilgan tezkor reaktiv mini-ilova."
+    }
+  },
+  "faq": {
+    "kicker": "Savol-Javob",
+    "headingBefore": "Boshlashdan oldin ",
+    "headingItalic": "ko‘p beriladigan savollar",
+    "items": [
+      {
+        "q": "Buyurtma shaklini yuborganimdan keyin nima bo‘ladi?",
+        "a": "Arizangizga alohida raqam (FD-...) beriladi va darhol Telegram hamda elektron pochtamga keladi. Men brifni ko‘rib chiqib, siz tanlagan usulda javob beraman."
+      },
+      {
+        "q": "Saytni O‘zbek, Rus va Ingliz tillarida qilib bera olasizmi?",
+        "a": "Ha. Xuddi shu portfolio kabi har bir tilga alohida toza URL, SEO teglar va o‘zbek lotin/kirill alifbolari uchun mos shriftlar ulanadi."
+      },
+      {
+        "q": "Payme, Click yoki Telegram bot ulash mumkinmi?",
+        "a": "Ha. Sug‘urta va tijoriy portallarda Payme hamda Click to‘lovlarini ulash, Telegram bot xabarnomalari va Excel jadvallarini SQL’ga o‘tkazish bo‘yicha amaliy tajribam bor."
+      },
+      {
+        "q": "Tayyor bo‘lgach barcha manba kodi menga o‘tadimi?",
+        "a": "Ha. Barcha kod toza TypeScript ko‘rinishida GitHub’da, muhit o‘zgaruvchilari namunasi va ishga tushirish qo‘llanmasi bilan topshiriladi."
+      }
+    ]
+  },
+  "ctaBanner": {
+    "kicker": "Ishga tushirishga tayyormisiz",
+    "headingBefore": "Sayt yoki veb-ilova ",
+    "headingItalic": "kerakmi",
+    "headingAfter": "?",
+    "body": "2 daqiqada buyurtma ustasida talablaringizni belgilang yoki Telegramda bevosita yozing.",
+    "primary": "Sayt buyurtma berish",
+    "secondary": "Telegramda yozish"
+  },
+  "order": {
+    "kicker": "Buyurtma ustasi · 5 bosqich",
+    "headingBefore": "Sayt uchun ",
+    "headingItalic": "buyurtmani sozlang",
+    "subheading": "Loyiha turi, dizayn darajasi, integratsiyalar va muddatni tanlang. Brifni ko‘rib chiqmaguncha majburiyat yo‘q.",
+    "stepLabel": "Bosqich",
+    "ofLabel": "/",
+    "back": "Orqaga",
+    "next": "Davom etish",
+    "submit": "Buyurtmani yuborish",
+    "submitting": "Yuborilmoqda...",
+    "steps": {
+      "1": {
+        "title": "1. Nima yaratamiz?",
+        "hint": "Maqsadingizga eng yaqin formatni tanlang."
+      },
+      "2": {
+        "title": "2. Dizayn va animatsiya darajasi",
+        "hint": "Aniq tipografikadan Three.js 3D sahnalargacha."
+      },
+      "3": {
+        "title": "3. Integratsiyalar va imkoniyatlar",
+        "hint": "Biznesingiz uchun kerakli modullarni belgilang."
+      },
+      "4": {
+        "title": "4. Muddat va byudjet doirasi",
+        "hint": "Ishga tushirish vaqtiga mos arxitektura tanlashga yordam beradi."
+      },
+      "5": {
+        "title": "5. Aloqa ma’lumotlari va brif",
+        "hint": "Texnik taklifni qayerga yuboray?"
+      }
+    },
+    "designTiers": {
+      "essential": {
+        "title": "Toza Shveytsariya aniqligi",
+        "desc": "Keskin tipografika, tezkor yuklanish va aniq holatlar."
+      },
+      "interactive": {
+        "title": "Ravon Interaktiv",
+        "desc": "GSAP/Motion o‘tishlari, ⌘K menyusi va nozik mikro-animatsiyalar."
+      },
+      "flagship-3d": {
+        "title": "Flagman 3D / Spatial",
+        "desc": "Qurilma kuchiga moslashuvchi Three.js / WebGL 3D sahnalar."
+      }
+    },
+    "timelines": {
+      "flexible": {
+        "title": "Moslashuvchan muddat",
+        "desc": "Shoshilmasdan puxta ishlash."
+      },
+      "standard": {
+        "title": "Standart sprint",
+        "desc": "Oraliq namoyishlar bilan muvozanatli jadval."
+      },
+      "priority": {
+        "title": "Tezkor ishga tushirish",
+        "desc": "Qisqa muddatli dedlaynlar uchun ustuvor rejim."
+      }
+    },
+    "integrations": {
+      "multilang": "Ko‘p tillilik (UZ / RU / EN SSR)",
+      "payme-click": "Payme / Click to‘lovlari",
+      "cms-admin": "Admin panel / CMS",
+      "excel-sync": "Excel -> SQLite / Postgres import",
+      "seo-analytics": "Texnik SEO va analitika",
+      "telegram-bot": "Telegram xabarnoma va bot"
+    },
+    "budgets": {
+      "under-1k": "$1,000 gacha",
+      "1k-3k": "$1,000 – $3,000",
+      "3k-7k": "$3,000 – $7,000",
+      "7k-plus": "$7,000+",
+      "unsure": "Hali aniq emas — maqbulini tavsiya qiling"
+    },
+    "form": {
+      "name": "Ismingiz",
+      "namePlaceholder": "Aziz Karimov",
+      "company": "Kompaniya yoki loyiha (ixtiyoriy)",
+      "companyPlaceholder": "Kompaniya nomi",
+      "channel": "Qulay aloqa usuli",
+      "channels": {
+        "telegram": "Telegram (@nik yoki raqam)",
+        "email": "Email",
+        "phone": "Telefon / WhatsApp"
+      },
+      "contactValue": "Telegram @nik, telefon yoki email",
+      "contactPlaceholder": "@username yoki +998 90 123 45 67",
+      "email": "Tasdiqlash uchun email (ixtiyoriy)",
+      "emailPlaceholder": "you@company.com",
+      "notes": "Loyiha maqsadi, auditoriya va asosiy sahifalar",
+      "notesPlaceholder": "Sayt qanday vazifani bajarishi kerakligi va muhim integratsiyalar haqida yozing...",
+      "privacyNote": "Yuborish orqali murojaatni qayta ishlash qoidalariga rozilik bildirasiz.",
+      "summaryTitle": "Buyurtma xulosasi",
+      "estimateLabel": "Taxminiy ko‘rinish",
+      "quoteOnlyNote": "Aniq narx brifni o‘rgangach tasdiqlanadi.",
+      "timelineLabel": "Taxminiy sur’at",
+      "inspiredBy": "Namuna loyiha",
+      "securityCheck": "Spamdan himoya tekshiruvi"
+    },
+    "success": {
+      "kicker": "Buyurtma qabul qilindi",
+      "title": "Rahmat! So‘rovingiz ro‘yxatga olindi.",
+      "referenceLabel": "Murojaat raqami",
+      "body": "Loyihangiz tafsilotlarini ko‘rib chiqib, siz tanlagan aloqa kanali orqali javob beraman.",
+      "telegramNote": "Telegram xabarnomasi yuborildi.",
+      "fallbackNote": "Saqlandi — shoshilinch bo‘lsa, Telegramdan bevosita yozishingiz mumkin.",
+      "newOrder": "Yangi brif yuborish",
+      "backHome": "Bosh sahifaga qaytish"
+    },
+    "errors": {
+      "rateLimited": "Juda ko‘p urinish. 15 daqiqa kuting yoki Telegramda yozing.",
+      "botDetected": "Avtomatik tekshiruvdan o‘tmadi. Qayta urinib ko‘ring yoki Telegramga yozing.",
+      "validationFailed": "Yuborishdan oldin belgilangan maydonlarni tekshiring.",
+      "serverError": "Yuborishda vaqtinchalik xatolik. farruxwebsitedeveloper@gmail.com ga yoki Telegramga yozing."
+    },
+    "validation": {
+      "nameMin": "Ism kamida 2 ta harfdan iborat bo‘lishi kerak.",
+      "nameMax": "Ism 100 ta belgidan oshmasligi kerak.",
+      "contactMin": "Telegram, telefon yoki email kiriting.",
+      "contactMax": "Aloqa maydoni juda uzun.",
+      "emailInvalid": "To‘g‘ri email manzilini kiriting.",
+      "notesMin": "Loyiha haqida kamida 10 ta belgi yozing.",
+      "notesMax": "Matn 3000 ta belgidan oshmasligi kerak."
+    }
+  },
+  "privacy": {
+    "kicker": "Maxfiylik siyosati",
+    "heading": "Murojaat ma’lumotlari bilan ishlash",
+    "updated": "Yangilangan: 2026",
+    "sections": [
+      {
+        "title": "Yig‘iladigan ma’lumotlar",
+        "body": "Buyurtma shaklini yuborganingizda faqat siz kiritgan maydonlar (ism, aloqa manzili, loyiha tanlovlari va tavsif) javob berish uchun qayta ishlanadi."
+      },
+      {
+        "title": "Yetkazish va saqlash",
+        "body": "Ma’lumotlar himoyalangan tarzda Farrux Igamberdiyevning Telegram xabarnoma botiga va pochtasiga yuboriladi. Uchinchi tomonlarga sotilmaydi va ochiq loglarda saqlanmaydi."
+      },
+      {
+        "title": "O‘chirish so‘rovi",
+        "body": "Ma’lumotlaringizni yangilash yoki o‘chirish uchun istalgan vaqtda farruxwebsitedeveloper@gmail.com manziliga yozishingiz mumkin."
+      }
+    ]
+  },
+  "footer": {
+    "tagline": "Full-Stack Web Architect · Toshkent, O‘zbekiston",
+    "navHeading": "Sahifalar",
+    "connectHeading": "Aloqa",
+    "privacy": "Maxfiylik",
+    "rights": "Farrux Igamberdiyev. Next.js va TypeScript’da qurilgan."
+  },
+  "command": {
+    "placeholder": "Bo‘lim, loyiha, til yoki buyurtmaga o‘tish...",
+    "empty": "Mos natija topilmadi.",
+    "groups": {
+      "pages": "Sahifalar",
+      "work": "Loyihalar",
+      "actions": "Tezkor amallar"
+    },
+    "actions": {
+      "order": "Sayt buyurtma qilish",
+      "toggleTheme": "Mavzuni almashtirish (Qorong‘i / Yorug‘)",
+      "copyEmail": "Emailni nusxalash",
+      "copiedEmail": "Email nusxalandi",
+      "langEn": "Til -> English (EN)",
+      "langRu": "Til -> Русский (RU)",
+      "langUz": "Til -> O‘zbek (UZ)"
+    }
+  },
+  "notFound": {
+    "code": "404",
+    "heading": "Bunday sahifa topilmadi.",
+    "body": "Manzil o‘zgargan yoki noto‘g‘ri kiritilgan bo‘lishi mumkin. Bosh sahifaga qayting yoki buyurtma bering.",
+    "home": "Bosh sahifa",
+    "order": "Sayt buyurtma berish"
+  }
+}

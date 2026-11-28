@@ -1,0 +1,504 @@
+{
+  "meta": {
+    "siteTitle": "Farrux Igamberdiev — Full-Stack Web Architect",
+    "siteDescription": "High-speed websites, custom web apps, Payme/Click payment flows, and data automation portals engineered by Farrux Igamberdiev in Tashkent & remote worldwide.",
+    "homeTitle": "Farrux Igamberdiev — Full-Stack Developer & Web Architect",
+    "workTitle": "Selected Work & Case Studies — Farrux Igamberdiev",
+    "workDescription": "Verified production projects by Farrux Igamberdiev: Kinora, RepoAudit, UMOMAX, and CORE-CODE with architecture details and live demos.",
+    "servicesTitle": "Web Development Services — Farrux Igamberdiev",
+    "servicesDescription": "Landing pages, multilingual business websites, custom dashboards, Payme/Click integration, and Excel-to-SQL data automation.",
+    "orderTitle": "Order a Website — Farrux Igamberdiev",
+    "orderDescription": "Configure your website scope, integrations, timeline, and budget in 5 clear steps.",
+    "aboutTitle": "About Farrux Igamberdiev — Tashkent Full-Stack Engineer",
+    "aboutDescription": "Full-stack developer focused on JavaScript/TypeScript, React, Next.js, Vue, Node.js, PostgreSQL, SQLite, and high-craft interactive interfaces.",
+    "privacyTitle": "Privacy Policy — Farrux Igamberdiev",
+    "privacyDescription": "How project brief and contact information submitted through the website order wizard is handled."
+  },
+  "nav": {
+    "services": "Services",
+    "work": "Work",
+    "process": "Process",
+    "about": "About",
+    "orderCta": "Order a website",
+    "commandHint": "Search (⌘K)",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "themeDark": "Switch to dark mode",
+    "themeLight": "Switch to light mode"
+  },
+  "hero": {
+    "eyebrow": "Tashkent, Uzbekistan · Available for client builds & full-stack roles",
+    "headlineBefore": "Websites & software ",
+    "headlineItalic": "engineered",
+    "headlineAfter": " for speed, search & conversion.",
+    "lead": "I design and build high-performing landing pages, multi-language commercial sites, payment flows (Payme/Click), and relational data portals using Next.js, TypeScript, and PostgreSQL.",
+    "primaryCta": "Order a website",
+    "secondaryCta": "See my work",
+    "contactLink": "Contact directly",
+    "canvasHint": "Interactive Swiss architectural geometry",
+    "proofStripLabel": "Verified technologies & repositories"
+  },
+  "proof": {
+    "items": [
+      { "value": "7+", "label": "Live public repositories on GitHub" },
+      { "value": "UZ · RU · EN", "label": "Native SSR multilingual delivery" },
+      { "value": "Payme / Click", "label": "Production payment & form flows" },
+      { "value": "Postgres / SQLite", "label": "Relational schemas & Excel sync" }
+    ]
+  },
+  "services": {
+    "kicker": "Services",
+    "headingBefore": "What I build for ",
+    "headingItalic": "businesses & teams",
+    "subheading": "Clear technical scope from clean marketing launches to authenticated full-stack applications and internal automation.",
+    "fromCaseLabel": "Built like",
+    "exploreService": "Explore scope",
+    "orderSimilar": "Configure project",
+    "backToServices": "All services",
+    "forWhomLabel": "Ideal for",
+    "deliverablesLabel": "What you get",
+    "stackLabel": "Core stack",
+    "matchedCaseLabel": "Architecture reference",
+    "readyToStartLabel": "Configure scope & timeline",
+    "items": {
+      "landing-page": {
+        "title": "01. High-Impact Landing Page",
+        "tagline": "Fast, search-ready launch pages built to turn visitors into inquiries.",
+        "summary": "Custom design system, Swiss-grid typography, interactive motion on capable desktops, mobile-first ergonomics, and verified form/Telegram lead capture.",
+        "forWhom": "Product launches, real-estate developments, agencies, and service brands.",
+        "deliverables": [
+          "Responsive custom UI built in Next.js + Tailwind CSS",
+          "Technical SEO, OpenGraph cards, sitemap & schema markup",
+          "Direct Telegram & email inquiry notifications",
+          "Zero-bloat animations honoring prefers-reduced-motion"
+        ]
+      },
+      "business-website": {
+        "title": "02. Multilingual Business Website",
+        "tagline": "UZ / RU / EN SSR architecture where every language ranks independently.",
+        "summary": "Full company presentation with dedicated URLs per language, clean editorial hierarchy, fast static generation, and structured case or product catalogs.",
+        "forWhom": "B2B companies, developers, clinics, and regional brands operating across Uzbekistan & CIS.",
+        "deliverables": [
+          "True / , /ru , /uz routes with hreflang & canonical tags",
+          "Editable content architecture without developer bottlenecks",
+          "Accessible navigation, keyboard search & dark/light theme parity",
+          "Analytics & Core Web Vitals optimization"
+        ]
+      },
+      "web-app-dashboard": {
+        "title": "03. Custom Web App & Dashboard",
+        "tagline": "Authenticated portals, user libraries, roles, and clean relational databases.",
+        "summary": "End-to-end TypeScript applications with NextAuth/JWT authentication, Prisma ORM, PostgreSQL or SQLite schemas, and Zod-validated APIs.",
+        "forWhom": "SaaS founders, internal operations teams, and media/catalog platforms.",
+        "deliverables": [
+          "PostgreSQL / SQLite schema design with Prisma migrations",
+          "Secure session auth, validation, and role boundaries",
+          "Server-cached external API wrappers keeping secrets off the client",
+          "Automated unit and browser end-to-end checks"
+        ]
+      },
+      "payments-integration": {
+        "title": "04. Payment & Insurance Flows (Payme / Click)",
+        "tagline": "Reliable checkout gateways, policy workflows, and strict input validation.",
+        "summary": "Battle-tested frontend and backend integration for Payme, Click, and multi-step insurance or booking forms where validation accuracy is critical.",
+        "forWhom": "Insurance portals, ticketing, local e-commerce, and service platforms in Uzbekistan.",
+        "deliverables": [
+          "Payme & Click payment initiation and callback verification",
+          "Multi-step validated forms with clear error recovery",
+          "Idempotent transaction state tracking in SQL",
+          "Security headers, rate limiting, and audit logging"
+        ]
+      },
+      "data-automation": {
+        "title": "05. Data Portals & Excel-to-SQL Sync",
+        "tagline": "Turn messy spreadsheets and manual files into searchable relational systems.",
+        "summary": "Automated pipelines that parse Excel spreadsheets, validate rows against schemas, and synchronize records cleanly into SQLite or PostgreSQL portals.",
+        "forWhom": "Insurance teams, back-office operations, and analytics-heavy organizations.",
+        "deliverables": [
+          "Excel/CSV ingestion with row-level Zod validation & diff reporting",
+          "Relational SQLite or PostgreSQL synchronization",
+          "Filterable internal admin tables with export",
+          "Python or Node.js automation connectors"
+        ]
+      }
+    }
+  },
+  "work": {
+    "kicker": "Featured Case Studies",
+    "headingBefore": "Selected ",
+    "headingItalic": "production work",
+    "subheading": "Four live public repositories inspected by real architecture, stack decisions, and live deployment URLs.",
+    "viewAll": "View all case studies",
+    "readCase": "Inspect case study",
+    "liveSite": "Live deployment",
+    "sourceCode": "GitHub repository",
+    "orderSimilar": "Order something similar",
+    "problemLabel": "Challenge",
+    "solutionLabel": "Engineering Approach",
+    "architectureLabel": "Architecture & Trade-offs",
+    "desktopPreview": "Desktop (1440px)",
+    "mobilePreview": "Mobile (390px)",
+    "filterAll": "All Work",
+    "backToWork": "All case studies",
+    "codeLabel": "Production Code Excerpt",
+    "stackLabel": "Verified Stack",
+    "prevCase": "Previous case",
+    "nextCase": "Next case",
+    "cases": {
+      "kinora": {
+        "tagline": "Cinema, Series & Anime Catalog · PostgreSQL + Prisma + Three.js",
+        "summary": "Full-stack movie and series platform isolating TMDB API reads inside server-only cached modules, paired with NextAuth authentication, denormalized PostgreSQL watchlists, and a subtle Three.js hero.",
+        "problem": "Media catalogs that fetch third-party APIs on the client expose secret keys, trigger cascading requests, and fail to persist authenticated personal watchlists cleanly across sessions.",
+        "solution": "Moved TMDB queries into Zod-validated Next.js Server Components with on-demand /api/tv/[id]/season/[n] loading, Prisma 7 (@prisma/adapter-pg) PostgreSQL persistence, and decoupled Three.js visuals.",
+        "highlights": [
+          "Prisma schema (User + ListItem) with composite uniqueness avoiding duplicate saves",
+          "NextAuth v5 + bcryptjs authentication protecting personal /library collections",
+          "On-demand season episode endpoints minimizing initial page payload",
+          "Server-only TMDB wrapper paired with React Three Fiber hero scene and Lenis scroll"
+        ]
+      },
+      "repoaudit": {
+        "tagline": "AppSec & Portfolio Readiness Studio · Next.js + Gemini API + Zod",
+        "summary": "Developer productivity console that inspects public GitHub repositories or pasted files, turning raw code bundles into structured security findings, refactor diff cards, action roadmaps, honest READMEs, and interview prep.",
+        "problem": "Manual pre-release code audits take hours of jumping across config files, API routes, and README claims without a repeatable rubric or prioritization budget.",
+        "solution": "Built an App Router console with dedicated API routes (/api/github/fetch, /api/audit, /api/refactor, /api/readme, /api/interview), strict Zod output schemas, and unit tests in lib/audit-engine.test.ts.",
+        "highlights": [
+          "Multi-source intake: sample presets, live GitHub repository fetch, or pasted file bundles",
+          "Configurable audit parameters (language EN/RU, findings cap, quick-win time budget)",
+          "Interactive RefactorCardDrawer with markdown rendering and interview Q&A generation",
+          "Tested deterministic audit rules alongside server-side @google/genai analysis"
+        ]
+      },
+      "umomax": {
+        "tagline": "Turnkey Homes Showcase in Uzbekistan · React + GSAP + i18next",
+        "summary": "Commercial real-estate platform showcasing turnkey residences across Tashkent, Samarkand, and regional cities with localized RU/UZ copy, GSAP ScrollTrigger choreography, Lenis inertia, and localized typography.",
+        "problem": "Property showcases with heavy photography and scroll effects often stutter on standard laptops and break alignment when switching between Russian and Uzbek copy.",
+        "solution": "Paired locally bundled @fontsource/manrope and @fontsource/playfair-display fonts with hardware-composited GSAP timelines, Lenis smooth scroll, MUI + Emotion tokens, and i18next dictionaries.",
+        "highlights": [
+          "Zero-FOUT local fonts preventing layout shift during hero headline hydration",
+          "Structured catalog displaying area, room count, district, and direct phone inquiries",
+          "GSAP ScrollTrigger parallax synchronized cleanly with Lenis smooth scroll",
+          "Instant RU / UZ localization powered by react-i18next"
+        ]
+      },
+      "core-code": {
+        "tagline": "Architectural Agency Showcase & Design DNA · Vite + Tailwind v4 + Motion",
+        "summary": "Monochrome Swiss editorial portfolio prototype pairing stark #FFFFFF and #111111 alternating surfaces, Playfair Display italic accents, cursor-tracked geometric rings, and interactive scope selection.",
+        "problem": "Service showcases frequently blend into generic dark templates with low contrast and indistinguishable card grids.",
+        "solution": "Engineered a high-contrast Swiss grid aesthetic separating dense engineering explanations from clean white space and interactive spring motion.",
+        "highlights": [
+          "Alternating paper (#FCFBF9) and velvet dark (#111111) case containers",
+          "60px architectural hairline grid with subtle monochrome depth",
+          "Spring physics micro-interactions and responsive mobile drawer navigation",
+          "Visual foundation adapted and upgraded for this full-stack Next.js platform"
+        ]
+      }
+    }
+  },
+  "process": {
+    "kicker": "How We Work",
+    "headingBefore": "Four transparent stages from ",
+    "headingItalic": "brief to launch",
+    "subheading": "Clear milestones, working preview links at every step, and production ownership transferred directly to you.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Brief & Technical Architecture",
+        "description": "You complete the 5-step order form or message directly on Telegram. I review goals, pages, integrations, and confirm realistic timeline and budget."
+      },
+      {
+        "number": "02",
+        "title": "Visual Prototype & Design System",
+        "description": "High-contrast layout, typography hierarchy, and real copy in English, Russian, or Uzbek — verified on desktop and mobile before heavy coding."
+      },
+      {
+        "number": "03",
+        "title": "Full-Stack Build & Preview Deploys",
+        "description": "Clean TypeScript implementation, relational database schemas, payment or Telegram integrations, and live staging links as features land."
+      },
+      {
+        "number": "04",
+        "title": "SEO, Speed Audit & Handover",
+        "description": "Automated browser tests, Lighthouse optimization, sitemap/OpenGraph verification, and clean repository plus documentation handover."
+      }
+    ]
+  },
+  "packages": {
+    "kicker": "Scope & Estimation",
+    "headingBefore": "Tailored ",
+    "headingItalic": "packages & estimator",
+    "subheading": "Pick a starting format or open the interactive 5-step wizard to configure integrations and timeline.",
+    "quoteBadge": "Get a quote",
+    "startingFrom": "From",
+    "openWizard": "Configure order",
+    "currencyUsd": "USD",
+    "currencyUzs": "UZS",
+    "timelineUnitWeeks": "weeks",
+    "timelineUnitDays": "working days"
+  },
+  "about": {
+    "kicker": "About",
+    "headingBefore": "Built by ",
+    "headingItalic": "Farrux Igamberdiev",
+    "lead": "Full-stack web developer based in Tashkent, Uzbekistan. Focused on turning product ideas into clean, resilient TypeScript code across frontend craft and database design.",
+    "details": [
+      {
+        "label": "Frontend Craft",
+        "text": "JavaScript, TypeScript, React 19, Next.js App Router, Vue 3, Tailwind CSS, GSAP, Three.js, and intentional cursor/motion mechanics."
+      },
+      {
+        "label": "Backend & Data",
+        "text": "Node.js APIs, PostgreSQL, SQLite, Prisma ORM, NextAuth authentication, Excel-to-SQLite data portals, and Payme/Click payment workflows."
+      },
+      {
+        "label": "Environment & Workflow",
+        "text": "Linux, Git, VS Code, currently advancing in distributed Next.js architectures and microservices."
+      }
+    ],
+    "readMore": "Full profile & contact channels",
+    "profileKicker": "Engineer Profile",
+    "focusTitle": "Core Engineering Focus",
+    "experienceTitle": "Production Experience Highlights",
+    "experienceItems": [
+      {
+        "title": "Insurance Platforms & Local Payments",
+        "desc": "Built Payme and Click payment checkout integrations alongside complex multi-step policy validation flows."
+      },
+      {
+        "title": "Data Portals & Automation",
+        "desc": "Engineered pipelines converting multi-sheet Excel workbooks into structured relational SQLite & PostgreSQL portals."
+      },
+      {
+        "title": "Interactive UI & Spatial Motion",
+        "desc": "Crafted GSAP scroll choreography, Three.js scenes, and custom cursor/glitch mechanics that degrade cleanly for reduced motion."
+      }
+    ],
+    "channelsTitle": "Direct Contact & Channels",
+    "phoneAction": "Call",
+    "whatsappAction": "WhatsApp",
+    "downloadCv": "Download CV (PDF)"
+  },
+  "lab": {
+    "kicker": "Lab & Experiments",
+    "headingBefore": "More public ",
+    "headingItalic": "repositories",
+    "subheading": "Focused experiments exploring Vue 3, Three.js admin interfaces, and Swiss motion systems.",
+    "liveLink": "Live",
+    "repoLink": "GitHub",
+    "items": {
+      "core-code": "Architectural monochrome portfolio prototype establishing our Swiss-grid visual DNA.",
+      "admin-panel": "Next.js 16 operational dashboard combining Three.js visuals, Recharts, Zustand, and JOSE JWT auth.",
+      "vue-app": "Lightweight Vue 3.5 + Vite reactive interface built for fast client-side state experiments."
+    }
+  },
+  "faq": {
+    "kicker": "FAQ",
+    "headingBefore": "Common questions before ",
+    "headingItalic": "starting a project",
+    "items": [
+      {
+        "q": "What happens right after I submit the order form?",
+        "a": "Your brief gets a unique reference number and arrives immediately in my Telegram and email inbox. I review the scope and reply via your preferred channel with clarifying questions or a concrete plan."
+      },
+      {
+        "q": "Can you build websites in Uzbek, Russian, and English?",
+        "a": "Yes. Just like this portfolio, every language gets dedicated clean URLs, localized SEO tags, and proper Cyrillic/Uzbek Latin typography rather than client-only text swaps."
+      },
+      {
+        "q": "Do you integrate Payme, Click, or custom Telegram bots?",
+        "a": "Yes. I have practical experience integrating Payme and Click payment flows for insurance and service portals alongside Telegram Bot API order notifications and internal Excel-to-SQL pipelines."
+      },
+      {
+        "q": "Do I receive the source code and deployment access?",
+        "a": "Yes. All code is delivered in clean TypeScript via GitHub with environment templates and setup documentation so your team owns the repository."
+      }
+    ]
+  },
+  "ctaBanner": {
+    "kicker": "Ready to launch",
+    "headingBefore": "Have a website or web app ",
+    "headingItalic": "in mind",
+    "headingAfter": "?",
+    "body": "Configure your scope in 2 minutes through the interactive order wizard or reach out directly on Telegram.",
+    "primary": "Order a website",
+    "secondary": "Message on Telegram"
+  },
+  "order": {
+    "kicker": "Order Wizard · 5 Steps",
+    "headingBefore": "Configure your ",
+    "headingItalic": "website order",
+    "subheading": "Select the type of build, visual finish, integrations, and timeline. No commitment until we confirm scope together.",
+    "stepLabel": "Step",
+    "ofLabel": "of",
+    "back": "Previous step",
+    "next": "Continue",
+    "submit": "Submit order request",
+    "submitting": "Sending request...",
+    "steps": {
+      "1": {
+        "title": "1. What are we building?",
+        "hint": "Choose the format closest to your goal."
+      },
+      "2": {
+        "title": "2. Visual craft & motion tier",
+        "hint": "From crisp typography to full Three.js spatial scenes."
+      },
+      "3": {
+        "title": "3. Integrations & capabilities",
+        "hint": "Select every module your business needs."
+      },
+      "4": {
+        "title": "4. Timeline & budget comfort",
+        "hint": "Helps tailor architecture to your launch window."
+      },
+      "5": {
+        "title": "5. Contact details & brief",
+        "hint": "Where should I send the technical proposal?"
+      }
+    },
+    "designTiers": {
+      "essential": {
+        "title": "Essential Swiss Clarity",
+        "desc": "Razor-sharp typography, instant loading, subtle hover & focus feedback."
+      },
+      "interactive": {
+        "title": "Fluid Interactive",
+        "desc": "Spring physics, GSAP/Motion transitions, command palette & micro-feedback."
+      },
+      "flagship-3d": {
+        "title": "Flagship 3D / Spatial",
+        "desc": "Hardware-aware Three.js / WebGL centerpiece with custom interactive mechanics."
+      }
+    },
+    "timelines": {
+      "flexible": {
+        "title": "Flexible schedule",
+        "desc": "Steady pace without rush."
+      },
+      "standard": {
+        "title": "Standard sprint",
+        "desc": "Balanced delivery with staging previews."
+      },
+      "priority": {
+        "title": "Priority launch",
+        "desc": "Dedicated sprint for tight deadlines."
+      }
+    },
+    "integrations": {
+      "multilang": "Multilingual (UZ / RU / EN SSR)",
+      "payme-click": "Payme / Click payments",
+      "cms-admin": "Admin panel / CMS",
+      "excel-sync": "Excel -> SQLite / Postgres sync",
+      "seo-analytics": "Technical SEO & analytics",
+      "telegram-bot": "Telegram order alerts / bot"
+    },
+    "budgets": {
+      "under-1k": "Under $1,000",
+      "1k-3k": "$1,000 – $3,000",
+      "3k-7k": "$3,000 – $7,000",
+      "7k-plus": "$7,000+",
+      "unsure": "Not sure yet — suggest best fit"
+    },
+    "form": {
+      "name": "Your name",
+      "namePlaceholder": "Aziz Karimov",
+      "company": "Company or project (optional)",
+      "companyPlaceholder": "Studio / Startup name",
+      "channel": "Preferred reply channel",
+      "channels": {
+        "telegram": "Telegram (@username or phone)",
+        "email": "Email",
+        "phone": "Phone / WhatsApp"
+      },
+      "contactValue": "Telegram @handle, phone, or email",
+      "contactPlaceholder": "@username or +998 90 123 45 67",
+      "email": "Confirmation email (optional)",
+      "emailPlaceholder": "you@company.com",
+      "notes": "Project goals, target audience & key pages",
+      "notesPlaceholder": "Describe what the website needs to accomplish, reference sites you like, or key integrations...",
+      "privacyNote": "By submitting, you agree to the privacy notice for handling your inquiry.",
+      "summaryTitle": "Order summary",
+      "estimateLabel": "Indicative range",
+      "quoteOnlyNote": "Exact pricing is confirmed after reviewing your brief.",
+      "timelineLabel": "Estimated pace",
+      "inspiredBy": "Reference project",
+      "securityCheck": "Spam protection check"
+    },
+    "success": {
+      "kicker": "Order received",
+      "title": "Thank you! Your request is logged.",
+      "referenceLabel": "Reference ID",
+      "body": "I will review your brief and respond via your chosen contact channel.",
+      "telegramNote": "Telegram alert delivered.",
+      "fallbackNote": "Saved — if urgent, feel free to ping directly on Telegram.",
+      "newOrder": "Configure another brief",
+      "backHome": "Return home"
+    },
+    "errors": {
+      "rateLimited": "Too many submissions from this connection. Please wait 15 minutes or reach out on Telegram.",
+      "botDetected": "Automated submission check failed. Please retry or message on Telegram.",
+      "validationFailed": "Please review highlighted fields before submitting.",
+      "serverError": "Delivery failed temporarily. Please email farruxwebsitedeveloper@gmail.com or message on Telegram."
+    },
+    "validation": {
+      "nameMin": "Please enter at least 2 characters for your name.",
+      "nameMax": "Name must stay under 100 characters.",
+      "contactMin": "Please enter your Telegram handle, phone, or email.",
+      "contactMax": "Contact value is too long.",
+      "emailInvalid": "Please enter a valid email address.",
+      "notesMin": "Please write at least 10 characters describing your project.",
+      "notesMax": "Brief must stay under 3000 characters."
+    }
+  },
+  "privacy": {
+    "kicker": "Privacy Policy",
+    "heading": "How inquiry data is handled",
+    "updated": "Last updated: 2026",
+    "sections": [
+      {
+        "title": "Information Collected",
+        "body": "When you submit the order wizard, only the details you type into the form (name, contact handle, project preferences, and brief) are processed to evaluate and reply to your inquiry."
+      },
+      {
+        "title": "Delivery & Storage",
+        "body": "Submissions are forwarded securely to Farrux Igamberdiev's Telegram notification bot and transactional email inbox. No sensitive data is sold, shared with third-party advertisers, or printed to public logs."
+      },
+      {
+        "title": "Data Deletion Requests",
+        "body": "Email farruxwebsitedeveloper@gmail.com at any time to request updating or removing your inquiry details."
+      }
+    ]
+  },
+  "footer": {
+    "tagline": "Full-Stack Web Architect · Tashkent, Uzbekistan",
+    "navHeading": "Navigation",
+    "connectHeading": "Connect",
+    "privacy": "Privacy",
+    "rights": "Farrux Igamberdiev. Built with Next.js & TypeScript."
+  },
+  "command": {
+    "placeholder": "Jump to section, case study, language, or order wizard...",
+    "empty": "No matching commands.",
+    "groups": {
+      "pages": "Pages & Sections",
+      "work": "Case Studies",
+      "actions": "Quick Actions"
+    },
+    "actions": {
+      "order": "Start a Website Order",
+      "toggleTheme": "Toggle Dark / Light Theme",
+      "copyEmail": "Copy Email Address",
+      "copiedEmail": "Email copied to clipboard",
+      "langEn": "Switch Language -> English (EN)",
+      "langRu": "Switch Language -> Русский (RU)",
+      "langUz": "Switch Language -> O‘zbek (UZ)"
+    }
+  },
+  "notFound": {
+    "code": "404",
+    "heading": "This route does not exist.",
+    "body": "The page may have moved or the URL has a typo. Jump back home or configure your website brief.",
+    "home": "Back to Home",
+    "order": "Order a website"
+  }
+}

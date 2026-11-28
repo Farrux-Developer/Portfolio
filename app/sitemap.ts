@@ -1,32 +1,46 @@
 import type { MetadataRoute } from 'next';
-import { siteConfig } from '@/config';
-import { getAllBlogPosts } from '@/lib/blog';
+import { siteConfig, type LocaleCode } from '@/config';
+import { getCanonicalSiteUrl } from '@/lib/env';
+import { buildLocalizedPath } from '@/lib/seo';
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = siteConfig.siteUrl.replace(/\/$/, '');
+const LOCALES: readonly LocaleCode[] = ['en', 'ru', 'uz'];
 
-  const staticRoutes = ['', '/projects', '/about', '/blog', '/contact'].map(
-    (route) => ({
-      url: `${baseUrl}${route}`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: route === '' ? 1 : 0.8,
-    })
+function makeLocalizedEntries(
+  path: string,
+  priority: number,
+  changeFrequency: 'weekly' | 'monthly' | 'yearly'
+): MetadataRoute.Sitemap {
+  const baseUrl = getCanonicalSiteUrl();
+  const languages = Object.fromEntries(
+    LOCALES.map((loc) => [loc, `${baseUrl}${buildLocalizedPath(loc, path)}`])
   );
 
-  const projectRoutes = siteConfig.projects.map((project) => ({
-    url: `${baseUrl}/projects/${project.slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: 0.7,
+  return LOCALES.map((loc) => ({
+    url: `${baseUrl}${buildLocalizedPath(loc, path)}`,
+    lastModified: new Date('2026-11-28'),
+    changeFrequency,
+    priority: loc === 'en' ? priority : Number((priority * 0.95).toFixed(2)),
+    alternates: { languages },
   }));
+}
 
-  const blogRoutes = getAllBlogPosts().map((post) => ({
-    url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: new Date(post.date),
-    changeFrequency: 'yearly' as const,
-    priority: 0.6,
-  }));
+export default function sitemap(): MetadataRoute.Sitemap {
+  const staticPages = [
+    ...makeLocalizedEntries('/', 1.0, 'weekly'),
+    ...makeLocalizedEntries('/work', 0.9, 'monthly'),
+    ...makeLocalizedEntries('/services', 0.9, 'monthly'),
+    ...makeLocalizedEntries('/order', 0.95, 'monthly'),
+    ...makeLocalizedEntries('/about', 0.8, 'monthly'),
+    ...makeLocalizedEntries('/privacy', 0.3, 'yearly'),
+  ];
 
-  return [...staticRoutes, ...projectRoutes, ...blogRoutes];
+  const workPages = siteConfig.work.flatMap((item) =>
+    makeLocalizedEntries(`/work/${item.slug}`, 0.85, 'monthly')
+  );
+
+  const servicePages = siteConfig.services.flatMap((svc) =>
+    makeLocalizedEntries(`/services/${svc.slug}`, 0.85, 'monthly')
+  );
+
+  return [...staticPages, ...workPages, ...servicePages];
 }

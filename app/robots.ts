@@ -1,14 +1,16 @@
 import type { MetadataRoute } from 'next';
-import { siteConfig } from '@/config';
+import { getCanonicalSiteUrl } from '@/lib/env';
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = siteConfig.siteUrl.replace(/\/$/, '');
+  const baseUrl = getCanonicalSiteUrl();
   return {
-    rules: {
-      userAgent: '*',
-      allow: '/',
-      disallow: '/api/',
-    },
+    rules: [
+      {
+        userAgent: '*',
+        allow: '/',
+        disallow: ['/api/', '/admin'],
+      },
+    ],
     sitemap: `${baseUrl}/sitemap.xml`,
   };
 }

@@ -1,55 +1,74 @@
 'use client';
 
 import * as React from 'react';
-import { useRouter } from 'next/navigation';
+import { Command } from 'cmdk';
+import * as Dialog from '@radix-ui/react-dialog';
+import { useTheme } from 'next-themes';
+import { useTranslations } from 'next-intl';
+import { toast } from 'sonner';
 import {
   ArrowRight,
-  Calculator,
   Check,
-  Code2,
   Copy,
-  Download,
-  FileText,
-  Home,
-  Mail,
+  FileCode2,
+  Globe,
+  Layers,
+  Moon,
   Search,
-  User,
+  Sparkles,
+  Sun,
 } from 'lucide-react';
-import { siteConfig, pickLocale } from '@/config';
-import { useLanguage } from '@/components/language-provider';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-} from '@/components/ui/dialog';
+import { usePathname, useRouter } from '@/i18n/navigation';
+import { siteConfig } from '@/config';
+import { trackEvent } from '@/lib/analytics';
 
-export function CommandPalette() {
-  const router = useRouter();
-  const { locale, t } = useLanguage();
-  const [open, setOpen] = React.useState(false);
-  const [query, setQuery] = React.useState('');
+export function CommandPalette({
+  open: controlledOpen,
+  onOpenChange,
+}: {
+  open?: boolean;
+  onOpenChange?: (next: boolean) => void;
+} = {}) {
+  const [internalOpen, setInternalOpen] = React.useState(false);
+  const open = controlledOpen ?? internalOpen;
+  const setOpen = React.useCallback(
+    (next: boolean | ((prev: boolean) => boolean)) => {
+      const value = typeof next === 'function' ? next(open) : next;
+      if (onOpenChange) {
+        onOpenChange(value);
+      } else {
+        setInternalOpen(value);
+      }
+    },
+    [onOpenChange, open]
+  );
+
   const [copied, setCopied] = React.useState(false);
-  const inputRef = React.useRef<HTMLInputElement>(null);
-
-  const handleOpenChange = React.useCallback((nextOpen: boolean) => {
-    setOpen(nextOpen);
-    if (!nextOpen) {
-      setQuery('');
-    }
-  }, []);
+  const tCmd = useTranslations('command');
+  const tNav = useTranslations('nav');
+  const router = useRouter();
+  const pathname = usePathname();
+  const { resolvedTheme, setTheme } = useTheme();
 
   React.useEffect(() => {
+    if (controlledOpen !== undefined) {
+      if (controlledOpen) trackEvent('command_palette_open');
+      return;
+    }
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        setOpen((prev) => {
-          if (prev) setQuery('');
-          return !prev;
+        setInternalOpen((prev) => {
+          const next = !prev;
+          if (next) trackEvent('command_palette_open');
+          return next;
         });
       }
     };
-    const onCustomOpen = () => setOpen(true);
+    const onCustomOpen = () => {
+      trackEvent('command_palette_open');
+      setInternalOpen(true);
+    };
 
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('farrux-open-command', onCustomOpen);
@@ -57,163 +76,181 @@ export function CommandPalette() {
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('farrux-open-command', onCustomOpen);
     };
-  }, []);
+  }, [controlledOpen]);
 
-  const navigate = (href: string) => {
-    handleOpenChange(false);
+  const goTo = (href: string, locale?: 'en' | 'ru' | 'uz') => {
+    setOpen(false);
+    if (locale) {
+      router.replace(pathname, { locale });
+      return;
+    }
     router.push(href);
   };
 
-  const handleCopyEmail = async () => {
+  const copyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(siteConfig.email);
+      await navigator.clipboard.writeText(siteConfig.owner.email);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 1600);
+      toast.success(tCmd('actions.copiedEmail'));
+      window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      setCopied(false);
+      window.location.href = siteConfig.socials.email;
     }
   };
 
-  const q = query.trim().toLowerCase();
-
-  const pages = [
-    { label: 'Home', href: '/', icon: Home },
-    { label: t.nav.projects, href: '/projects', icon: Code2 },
-    { label: t.nav.calculator, href: '/#calculator', icon: Calculator },
-    { label: t.nav.about, href: '/about', icon: User },
-    { label: t.nav.blog, href: '/blog', icon: FileText },
-    { label: t.nav.contact, href: '/contact', icon: Mail },
-  ].filter((item) => item.label.toLowerCase().includes(q));
-
-  const projects = siteConfig.projects.filter(
-    (p) =>
-      p.title.toLowerCase().includes(q) ||
-      pickLocale(p.subtitle, locale).toLowerCase().includes(q) ||
-      p.techStack.some((s) => s.toLowerCase().includes(q))
-  );
-
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent
-        hideCloseButton
-        onOpenAutoFocus={(e) => {
-          e.preventDefault();
-          inputRef.current?.focus();
-        }}
-        className="p-0"
-      >
-        <DialogTitle className="sr-only">Quick navigation command palette</DialogTitle>
-        <DialogDescription className="sr-only">
-          Search routes, portfolio repositories, or productivity actions.
-        </DialogDescription>
+    <Dialog.Root open={open} onOpenChange={setOpen}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="fixed inset-0 z-[70] bg-zinc-950/50 backdrop-blur-xs" />
+        <Dialog.Content
+          aria-label="Command palette"
+          className="fixed left-1/2 top-[16vh] z-[71] w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-2xl focus:outline-none dark:border-zinc-800 dark:bg-zinc-950"
+        >
+          <Dialog.Title className="sr-only">Command palette</Dialog.Title>
+          <Dialog.Description className="sr-only">
+            Navigate sections, inspect case studies, switch languages, or start a website order.
+          </Dialog.Description>
 
-        <div className="flex items-center gap-3 border-b border-slate-200 px-4 py-3 dark:border-slate-800">
-          <Search className="h-4 w-4 shrink-0 text-indigo-500" aria-hidden="true" />
-          <input
-            ref={inputRef}
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={t.commandPalette.placeholder}
-            className="w-full bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none dark:text-[#F8FAFC]"
-          />
-          <kbd className="rounded border border-slate-200 px-1.5 py-0.5 font-mono text-[10px] text-slate-400 dark:border-slate-800">
-            ESC
-          </kbd>
-        </div>
-
-        <div className="max-h-[60vh] space-y-4 overflow-y-auto p-3">
-          {pages.length === 0 && projects.length === 0 ? (
-            <p className="py-6 text-center text-sm text-slate-500">{t.commandPalette.empty}</p>
-          ) : null}
-
-          {pages.length > 0 && (
-            <div>
-              <p className="px-2 pb-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-slate-400">
-                {t.commandPalette.navigateGroup}
-              </p>
-              <div className="space-y-1">
-                {pages.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <button
-                      key={item.href}
-                      type="button"
-                      onClick={() => navigate(item.href)}
-                      className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm font-medium text-slate-800 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-slate-200 dark:hover:bg-slate-900"
-                    >
-                      <span className="flex items-center gap-2.5">
-                        <Icon className="h-4 w-4 text-indigo-500" aria-hidden="true" />
-                        {item.label}
-                      </span>
-                      <ArrowRight className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
-                    </button>
-                  );
-                })}
-              </div>
+          <Command className="flex flex-col">
+            <div className="flex items-center gap-3 border-b border-zinc-200 px-4 py-3 dark:border-zinc-800">
+              <Search className="h-4 w-4 shrink-0 text-zinc-400" aria-hidden="true" />
+              <Command.Input
+                placeholder={tCmd('placeholder')}
+                className="w-full bg-transparent text-sm text-zinc-950 placeholder:text-zinc-400 focus:outline-none dark:text-white"
+              />
+              <kbd className="rounded border border-zinc-200 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 dark:border-zinc-800">
+                ESC
+              </kbd>
             </div>
-          )}
 
-          {projects.length > 0 && (
-            <div>
-              <p className="px-2 pb-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-slate-400">
-                {t.commandPalette.projectsGroup}
-              </p>
-              <div className="space-y-1">
-                {projects.map((project) => (
-                  <button
-                    key={project.slug}
-                    type="button"
-                    onClick={() => navigate(`/projects/${project.slug}`)}
-                    className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:hover:bg-slate-900"
+            <Command.List className="max-h-80 overflow-y-auto p-2">
+              <Command.Empty className="px-4 py-8 text-center text-sm text-zinc-500">
+                {tCmd('empty')}
+              </Command.Empty>
+
+              <Command.Group
+                heading={tCmd('groups.actions')}
+                className="px-2 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-500"
+              >
+                <Command.Item
+                  onSelect={() => goTo('/order')}
+                  className="flex cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-900 aria-selected:bg-zinc-100 dark:text-zinc-100 dark:aria-selected:bg-zinc-900"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <Sparkles className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+                    <span>{tCmd('actions.order')}</span>
+                  </span>
+                  <ArrowRight className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
+                </Command.Item>
+
+                <Command.Item
+                  onSelect={() => {
+                    setTheme(resolvedTheme === 'dark' ? 'light' : 'dark');
+                    setOpen(false);
+                  }}
+                  className="flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm text-zinc-800 aria-selected:bg-zinc-100 dark:text-zinc-200 dark:aria-selected:bg-zinc-900"
+                >
+                  {resolvedTheme === 'dark' ? (
+                    <Sun className="h-4 w-4 text-zinc-500" aria-hidden="true" />
+                  ) : (
+                    <Moon className="h-4 w-4 text-zinc-500" aria-hidden="true" />
+                  )}
+                  <span>{tCmd('actions.toggleTheme')}</span>
+                </Command.Item>
+
+                <Command.Item
+                  onSelect={copyEmail}
+                  className="flex cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 text-sm text-zinc-800 aria-selected:bg-zinc-100 dark:text-zinc-200 dark:aria-selected:bg-zinc-900"
+                >
+                  <span className="flex items-center gap-2.5">
+                    {copied ? (
+                      <Check className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+                    ) : (
+                      <Copy className="h-4 w-4 text-zinc-500" aria-hidden="true" />
+                    )}
+                    <span>{copied ? tCmd('actions.copiedEmail') : tCmd('actions.copyEmail')}</span>
+                  </span>
+                  <span className="font-mono text-xs text-zinc-400">{siteConfig.owner.email}</span>
+                </Command.Item>
+
+                <Command.Item
+                  onSelect={() => goTo(pathname, 'en')}
+                  className="flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-zinc-700 aria-selected:bg-zinc-100 dark:text-zinc-300 dark:aria-selected:bg-zinc-900"
+                >
+                  <Globe className="h-4 w-4 text-zinc-500" aria-hidden="true" />
+                  <span>{tCmd('actions.langEn')}</span>
+                </Command.Item>
+                <Command.Item
+                  onSelect={() => goTo(pathname, 'ru')}
+                  className="flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-zinc-700 aria-selected:bg-zinc-100 dark:text-zinc-300 dark:aria-selected:bg-zinc-900"
+                >
+                  <Globe className="h-4 w-4 text-zinc-500" aria-hidden="true" />
+                  <span>{tCmd('actions.langRu')}</span>
+                </Command.Item>
+                <Command.Item
+                  onSelect={() => goTo(pathname, 'uz')}
+                  className="flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-zinc-700 aria-selected:bg-zinc-100 dark:text-zinc-300 dark:aria-selected:bg-zinc-900"
+                >
+                  <Globe className="h-4 w-4 text-zinc-500" aria-hidden="true" />
+                  <span>{tCmd('actions.langUz')}</span>
+                </Command.Item>
+              </Command.Group>
+
+              <Command.Group
+                heading={tCmd('groups.pages')}
+                className="px-2 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-500"
+              >
+                <Command.Item
+                  onSelect={() => goTo('/')}
+                  className="flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-zinc-800 aria-selected:bg-zinc-100 dark:text-zinc-200 dark:aria-selected:bg-zinc-900"
+                >
+                  <Layers className="h-4 w-4 text-zinc-500" aria-hidden="true" />
+                  <span>Home</span>
+                </Command.Item>
+                <Command.Item
+                  onSelect={() => goTo('/services')}
+                  className="flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-zinc-800 aria-selected:bg-zinc-100 dark:text-zinc-200 dark:aria-selected:bg-zinc-900"
+                >
+                  <Layers className="h-4 w-4 text-zinc-500" aria-hidden="true" />
+                  <span>{tNav('services')}</span>
+                </Command.Item>
+                <Command.Item
+                  onSelect={() => goTo('/work')}
+                  className="flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-zinc-800 aria-selected:bg-zinc-100 dark:text-zinc-200 dark:aria-selected:bg-zinc-900"
+                >
+                  <FileCode2 className="h-4 w-4 text-zinc-500" aria-hidden="true" />
+                  <span>{tNav('work')}</span>
+                </Command.Item>
+                <Command.Item
+                  onSelect={() => goTo('/about')}
+                  className="flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-zinc-800 aria-selected:bg-zinc-100 dark:text-zinc-200 dark:aria-selected:bg-zinc-900"
+                >
+                  <Layers className="h-4 w-4 text-zinc-500" aria-hidden="true" />
+                  <span>{tNav('about')}</span>
+                </Command.Item>
+              </Command.Group>
+
+              <Command.Group
+                heading={tCmd('groups.work')}
+                className="px-2 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-500"
+              >
+                {siteConfig.work.map((item) => (
+                  <Command.Item
+                    key={item.slug}
+                    onSelect={() => goTo(`/work/${item.slug}`)}
+                    className="flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-sm text-zinc-800 aria-selected:bg-zinc-100 dark:text-zinc-200 dark:aria-selected:bg-zinc-900"
                   >
-                    <div className="min-w-0 pr-3">
-                      <span className="block text-sm font-semibold text-slate-900 dark:text-[#F8FAFC]">
-                        {project.title}
-                      </span>
-                      <span className="block truncate text-xs text-slate-500 dark:text-slate-400">
-                        {pickLocale(project.subtitle, locale)}
-                      </span>
-                    </div>
-                    <span className="shrink-0 font-mono text-xs text-indigo-600 dark:text-indigo-400">
-                      {project.category}
+                    <span className="font-medium">{item.title}</span>
+                    <span className="font-mono text-xs text-zinc-400">
+                      {item.category}
                     </span>
-                  </button>
+                  </Command.Item>
                 ))}
-              </div>
-            </div>
-          )}
-
-          <div>
-            <p className="px-2 pb-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-slate-400">
-              {t.commandPalette.actionsGroup}
-            </p>
-            <div className="grid gap-1 sm:grid-cols-2">
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="flex items-center gap-2 rounded-xl px-3 py-2 text-left text-sm font-medium text-slate-800 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-slate-200 dark:hover:bg-slate-900"
-              >
-                {copied ? (
-                  <Check className="h-4 w-4 text-emerald-500" aria-hidden="true" />
-                ) : (
-                  <Copy className="h-4 w-4 text-indigo-500" aria-hidden="true" />
-                )}
-                <span>{copied ? t.commandPalette.copiedEmail : t.commandPalette.copyEmail}</span>
-              </button>
-              <a
-                href={siteConfig.resumeUrl}
-                download="Farrux-CV.pdf"
-                onClick={() => handleOpenChange(false)}
-                className="flex items-center gap-2 rounded-xl px-3 py-2 text-left text-sm font-medium text-slate-800 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-slate-200 dark:hover:bg-slate-900"
-              >
-                <Download className="h-4 w-4 text-indigo-500" aria-hidden="true" />
-                <span>{t.commandPalette.downloadCv}</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </DialogContent>
-    </Dialog>
+              </Command.Group>
+            </Command.List>
+          </Command>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }

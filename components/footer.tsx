@@ -1,98 +1,139 @@
-'use client';
+import {
+  ArrowUpRight,
+  Github,
+  Linkedin,
+  Mail,
+  MessageCircle,
+  Send,
+  Youtube,
+} from 'lucide-react';
+import { getLocale, getTranslations } from 'next-intl/server';
+import { Link } from '@/i18n/navigation';
+import { siteConfig, type LocaleCode } from '@/config';
 
-import Link from 'next/link';
-import { ArrowRight, Github, Mail, Send, Youtube } from 'lucide-react';
-import { siteConfig } from '@/config';
-import { useLanguage } from '@/components/language-provider';
-import { Button } from '@/components/ui/button';
+export async function Footer() {
+  const locale = (await getLocale()) as LocaleCode;
+  const tFooter = await getTranslations('footer');
+  const tNav = await getTranslations('nav');
+  const tCta = await getTranslations('ctaBanner');
 
-export function Footer() {
-  const { t } = useLanguage();
-  const year = new Date().getFullYear();
+  const ownerName =
+    locale === 'ru'
+      ? siteConfig.owner.nameRu
+      : locale === 'uz'
+        ? siteConfig.owner.nameUz
+        : siteConfig.owner.nameEn;
+
+  const socials = [
+    { label: 'GitHub', href: siteConfig.socials.github, Icon: Github },
+    { label: 'LinkedIn', href: siteConfig.socials.linkedin, Icon: Linkedin },
+    { label: 'Telegram', href: siteConfig.socials.telegramDm, Icon: Send },
+    { label: 'YouTube', href: siteConfig.socials.youtube, Icon: Youtube },
+    { label: 'WhatsApp', href: siteConfig.owner.whatsappHref, Icon: MessageCircle },
+    { label: 'Email', href: siteConfig.socials.email, Icon: Mail },
+  ];
 
   return (
-    <footer className="border-t border-slate-200/80 bg-white dark:border-slate-800/80 dark:bg-[#0F172A]">
-      {/* Conversion CTA Panel */}
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-slate-800 bg-[#0F172A] px-6 py-12 text-center text-[#F8FAFC] sm:px-12 sm:py-16 dark:bg-slate-900/60">
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-indigo-400">
-            {t.footer.kicker}
+    <footer className="relative z-10 border-t border-zinc-200 bg-white pt-20 pb-12 dark:border-zinc-800 dark:bg-[#09090B]">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {/* Monumental editorial CTA echoing CORE-CODE */}
+        <div className="mx-auto mb-16 max-w-3xl text-center">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
+            {tCta('kicker')}
           </p>
-          <h2 className="mx-auto mt-4 max-w-2xl text-balance font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-            {t.footer.headingBefore}
-            <span className="bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] bg-clip-text text-transparent">
-              {t.footer.headingGradient}
+          <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-zinc-950 sm:text-5xl dark:text-white">
+            {tCta('headingBefore')}
+            <span className="font-serif font-normal italic text-zinc-700 dark:text-zinc-300">
+              {tCta('headingItalic')}
             </span>
+            {tCta('headingAfter')}
           </h2>
-          <p className="mx-auto mt-4 max-w-[60ch] text-sm leading-relaxed text-slate-300 sm:text-base">
-            {t.footer.body}
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-zinc-400">
+            {tCta('body')}
           </p>
-          <div className="mt-8 flex justify-center">
-            <Button asChild size="lg">
-              <Link href="/contact">
-                <span>{t.footer.cta}</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </Button>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="/order"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-zinc-950 px-7 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+            >
+              <span>{tCta('primary')}</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <a
+              href={siteConfig.socials.telegramDm}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-zinc-300 bg-white px-6 py-3 text-sm font-medium text-zinc-800 transition-colors duration-150 hover:border-zinc-950 hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-500"
+            >
+              <Send className="h-4 w-4" aria-hidden="true" />
+              <span>{tCta('secondary')}</span>
+            </a>
           </div>
         </div>
-      </div>
 
-      {/* Bottom Bar */}
-      <div className="border-t border-slate-200/80 dark:border-slate-800/80">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
-          <div>
-            <Link
-              href="/"
-              className="font-display text-base font-bold tracking-wider text-slate-900 dark:text-[#F8FAFC]"
-            >
-              {siteConfig.brandMark}
-            </Link>
-            <p className="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
-              {t.footer.roleLine} · {siteConfig.location}
+        <div className="grid gap-8 border-t border-zinc-200 pt-10 md:grid-cols-12 dark:border-zinc-800">
+          <div className="md:col-span-4">
+            <p className="font-display text-sm font-bold tracking-[0.16em] text-zinc-950 dark:text-white">
+              {siteConfig.owner.shortBrand}
+            </p>
+            <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+              {ownerName}
+            </p>
+            <p className="mt-1 font-mono text-xs text-zinc-500 dark:text-zinc-400">
+              {tFooter('tagline')}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-5 text-sm">
-            <a
-              href={siteConfig.socials.telegram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-slate-600 transition-colors hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400"
-            >
-              <Send className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Telegram</span>
-            </a>
-            <a
-              href={siteConfig.socials.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-slate-600 transition-colors hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400"
-            >
-              <Github className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>GitHub</span>
-            </a>
-            <a
-              href={siteConfig.socials.youtube}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-slate-600 transition-colors hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400"
-            >
-              <Youtube className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>YouTube</span>
-            </a>
-            <a
-              href={siteConfig.socials.email}
-              className="inline-flex items-center gap-1.5 text-slate-600 transition-colors hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400"
-            >
-              <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Email</span>
-            </a>
+          <div className="md:col-span-4">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+              {tFooter('navHeading')}
+            </p>
+            <nav aria-label="Footer navigation" className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              <Link href="/services" className="text-zinc-700 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white">
+                {tNav('services')}
+              </Link>
+              <Link href="/work" className="text-zinc-700 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white">
+                {tNav('work')}
+              </Link>
+              <Link href="/about" className="text-zinc-700 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white">
+                {tNav('about')}
+              </Link>
+              <Link href="/order" className="text-zinc-700 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white">
+                {tNav('orderCta')}
+              </Link>
+              <Link href="/privacy" className="text-zinc-700 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white">
+                {tFooter('privacy')}
+              </Link>
+            </nav>
           </div>
 
-          <p className="font-mono text-xs text-slate-500 dark:text-slate-400">
-            © {year} {siteConfig.name}. {t.footer.rights}
-          </p>
+          <div className="md:col-span-4">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+              {tFooter('connectHeading')}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {socials.map(({ label, href, Icon }) => {
+                const isExternal = href.startsWith('http');
+                return (
+                  <a
+                    key={label}
+                    href={href}
+                    target={isExternal ? '_blank' : undefined}
+                    rel={isExternal ? 'noopener noreferrer' : undefined}
+                    aria-label={label}
+                    title={label}
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-700 transition-colors hover:border-zinc-900 hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-600 dark:hover:text-white"
+                  >
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-10 border-t border-zinc-200/80 pt-6 text-center text-xs text-zinc-500 md:text-left dark:border-zinc-800/80 dark:text-zinc-400">
+          © {new Date().getFullYear()} {tFooter('rights')}
         </div>
       </div>
     </footer>
