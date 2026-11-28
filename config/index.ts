@@ -37,6 +37,14 @@ export interface ServiceItemConfig {
   stack: string[];
 }
 
+export interface ContactConfig {
+  email: string;
+  telegramDm: string;
+  phoneHref: string;
+  whatsappHref: string;
+  responsePromise: string;
+}
+
 export const siteConfig = {
   owner: {
     nameEn: 'Farrux Igamberdiev',
@@ -62,6 +70,13 @@ export const siteConfig = {
     youtube: 'https://www.youtube.com/channel/UC96bbw9mTZi9bT_QZcKBnSA',
     email: 'mailto:farruxwebsitedeveloper@gmail.com',
   },
+  contact: {
+    email: 'farruxwebsitedeveloper@gmail.com',
+    telegramDm: 'https://t.me/far_rux0',
+    phoneHref: 'tel:+998333030340',
+    whatsappHref: 'https://wa.me/998333030340',
+    responsePromise: 'I usually reply within 24 hours.',
+  } satisfies ContactConfig,
   techMarquee: [
     'TypeScript',
     'Next.js',
