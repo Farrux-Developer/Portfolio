@@ -14,7 +14,7 @@ Production portfolio and website-intake platform built with **Next.js App Router
 - `config/index.ts` — Owner profile, contact metadata (`farruxwebsitedeveloper@gmail.com`, `@farrux_igamberdiev`), service definitions, and project repositories.
 - `config/pricing.config.ts` — Pricing brackets, timelines, and order estimate calculation logic.
 - `messages/{en,ru,uz}.json` — Localized UI copy, case studies, service descriptions, and order wizard labels.
-- `lib/order-service.ts` & `app/api/order/route.ts` — Validated, rate-limited website order processing with Resend email delivery (`ORDER_TO_EMAIL` defaulting to `farruxwebsitedeveloper@gmail.com`) and optional Telegram Bot alerts.
+- `lib/order-service.ts` & `app/api/order/route.ts` — Validated, rate-limited website order processing with prefilled mailto generation, clipboard brief copy, direct delivery to `farruxwebsitedeveloper@gmail.com` (`ORDER_TO_EMAIL`), optional standard SMTP (via nodemailer), and optional Telegram Bot alerts.
 - `public/Farrux-CV.pdf` — Printable one-page PDF resume linked from the About and hero views.
 
 ## Local Development
@@ -36,6 +36,6 @@ NODE_ENV=production bun run build
 
 ## Vercel Deployment Checklist
 
-1. **Configure Environment Variables**: Set `APP_URL`, `NEXT_PUBLIC_APP_URL`, `RESEND_API_KEY`, `ORDER_FROM_EMAIL`, `ORDER_TO_EMAIL=farruxwebsitedeveloper@gmail.com`, and optional Telegram / Turnstile / Upstash keys in Vercel.
+1. **Configure Environment Variables**: Set `APP_URL`, `NEXT_PUBLIC_APP_URL`, `ORDER_TO_EMAIL=farruxwebsitedeveloper@gmail.com`, and optional SMTP (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`) / Telegram / Turnstile / Upstash keys in Vercel.
 2. **Deploy via GitHub**: Connect the repository (`Framework Preset: Next.js`) with zero custom build overrides.
 3. **Verify Routes & Delivery**: Test `/`, `/work/kinora`, `/order`, `POST /api/order`, `/sitemap.xml`, `/robots.txt`, and `/opengraph-image`.

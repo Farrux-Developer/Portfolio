@@ -6,9 +6,17 @@ export const env = createEnv({
     APP_URL: z.string().url().optional(),
     TELEGRAM_BOT_TOKEN: z.string().min(1).optional(),
     TELEGRAM_CHAT_ID: z.string().min(1).optional(),
-    RESEND_API_KEY: z.string().min(1).optional(),
-    ORDER_FROM_EMAIL: z.string().optional(),
-    ORDER_TO_EMAIL: z.string().email().optional(),
+    ORDER_TO_EMAIL: z
+      .string()
+      .email()
+      .optional()
+      .default('farruxwebsitedeveloper@gmail.com'),
+    SMTP_HOST: z.string().min(1).optional(),
+    SMTP_PORT: z.string().regex(/^\d+$/).transform(Number).optional(),
+    SMTP_USER: z.string().min(1).optional(),
+    SMTP_PASS: z.string().min(1).optional(),
+    SMTP_SECURE: z.enum(['true', 'false']).optional(),
+    SMTP_FROM: z.string().optional(),
     TURNSTILE_SECRET_KEY: z.string().min(1).optional(),
     UPSTASH_REDIS_REST_URL: z.string().url().optional(),
     UPSTASH_REDIS_REST_TOKEN: z.string().min(1).optional(),
@@ -28,9 +36,14 @@ export const env = createEnv({
     APP_URL: process.env.APP_URL || undefined,
     TELEGRAM_BOT_TOKEN: process.env.TELEGRAM_BOT_TOKEN || undefined,
     TELEGRAM_CHAT_ID: process.env.TELEGRAM_CHAT_ID || undefined,
-    RESEND_API_KEY: process.env.RESEND_API_KEY || undefined,
-    ORDER_FROM_EMAIL: process.env.ORDER_FROM_EMAIL || undefined,
-    ORDER_TO_EMAIL: process.env.ORDER_TO_EMAIL || undefined,
+    ORDER_TO_EMAIL:
+      process.env.ORDER_TO_EMAIL || 'farruxwebsitedeveloper@gmail.com',
+    SMTP_HOST: process.env.SMTP_HOST || undefined,
+    SMTP_PORT: process.env.SMTP_PORT || undefined,
+    SMTP_USER: process.env.SMTP_USER || undefined,
+    SMTP_PASS: process.env.SMTP_PASS || undefined,
+    SMTP_SECURE: process.env.SMTP_SECURE || undefined,
+    SMTP_FROM: process.env.SMTP_FROM || undefined,
     TURNSTILE_SECRET_KEY: process.env.TURNSTILE_SECRET_KEY || undefined,
     UPSTASH_REDIS_REST_URL: process.env.UPSTASH_REDIS_REST_URL || undefined,
     UPSTASH_REDIS_REST_TOKEN: process.env.UPSTASH_REDIS_REST_TOKEN || undefined,

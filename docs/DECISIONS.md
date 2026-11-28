@@ -14,7 +14,7 @@
    - **Rationale**: Unapproved package numbers, fake response times, or invented quotes violate truthfulness rules. Keeping pure pricing/estimate math cleanly decoupled in `config/pricing.config.ts` allows instant activation via a single env flag once Farrux confirms final rates, while still rendering real step-by-step scope selection and package tiers (`"Get a quote"` / `"По запросу"` / `"So‘rov bo‘yicha"`).
 
 4. **Security & Order Delivery Pipeline (`app/actions/order.ts`)**
-   - **Decision**: Implement a Server Action pipeline with Zod validation, honeypot field, optional Cloudflare Turnstile verification, Upstash Redis (with in-memory sliding-window fallback) rate limiting, HTML-escaped Telegram Bot API messages (`parse_mode: 'HTML'`), Resend email notifications via `next/after`, and optional Postgres persistence when `DATABASE_URL` is configured.
+   - **Decision**: Implement a Server Action pipeline with Zod validation, honeypot field, optional Cloudflare Turnstile verification, Upstash Redis (with in-memory sliding-window fallback) rate limiting, HTML-escaped Telegram Bot API messages (`parse_mode: 'HTML'`), direct delivery to `farruxwebsitedeveloper@gmail.com` with prefilled mailto links, one-click brief copying, optional standard SMTP (nodemailer), and optional Postgres persistence when `DATABASE_URL` is configured.
    - **Rationale**: Ensures `/order` works cleanly across zero-config previews and full production environments without exposing secrets, leaking PII in server logs, or crashing when optional third-party credentials are absent.
 
 5. **Real Visual Assets & Performance Budget**

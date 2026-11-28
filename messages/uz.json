@@ -433,6 +433,13 @@
       "telegramNote": "Telegram xabarnomasi yuborildi.",
       "fallbackNote": "Saqlandi — shoshilinch bo‘lsa, tayyor xatni yuboring yoki Telegramdan yozing.",
       "emailDraftCta": "Email orqali yuborish",
+      "sendEmailBtn": "Email orqali jo‘natish (mailto)",
+      "copyBriefBtn": "Brifni nusxalash",
+      "copiedBtn": "Nusxalandi!",
+      "copiedToast": "Buyurtma brifi buferga nusxalandi.",
+      "copyFailed": "Avtomatik nusxalab bo‘lmadi. Quyidagi matndan qo‘lda nusxa oling.",
+      "messageTelegramBtn": "Telegramda yozish",
+      "orderSummary": "Brif xulosasi",
       "newOrder": "Yangi brif yuborish",
       "backHome": "Bosh sahifaga qaytish"
     },

@@ -433,6 +433,13 @@
       "telegramNote": "Telegram alert delivered.",
       "fallbackNote": "Saved — if urgent, send your prefilled email draft or message on Telegram.",
       "emailDraftCta": "Send email draft",
+      "sendEmailBtn": "Send via Email (mailto)",
+      "copyBriefBtn": "Copy order brief",
+      "copiedBtn": "Copied!",
+      "copiedToast": "Order brief copied to clipboard.",
+      "copyFailed": "Could not copy automatically. Please copy the brief below.",
+      "messageTelegramBtn": "Message on Telegram",
+      "orderSummary": "Order brief summary",
       "newOrder": "Configure another brief",
       "backHome": "Return home"
     },

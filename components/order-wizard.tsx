@@ -9,6 +9,8 @@ import {
   ArrowRight,
   Check,
   CheckCircle2,
+  Copy,
+  Mail,
   Send,
   ShieldCheck,
 } from 'lucide-react';
@@ -26,7 +28,10 @@ import {
   type TimelineTierId,
 } from '@/config/pricing.config';
 import { env, isPricingPublic } from '@/lib/env';
-import { buildMailtoOrderHref } from '@/lib/order-helpers';
+import {
+  buildMailtoOrderHref,
+  formatOrderEmailText,
+} from '@/lib/order-helpers';
 import { submitWebsiteOrder } from '@/app/actions/order';
 import { trackEvent } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
@@ -116,8 +121,11 @@ export function OrderWizard() {
     referenceId: string;
     telegramDelivered: boolean;
     emailDelivered: boolean;
+    recipientEmail: string;
     mailtoHref: string;
+    orderBriefText: string;
   } | null>(null);
+  const [copiedBrief, setCopiedBrief] = React.useState(false);
 
   React.useEffect(() => {
     const id = window.requestAnimationFrame(() => {
@@ -225,7 +233,7 @@ export function OrderWizard() {
     setFormError(null);
 
     try {
-      const result = await submitWebsiteOrder({
+      const submissionData = {
         projectType: state.projectType,
         designTier: state.designTier,
         timeline: state.timeline,
@@ -242,7 +250,9 @@ export function OrderWizard() {
         locale,
         websiteUrl: honeypot,
         turnstileToken,
-      });
+      };
+
+      const result = await submitWebsiteOrder(submissionData);
 
       if (!result.ok) {
         if (result.fieldErrors) {
@@ -255,33 +265,29 @@ export function OrderWizard() {
         return;
       }
 
+      const orderBriefText = formatOrderEmailText(
+        result.referenceId,
+        submissionData
+      );
+      const recipientEmail =
+        result.recipientEmail ||
+        siteConfig.contact.email ||
+        'farruxwebsitedeveloper@gmail.com';
+      const mailtoHref = buildMailtoOrderHref(
+        result.referenceId,
+        submissionData,
+        recipientEmail
+      );
+
       setReceipt({
         referenceId: result.referenceId,
         telegramDelivered: result.telegramDelivered,
         emailDelivered: result.emailDelivered,
-        mailtoHref: buildMailtoOrderHref(
-          result.referenceId,
-          {
-            projectType: state.projectType,
-            designTier: state.designTier,
-            timeline: state.timeline,
-            integrations: state.integrations,
-            budgetBracket: state.budgetBracket,
-            currency: state.currency,
-            name: state.name,
-            company: state.company,
-            contactChannel: state.contactChannel,
-            contactValue: state.contactValue,
-            email: state.email,
-            referenceCase: state.referenceCase,
-            notes: state.notes,
-            locale,
-            websiteUrl: honeypot,
-            turnstileToken,
-          },
-          siteConfig.contact.email
-        ),
+        recipientEmail,
+        mailtoHref,
+        orderBriefText,
       });
+      setCopiedBrief(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
       toast.success(`${t('success.title')} (${result.referenceId})`);
       trackEvent('order_submit_success', { projectType: state.projectType });
@@ -299,8 +305,21 @@ export function OrderWizard() {
     }
   };
 
+  const handleCopyBrief = async () => {
+    if (!receipt) return;
+    try {
+      await navigator.clipboard.writeText(receipt.orderBriefText);
+      setCopiedBrief(true);
+      toast.success(t('success.copiedToast'));
+      setTimeout(() => setCopiedBrief(false), 2500);
+    } catch {
+      toast.error(t('success.copyFailed'));
+    }
+  };
+
   const resetWizard = () => {
     setReceipt(null);
+    setCopiedBrief(false);
     setFieldErrors({});
     setFormError(null);
     setState((prev) => ({
@@ -349,25 +368,73 @@ export function OrderWizard() {
               : t('success.fallbackNote')}
         </p>
 
+        {/* Structured Order Brief Summary */}
+        <div className="mt-6 rounded-2xl border border-zinc-200 bg-[#FCFBF9] p-4 text-left dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-2 dark:border-zinc-800">
+            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
+              {t('success.orderSummary')}
+            </span>
+            <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+              {receipt.recipientEmail}
+            </span>
+          </div>
+          <pre className="mt-3 max-h-56 overflow-y-auto whitespace-pre-wrap font-mono text-xs leading-relaxed text-zinc-800 dark:text-zinc-200">
+            {receipt.orderBriefText}
+          </pre>
+        </div>
+
+        {/* Action Controls */}
         <div className="mt-8 flex flex-wrap gap-3">
+          <a
+            href={receipt.mailtoHref}
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-zinc-950 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+          >
+            <Mail className="h-4 w-4" aria-hidden="true" />
+            <span>{t('success.sendEmailBtn')}</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={handleCopyBrief}
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-zinc-300 bg-white px-5 py-2.5 text-sm font-medium text-zinc-800 transition-colors hover:border-zinc-950 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-400"
+          >
+            {copiedBrief ? (
+              <>
+                <Check
+                  className="h-4 w-4 text-emerald-600 dark:text-emerald-400"
+                  aria-hidden="true"
+                />
+                <span>{t('success.copiedBtn')}</span>
+              </>
+            ) : (
+              <>
+                <Copy className="h-4 w-4" aria-hidden="true" />
+                <span>{t('success.copyBriefBtn')}</span>
+              </>
+            )}
+          </button>
+
+          <a
+            href={siteConfig.socials.telegramDm}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-zinc-300 bg-white px-5 py-2.5 text-sm font-medium text-zinc-800 transition-colors hover:border-zinc-950 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-400"
+          >
+            <Send className="h-4 w-4" aria-hidden="true" />
+            <span>{t('success.messageTelegramBtn')}</span>
+          </a>
+
           <button
             type="button"
             onClick={resetWizard}
-            className="inline-flex min-h-[44px] items-center rounded-xl bg-zinc-950 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-zinc-950"
+            className="inline-flex min-h-[44px] items-center rounded-xl border border-zinc-300 bg-white px-5 py-2.5 text-sm font-medium text-zinc-800 transition-colors hover:border-zinc-950 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-400"
           >
             {t('success.newOrder')}
           </button>
-          {!receipt.emailDelivered && (
-            <a
-              href={receipt.mailtoHref}
-              className="inline-flex min-h-[44px] items-center rounded-xl border border-zinc-300 px-5 py-2.5 text-sm font-medium text-zinc-800 hover:border-zinc-950 dark:border-zinc-700 dark:text-zinc-200"
-            >
-              {t('success.emailDraftCta')}
-            </a>
-          )}
+
           <Link
             href="/"
-            className="inline-flex min-h-[44px] items-center rounded-xl border border-zinc-300 px-5 py-2.5 text-sm font-medium text-zinc-800 hover:border-zinc-950 dark:border-zinc-700 dark:text-zinc-200"
+            className="inline-flex min-h-[44px] items-center rounded-xl border border-zinc-300 bg-white px-5 py-2.5 text-sm font-medium text-zinc-800 transition-colors hover:border-zinc-950 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-400"
           >
             {t('success.backHome')}
           </Link>

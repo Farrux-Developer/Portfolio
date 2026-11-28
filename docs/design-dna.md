@@ -22,4 +22,4 @@ Source reference inspected live (`https://core-code-rho.vercel.app`) and by sour
 2. **Zero Broken Assets**: Replaced `CORE-CODE`'s missing local `/src/assets/images/...` 404s with real optimized `.avif` + `.webp` Playwright screenshots of **Kinora**, **RepoAudit**, **UMOMAX**, and **CORE-CODE**.
 3. **Full Dual-Theme (`light` / `dark`) Parity**: Proper `@custom-variant dark` setup without `!important` CSS hacks or contrast failures.
 4. **Full SSR Multilingual Architecture (`en` / `ru` / `uz`)**: Replaced client-side Vite state with `next-intl` App Router SSG (`/`, `/ru`, `/uz`), preserving full hreflang/canonical HTML on first byte.
-5. **Conversion Engine (`/order`)**: Replaced `CORE-CODE`'s modal contact stub + Brevo error message with a resilient 5-step keyboard-accessible Order Wizard backed by Server Actions, Zod, Turnstile, rate limiting, Telegram Bot API, and Resend.
+5. **Conversion Engine (`/order`)**: Replaced `CORE-CODE`'s modal contact stub + Brevo error message with a resilient 5-step keyboard-accessible Order Wizard backed by Server Actions, Zod, Turnstile, rate limiting, Telegram Bot API, and direct delivery to `farruxwebsitedeveloper@gmail.com`.

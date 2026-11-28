@@ -433,6 +433,13 @@
       "telegramNote": "Уведомление в Telegram отправлено.",
       "fallbackNote": "Заявка сохранена — по срочным вопросам отправьте письмо или напишите в Telegram.",
       "emailDraftCta": "Отправить на email",
+      "sendEmailBtn": "Отправить через почту (mailto)",
+      "copyBriefBtn": "Скопировать бриф",
+      "copiedBtn": "Скопировано!",
+      "copiedToast": "Бриф заказа скопирован в буфер обмена.",
+      "copyFailed": "Не удалось скопировать автоматически. Скопируйте текст вручную.",
+      "messageTelegramBtn": "Написать в Telegram",
+      "orderSummary": "Сводка брифа",
       "newOrder": "Создать ещё одну заявку",
       "backHome": "На главную"
     },

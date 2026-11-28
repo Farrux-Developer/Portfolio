@@ -7,10 +7,10 @@ Follow these steps to enable live notifications, bot protection, and custom-doma
 2. Start a chat with your new bot (send `/start`), then visit `https://api.telegram.org/bot<TOKEN>/getUpdates` to copy your numeric `chat.id` into `TELEGRAM_CHAT_ID`.
 3. Every submitted order in `/order` arrives formatted safely in HTML with reference ID, contact method, scope, timeline, and brief.
 
-## 2. Transactional Emails via Resend (`RESEND_API_KEY`, `ORDER_FROM_EMAIL`, `ORDER_TO_EMAIL`)
-1. Create an API key in [Resend](https://resend.com/api-keys) and add your verified sender domain.
-2. Set `RESEND_API_KEY`, `ORDER_FROM_EMAIL` (e.g. `Farrux <orders@yourdomain.com>`), and `ORDER_TO_EMAIL=farruxwebsitedeveloper@gmail.com`.
-3. Note: Client confirmation emails and owner alerts run asynchronously in `next/after` with a strict timeout so the UI never hangs.
+## 2. Order Email Delivery (`ORDER_TO_EMAIL`, optional SMTP)
+1. Default recipient: Orders are wired directly to `farruxwebsitedeveloper@gmail.com` (`ORDER_TO_EMAIL` defaults to `farruxwebsitedeveloper@gmail.com`).
+2. Client flow: On submission, `/order` immediately generates a prefilled `mailto:farruxwebsitedeveloper@gmail.com` link with formatted subject and body, plus a one-click "Copy order brief" button and clean confirmation state. No third-party email API key or verified domain is required.
+3. Optional backend SMTP: If you wish to send order notification emails from your server via standard SMTP, configure `SMTP_HOST`, `SMTP_PORT` (e.g. `587` or `465`), `SMTP_USER`, `SMTP_PASS`, `SMTP_SECURE` (`true`/`false`), and `SMTP_FROM`. Delivery uses `nodemailer` with strict timeouts so the UI never hangs.
 
 ## 3. Cloudflare Turnstile Bot Guard (`NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`)
 1. Register your site widget in Cloudflare Dashboard -> Turnstile (Managed mode).

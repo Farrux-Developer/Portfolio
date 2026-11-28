@@ -24,7 +24,7 @@ export function CtaSection() {
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link
-                  href="/contact"
+                  href="/order"
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#4F46E5] px-6 py-3 text-sm font-semibold text-white transition-all duration-150 hover:-translate-y-0.5 hover:bg-indigo-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0F172A]"
                 >
                   Start a Conversation
@@ -35,7 +35,7 @@ export function CtaSection() {
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-300 bg-slate-50 px-5 py-3 text-sm font-semibold text-slate-800 transition-colors hover:border-indigo-500/50 hover:text-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-slate-700 dark:bg-slate-950/60 dark:text-slate-200 dark:hover:text-indigo-300"
                 >
                   <Mail className="h-4 w-4" aria-hidden="true" />
-                  {siteConfig.email}
+                  {siteConfig.contact.email}
                 </a>
               </div>
             </div>

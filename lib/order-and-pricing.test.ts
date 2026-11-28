@@ -147,7 +147,20 @@ test('formatOrderEmailText and buildMailtoOrderHref target farruxwebsitedevelope
   assert.ok(text.includes('Integrations: multilang, payme-click'));
 
   const mailto = buildMailtoOrderHref('FD-261128-XY12', payload);
-  assert.ok(mailto.startsWith('mailto:farruxwebsitedeveloper@gmail.com?subject='));
+  assert.ok(
+    mailto.startsWith('mailto:farruxwebsitedeveloper@gmail.com?subject=')
+  );
   assert.ok(mailto.includes('FD-261128-XY12'));
+  assert.ok(mailto.includes(encodeURIComponent('Sardor Karimov')));
+  assert.ok(mailto.includes(encodeURIComponent('web-app-dashboard')));
+  assert.ok(mailto.includes(encodeURIComponent('@sardor_k')));
+
+  const customMailto = buildMailtoOrderHref(
+    'FD-261128-XY12',
+    payload,
+    'custom@example.com'
+  );
+  assert.ok(customMailto.startsWith('mailto:custom@example.com?subject='));
 });
+
 

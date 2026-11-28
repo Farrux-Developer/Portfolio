@@ -1,8 +1,8 @@
+import nodemailer from 'nodemailer';
 import { siteConfig } from '@/config';
 import { env } from '@/lib/env';
 import {
   checkSlidingWindowRateLimit,
-  escapeTelegramHtml,
   formatOrderEmailText,
   formatTelegramOrderHtml,
   generateOrderReference,
@@ -16,6 +16,7 @@ export type OrderActionResult =
       referenceId: string;
       telegramDelivered: boolean;
       emailDelivered: boolean;
+      recipientEmail: string;
     }
   | {
       ok: false;
@@ -85,54 +86,52 @@ async function sendTelegramOrderNotification(
   }
 }
 
-async function sendResendEmails(
+async function sendSmtpOrderEmail(
   refId: string,
   payload: OrderSubmissionInput
 ): Promise<boolean> {
-  if (!env.RESEND_API_KEY) {
+  if (!env.SMTP_HOST || !env.SMTP_USER || !env.SMTP_PASS) {
     return false;
   }
 
-  const fromAddress =
-    env.ORDER_FROM_EMAIL || 'Farrux Portfolio <onboarding@resend.dev>';
-  const ownerInbox = env.ORDER_TO_EMAIL || siteConfig.contact.email;
+  const port = env.SMTP_PORT || 587;
+  const secure = env.SMTP_SECURE === 'true' || port === 465;
+  const recipient =
+    env.ORDER_TO_EMAIL ||
+    siteConfig.contact.email ||
+    'farruxwebsitedeveloper@gmail.com';
+  const fromAddress = env.SMTP_FROM || env.SMTP_USER;
 
   try {
-    const ownerRes = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${env.RESEND_API_KEY}`,
-        'Content-Type': 'application/json',
+    const transporter = nodemailer.createTransport({
+      host: env.SMTP_HOST,
+      port,
+      secure,
+      auth: {
+        user: env.SMTP_USER,
+        pass: env.SMTP_PASS,
       },
-      body: JSON.stringify({
-        from: fromAddress,
-        to: [ownerInbox],
-        reply_to: payload.email || undefined,
-        subject: `New Website Order · ${refId} (${payload.projectType})`,
-        html: formatTelegramOrderHtml(refId, payload).replace(/\n/g, '<br />'),
-        text: formatOrderEmailText(refId, payload),
-      }),
-      signal: AbortSignal.timeout(4500),
+      connectionTimeout: 4500,
+      greetingTimeout: 4000,
+      socketTimeout: 5000,
     });
 
-    if (payload.email) {
-      await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${env.RESEND_API_KEY}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          from: fromAddress,
-          to: [payload.email],
-          subject: `Order Confirmation · ${refId} — Farrux Igamberdiev`,
-          html: `<p>Hello ${escapeTelegramHtml(payload.name)},</p><p>Thank you for sending your website brief. Reference ID: <strong>${escapeTelegramHtml(refId)}</strong>.</p><p>I will review your requirements (${escapeTelegramHtml(payload.projectType)}) and follow up via ${escapeTelegramHtml(payload.contactChannel)}.</p>`,
-        }),
-        signal: AbortSignal.timeout(4500),
-      }).catch(() => undefined);
-    }
+    const textContent = formatOrderEmailText(refId, payload);
+    const htmlContent = formatTelegramOrderHtml(refId, payload).replace(
+      /\n/g,
+      '<br />'
+    );
 
-    return ownerRes.ok;
+    await transporter.sendMail({
+      from: fromAddress,
+      to: recipient,
+      replyTo: payload.email || undefined,
+      subject: `New Website Order · ${refId} (${payload.projectType})`,
+      text: textContent,
+      html: htmlContent,
+    });
+
+    return true;
   } catch {
     return false;
   }
@@ -195,18 +194,23 @@ export async function processWebsiteOrder(
   const referenceId = generateOrderReference();
   const [telegramResult, emailResult] = await Promise.allSettled([
     sendTelegramOrderNotification(referenceId, data),
-    sendResendEmails(referenceId, data),
+    sendSmtpOrderEmail(referenceId, data),
   ]);
 
   const telegramDelivered =
     telegramResult.status === 'fulfilled' && telegramResult.value;
   const emailDelivered =
     emailResult.status === 'fulfilled' && emailResult.value;
+  const recipientEmail =
+    env.ORDER_TO_EMAIL ||
+    siteConfig.contact.email ||
+    'farruxwebsitedeveloper@gmail.com';
 
   return {
     ok: true,
     referenceId,
     telegramDelivered,
     emailDelivered,
+    recipientEmail,
   };
 }

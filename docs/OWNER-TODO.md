@@ -10,7 +10,7 @@ This file lists every item that cannot be invented, verified automatically from 
 ## 2. Credentials & Notifications for `/order`
 Configure these environment variables in Vercel / AI Studio Secrets (refer to `docs/OWNER-SETUP.md` for step-by-step setup):
 - [ ] `TELEGRAM_BOT_TOKEN` & `TELEGRAM_CHAT_ID` — instant HTML order alerts directly to your Telegram.
-- [ ] `RESEND_API_KEY`, `ORDER_FROM_EMAIL`, `ORDER_TO_EMAIL` — confirmation email to the client and notification email to `farruxwebsitedeveloper@gmail.com`.
+- [ ] `ORDER_TO_EMAIL` (defaults to `farruxwebsitedeveloper@gmail.com`), optional `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` — notifications to `farruxwebsitedeveloper@gmail.com` via mailto link and optional standard SMTP.
 - [ ] `TURNSTILE_SITE_KEY` & `TURNSTILE_SECRET_KEY` — Cloudflare Turnstile bot protection on `/order`.
 - [ ] `UPSTASH_REDIS_REST_URL` & `UPSTASH_REDIS_REST_TOKEN` — persistent distributed rate limiting across serverless instances (in-memory rate limit fallback runs when unset).
 - [ ] `DATABASE_URL` (optional) — PostgreSQL connection string if you want every submitted order persisted alongside Telegram & email notifications.

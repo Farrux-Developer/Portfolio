@@ -29,5 +29,5 @@ All repositories verified via GitHub REST API (`fork: false` on every public rep
   1. Locale switcher (`us`/`ru`/`uz`) ran entirely in client `LanguageProvider`, meaning RU and UZ search crawlers received English HTML only without true `/ru` and `/uz` URLs or `hreflang` alternates.
   2. `UMOMAX` & `RepoAudit` descriptions were inaccurate/generic compared to actual shipped repositories (`UMOMAX` is turnkey real estate; `RepoAudit` is AppSec & Portfolio Readiness Studio).
   3. Unverified/placeholder testimonials, calculator pricing, and `[EDIT ME]` markers appeared directly in public copy instead of strict `PRICING_PUBLIC` gating and omitted fake testimonials.
-  4. Contact flow lacked a multi-step **Order a Website** intake (`/order`), Turnstile bot guard, rate limiting, Telegram Bot HTML alerts, or Resend transactional notifications.
+  4. Contact flow lacked a multi-step **Order a Website** intake (`/order`), Turnstile bot guard, rate limiting, Telegram Bot HTML alerts, or structured direct email notifications.
   5. `/.env.example` accidentally held a raw credential string instead of clean variable placeholders.
