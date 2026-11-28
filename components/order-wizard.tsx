@@ -942,7 +942,7 @@ export function OrderWizard() {
             rel="noopener noreferrer"
             className="font-semibold text-zinc-950 underline underline-offset-4 dark:text-white"
           >
-            Telegram: @far_rux0
+            Telegram: @farrux_igamberdiev
           </a>
         </div>
       </aside>
