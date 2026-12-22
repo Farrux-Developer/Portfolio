@@ -1,25 +1,45 @@
-# Design DNA — Extracted from `CORE-CODE` & Elevated
+# Design notes
 
-Source reference inspected live (`https://core-code-rho.vercel.app`) and by source (`Farrux-Developer/CORE-CODE`).
+## The idea: drafted, then built
 
-## 1. Visual Signature Extracted from `CORE-CODE`
-- **Aesthetic Thesis**: Swiss editorial minimalism with architectural precision — crisp monochrome canvas, fine 60px hairline grid (`opacity: 0.04`), alternating ivory-paper (`#FCFBF9`) and deep obsidian (`#111111`) surface contrast, razor-sharp rectangular rhythm mixed with `rounded-2xl` / `rounded-xl` surfaces, and mixed geometric-sans + italic-serif display typography.
-- **Color Tokens**:
-  - Light Canvas: `#FFFFFF` (60%) / `#FCFBF9` warm architectural paper card (30%) / `#F4F4F5` hairline surfaces
-  - Dark Canvas / Contrast Card: `#0A0A0A` / `#111111` velvet card with `rgba(255,255,255,0.08)` hairlines
-  - Ink & Primary Accent: Pure ink `#09090B` (light mode) / Crisp white `#FAFAFA` (dark mode), paired with restrained architectural indigo/cobalt (`#2563EB` light / `#60A5FA` dark) strictly at interactive focus rings and subtle affordances (10% accent discipline)
-- **Typography**:
-  - Primary Display & Body: `Plus Jakarta Sans` (supports Latin, `latin-ext`, Cyrillic, and Uzbek `oʻ`/`gʻ` cleanly without falling back to system fonts; supersedes raw `Inter`/`Space Grotesk` while retaining the sharp geometric-sans aesthetic).
-  - Editorial Serif Italic Accent: `Playfair Display` (italic 400/600, matching `CORE-CODE`'s signature italic display emphasis inside hero/CTA headlines).
-  - Monospace Technical Labels & Tabular Numbers: `JetBrains Mono` (`tabular-nums`).
-- **Motion Signature**:
-  - Subtle cursor-reactive ambient spotlight/radial field on Hero & Showcase only on desktop devices with fine pointer and `hardwareConcurrency >= 6`, strictly disabled on touch/mobile and `prefers-reduced-motion: reduce`.
-  - Compositor-only animations (`transform`, `opacity`) with fast settling (`150ms`–`220ms`, `cubic-bezier(0.16, 1, 0.3, 1)`).
-  - Zero-latency initial availability: Hero CTA, headline, and primary proof never block behind splash screens or long stagger delays.
+The site shows how a page comes to be. Screens start as line drawings on drafting paper and turn into the finished website. Dimension lines carry the real sizes of the screenshots, and the process section shows one house measured, drawn, built and lit.
 
-## 2. Deliberate Elevations Over `CORE-CODE`
-1. **Zero AI Slop**: Removed `//` comment prefixes, `[ BRACKETED ]` fake console labels, fake `0.5s` latency claims, decorative pulsing status dots, and fabricated testimonials (`Александр Власов / Lumina Energy`).
-2. **Zero Broken Assets**: Replaced `CORE-CODE`'s missing local `/src/assets/images/...` 404s with real optimized `.avif` + `.webp` Playwright screenshots of **Kinora**, **RepoAudit**, **UMOMAX**, and **CORE-CODE**.
-3. **Full Dual-Theme (`light` / `dark`) Parity**: Proper `@custom-variant dark` setup without `!important` CSS hacks or contrast failures.
-4. **Full SSR Multilingual Architecture (`en` / `ru` / `uz`)**: Replaced client-side Vite state with `next-intl` App Router SSG (`/`, `/ru`, `/uz`), preserving full hreflang/canonical HTML on first byte.
-5. **Conversion Engine (`/order`)**: Replaced `CORE-CODE`'s modal contact stub + Brevo error message with a resilient 5-step keyboard-accessible Order Wizard backed by Server Actions, Zod, Turnstile, rate limiting, Telegram Bot API, and direct delivery to `farruxwebsitedeveloper@gmail.com`.
+Everything decorative has to belong to that idea. If it does not measure, draw or build something, it is left out.
+
+## Colour
+
+Colours are named by role in [`app/globals.css`](../app/globals.css), so components never mention a theme.
+
+| Role | Light | Dark | Used for |
+| --- | --- | --- | --- |
+| `paper` | `#FFFFFF` | `#09090B` | Page background |
+| `sheet` | `#FCFBF9` | `#0D0D10` | Raised sections, drawings |
+| `card` | `#FFFFFF` | `#141418` | Cards, frames, fields |
+| `ink` | `#09090B` | `#FAFAFA` | Headings, main buttons |
+| `accent` | `#2563EB` | `#60A5FA` | Drawings, focus, links in motion |
+
+`data-tone="ink"` switches a section to the dark set in both themes. The accent stays rare: it marks lines, not surfaces.
+
+## Type
+
+- **Plus Jakarta Sans** for text and headings. Russian uses **Manrope**, which has Cyrillic letters and the same proportions.
+- **Playfair Display**, italic only, for the `<em>` part of a heading. It is the one flourish.
+- **JetBrains Mono** for measurements, addresses and code.
+
+Headings are one message with an `<em>` inside, so translators decide where the emphasis falls.
+
+## Motion
+
+All of it lives in [`app/motion.css`](../app/motion.css), which starts with a list of the available reveals.
+
+1. **Nothing waits for JavaScript at the top of a page.** Those elements carry `data-shown` from the server and move at first paint. Further down, an observer adds it.
+2. **Finished is the default.** Hidden starting states exist only below `html[data-motion="on"]`. With reduced motion, in print, without scripts or when scripts fail to load, the page is complete.
+3. **Move with `transform` and `opacity`.** Drawings also use `stroke-dashoffset`. Nothing animates layout, apart from questions that open.
+4. **React does not render during an animation.** Components write `--built` and similar variables, and CSS does the rest.
+5. **The visitor can take over.** The hero line follows the mouse, a finger or the arrow keys.
+
+## Adding a project
+
+1. Add it to `config/index.ts`, and its text to all three files in `messages/`.
+2. Save two screenshots in `public/images/work/`: 1440×900 and 390×844.
+3. Measure the desktop screenshot and add its drawing to `components/draft/wireframes.ts`. TypeScript asks for it, and a test checks that it stays inside the screen.
