@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { ArrowLeft } from 'lucide-react';
-import { Link } from '@/i18n/navigation';
+import { Link } from '@/components/link';
 import { RisingHeading } from '@/components/motion/rising-heading';
 import { MovingIcon } from '@/components/ui/moving-icon';
 

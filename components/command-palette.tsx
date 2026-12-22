@@ -4,7 +4,7 @@ import * as React from 'react';
 import { Command } from 'cmdk';
 import * as Dialog from '@radix-ui/react-dialog';
 import { useTheme } from 'next-themes';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import {
   Check,
@@ -24,6 +24,7 @@ import { usePathname, useRouter } from '@/i18n/navigation';
 import type { AppLocale } from '@/i18n/routing';
 import { siteConfig } from '@/config';
 import { trackEvent } from '@/lib/analytics';
+import { runPageTransition } from '@/lib/page-transition';
 
 const LANGUAGES = [
   { locale: 'en', label: 'actions.langEn' },
@@ -90,6 +91,7 @@ export function CommandPalette({
   const tNav = useTranslations('nav');
   const router = useRouter();
   const pathname = usePathname();
+  const currentLocale = useLocale();
   const { resolvedTheme, setTheme } = useTheme();
   const isDark = resolvedTheme === 'dark';
 
@@ -99,12 +101,14 @@ export function CommandPalette({
 
   const goTo = (href: string) => {
     onOpenChange(false);
-    router.push(href);
+    if (href !== pathname) runPageTransition(() => router.push(href));
   };
 
   const switchLanguage = (locale: AppLocale) => {
     onOpenChange(false);
-    router.replace(pathname, { locale });
+    if (locale !== currentLocale) {
+      runPageTransition(() => router.replace(pathname, { locale }));
+    }
   };
 
   const copyEmail = async () => {

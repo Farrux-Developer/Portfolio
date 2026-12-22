@@ -3,7 +3,8 @@
 import * as React from 'react';
 import { FileText, Menu, Search, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { Link, usePathname } from '@/i18n/navigation';
+import { usePathname } from '@/i18n/navigation';
+import { Link } from '@/components/link';
 import { siteConfig } from '@/config';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { ThemeToggle } from '@/components/theme-toggle';
@@ -33,7 +34,7 @@ export function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-paper/85 backdrop-blur-md">
+    <header className="site-header sticky top-0 z-50 border-b border-line bg-paper/85 backdrop-blur-md">
       <div aria-hidden="true" className="scroll-progress" />
       <div className="shell flex h-16 items-center justify-between gap-4">
         <Link

@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
-import { Link } from '@/i18n/navigation';
+import { Link } from '@/components/link';
 import { Dimension } from '@/components/draft/dimension';
 import { Drawing } from '@/components/draft/drawing';
 import {

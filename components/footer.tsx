@@ -9,7 +9,7 @@ import {
   Send,
 } from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
-import { Link } from '@/i18n/navigation';
+import { Link } from '@/components/link';
 import { RisingHeading } from '@/components/motion/rising-heading';
 import { ButtonLink } from '@/components/ui/button';
 import { MovingIcon } from '@/components/ui/moving-icon';

@@ -6,7 +6,7 @@ import { useLocale, useTranslations, type Messages } from 'next-intl';
 import { toast } from 'sonner';
 import { ArrowLeft, ArrowRight, Send, ShieldCheck } from 'lucide-react';
 import { submitWebsiteOrder } from '@/app/actions/order';
-import { Link } from '@/i18n/navigation';
+import { Link } from '@/components/link';
 import {
   clearDraft,
   EMPTY_DRAFT,

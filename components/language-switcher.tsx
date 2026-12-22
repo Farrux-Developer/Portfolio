@@ -5,6 +5,7 @@ import { useLocale } from 'next-intl';
 import { usePathname, useRouter } from '@/i18n/navigation';
 import { routing, type AppLocale } from '@/i18n/routing';
 import { trackEvent } from '@/lib/analytics';
+import { runPageTransition } from '@/lib/page-transition';
 import { cn } from '@/lib/utils';
 
 const LABELS: Record<AppLocale, { short: string; name: string }> = {
@@ -22,9 +23,9 @@ export function LanguageSwitcher() {
   const switchTo = (nextLocale: AppLocale) => {
     if (nextLocale === locale) return;
     trackEvent('locale_switch', { from: locale, to: nextLocale });
-    startTransition(() => {
-      router.replace(pathname, { locale: nextLocale });
-    });
+    runPageTransition(() =>
+      startTransition(() => router.replace(pathname, { locale: nextLocale }))
+    );
   };
 
   return (

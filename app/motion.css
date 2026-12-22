@@ -72,6 +72,20 @@
   }
 }
 
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-0.75rem);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+}
+
 @layer components {
   /* A finished screen under its drawing. `--built` moves the edge between them. */
   .build-stage {
@@ -349,6 +363,37 @@
           animation-timeline: scroll(root);
         }
       }
+
+      /* From one page to the next. The header stays where it is. */
+      .site-header {
+        view-transition-name: site-header;
+      }
+
+      &[data-navigating]::view-transition-old(root) {
+        animation: page-out 0.16s ease-in both;
+      }
+
+      &[data-navigating]::view-transition-new(root) {
+        animation: page-in 0.55s var(--ease-settle) 0.13s both;
+      }
+
+      /* Filtering moves every project on its own. Page changes move them as one. */
+      &:not([data-navigating]) .filtered-card {
+        view-transition-name: var(--name);
+      }
+    }
+
+    ::view-transition {
+      background: var(--paper);
+    }
+
+    ::view-transition-group(*) {
+      animation-timing-function: var(--ease-settle);
+      animation-duration: 0.5s;
+    }
+
+    ::view-transition-group(site-header) {
+      z-index: 1;
     }
   }
 

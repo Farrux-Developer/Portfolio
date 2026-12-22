@@ -1,6 +1,8 @@
 'use client';
 
-import { useLayoutEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
+import { usePathname } from 'next/navigation';
+import { finishPageTransition } from '@/lib/page-transition';
 
 declare global {
   interface Window {
@@ -26,6 +28,8 @@ export function MotionScript() {
 
 /** One observer for every data-reveal on the site, and one listener for every data-light. */
 export function MotionRoot() {
+  const pathname = usePathname();
+
   useLayoutEffect(() => {
     window.clearTimeout(window.motionFailsafe);
     const { dataset } = document.documentElement;
@@ -40,6 +44,8 @@ export function MotionRoot() {
       stopLight();
     };
   }, []);
+
+  useEffect(finishPageTransition, [pathname]);
 
   return null;
 }

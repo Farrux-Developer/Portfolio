@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { Link } from '@/i18n/navigation';
+import { Link } from '@/components/link';
 import { cn } from '@/lib/utils';
 
 export const buttonStyles = cva(

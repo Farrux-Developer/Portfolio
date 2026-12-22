@@ -1,6 +1,6 @@
 import { ArrowRight, ArrowUpRight, Github } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
-import { Link } from '@/i18n/navigation';
+import { Link } from '@/components/link';
 import { Drawing } from '@/components/draft/drawing';
 import { addressOf, DesktopFrame, Screenshot } from '@/components/draft/screens';
 import { BuildLine } from '@/components/motion/build-line';
