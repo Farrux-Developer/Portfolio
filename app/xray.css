@@ -143,6 +143,11 @@ html[data-xray] {
 }
 
 html[data-sweeping] {
+  /* The line does the changing. Nothing fades to its new colour behind it. */
+  & * {
+    transition: none !important;
+  }
+
   & .xray-line {
     display: block;
     position: fixed;
