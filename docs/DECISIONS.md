@@ -18,7 +18,7 @@
    - **Rationale**: Ensures `/order` works cleanly across zero-config previews and full production environments without exposing secrets, leaking PII in server logs, or crashing when optional third-party credentials are absent.
 
 5. **Real Screens and Their Drawings**
-   - **Decision**: Show screenshots of the live projects, and trace each one as SVG data in `components/draft`. No canvas or WebGL.
+   - **Decision**: Show screenshots of the live projects, and trace each one as SVG data in `components/draft`. No canvas or WebGL. The 3D house follows the same rule, see 11.
    - **Rationale**: The drawings carry the idea of the site and weigh a few kilobytes. A 3D scene would need a large library before it could show anything. The budget is a mobile Lighthouse performance score of 95 or more on every page.
 
 6. **CSS First for Motion**
@@ -40,3 +40,7 @@
 10. **Ready-Made Image Sizes**
     - **Decision**: Screenshots are plain AVIF and WebP files in every size the site needs, made once by `bun run images`. `next/image` is not used.
     - **Rationale**: Vercel's image service has a monthly quota. When it ran out, every size that was not cached yet answered with `402 Payment Required`, and the pictures disappeared. There are four projects, so a script and 24 small files do the same job without a limit.
+
+11. **An Own Small 3D Model Instead of a 3D Library**
+    - **Decision**: The house in the process section is a list of boxes with windows, a camera and a painting order in `lib/house`, written out as SVG paths.
+    - **Rationale**: A 3D library is a heavy download for a few boxes. They need little mathematics, about 45 shapes cover any view, and SVG brings themes, the X-ray view, sharp lines and server rendering with it. The limit is the painting order: it works for boxes that do not overlap, so this is not the way to show a detailed scene.

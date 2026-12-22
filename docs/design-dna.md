@@ -2,7 +2,7 @@
 
 ## The idea: drafted, then built
 
-The site shows how a page comes to be. Screens start as line drawings on drafting paper and turn into the finished website. Dimension lines carry the real sizes of the screenshots, and the process section shows one house measured, drawn, built and lit.
+The site shows how a page comes to be. Screens start as line drawings on drafting paper and turn into the finished website. Dimension lines carry the real sizes of the screenshots, and in the process section one house is measured, drawn, built and lit while you scroll.
 
 Everything decorative has to belong to that idea. If it does not measure, draw or build something, it is left out.
 
@@ -36,8 +36,18 @@ All of it lives in [`app/motion.css`](../app/motion.css), which starts with a li
 2. **Finished is the default.** Hidden starting states exist only below `html[data-motion="on"]`. With reduced motion, in print, without scripts or when scripts fail to load, the page is complete.
 3. **Move with `transform` and `opacity`.** Drawings also use `stroke-dashoffset`. Nothing animates layout, apart from questions that open.
 4. **React does not render during an animation.** Components write `--built` and similar variables, and CSS does the rest.
-5. **The visitor can take over.** The hero line follows the mouse, a finger or the arrow keys.
+5. **The visitor can take over.** The hero line can be dragged or moved with the arrow keys, and stays where it is left. The house turns when it is dragged. Hovering never moves anything the visitor has set, and scrolling with a finger never grabs anything.
 6. **A screen is one object.** Mark the element around a project's screens with `data-project`, and they fly between pages instead of disappearing and coming back.
+
+## Depth
+
+Paper lies on a table, finished things stand up. That is the only 3D story, and it is told three times.
+
+1. **The hero** gets up while it is being traced. Paper, screen and phone then stand at different depths and lean with the mouse.
+2. **Projects** do the same while scrolling, with a CSS `view()` timeline. Browsers without it show them standing.
+3. **The house** in the process section is a real model in [`lib/house`](../lib/house). `drawHouse(progress, turn)` returns the shapes of one view from back to front, and [`house-story.tsx`](../components/motion/house-story.tsx) writes them into existing SVG elements. It only draws when something changes.
+
+`data-tilt` makes an element lean towards the mouse. The side under the mouse comes closer, so the edge never slips away from it. Cards have it already.
 
 ## The X-ray view
 
