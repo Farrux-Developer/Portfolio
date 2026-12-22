@@ -82,7 +82,7 @@ export function OrderReceipt({
         </div>
         <pre
           tabIndex={0}
-          className="mt-3 max-h-56 overflow-y-auto font-mono text-xs leading-relaxed whitespace-pre-wrap text-strong"
+          className="mt-3 max-h-80 overflow-y-auto font-mono text-xs leading-relaxed whitespace-pre-wrap text-strong"
         >
           {receipt.orderBriefText}
         </pre>
