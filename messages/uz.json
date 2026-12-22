@@ -213,7 +213,6 @@
     "catalogHeading": "To‘rtta loyiha, <em>ichi ham, tashqarisi ham</em>",
     "catalogLead": "Har bir tahlilda vazifa, arxitektura va kod parchasi bor. Jonli sayt va repozitoriy bir bosish masofasida.",
     "filterLabel": "Loyihalarni turi bo‘yicha saralash",
-    "screensLabel": "Ekranlar",
     "phoneAlt": "{title} bosh sahifasi telefonda"
   },
   "process": {
@@ -329,7 +328,16 @@
     "cvValue": "PDF yuklab olish",
     "clients": "Buyurtma asosida sayt kerakmi?",
     "clientsServices": "Xizmatlarni ko‘rish",
-    "clientsOrder": "Brif yuborish"
+    "clientsOrder": "Brif yuborish",
+    "copy": "Nusxalash",
+    "copied": "Nusxalandi",
+    "copyEmail": "Nusxalash: email manzili"
+  },
+  "clock": {
+    "label": "Hozir Toshkentda",
+    "same": "sizdagi bilan bir xil",
+    "ahead": "sizdan {hours} soat oldinda",
+    "behind": "sizdan {hours} soat orqada"
   },
   "order": {
     "heading": "Sayt uchun <em>buyurtmani sozlang</em>",
@@ -527,5 +535,13 @@
     "body": "Sahifa ko‘chirilgan yoki manzilda xato bo‘lishi mumkin.",
     "home": "Bosh sahifaga o‘tish",
     "work": "Loyihalarni ko‘rish"
+  },
+  "xray": {
+    "button": "Sahifani chizma ko‘rinishida ochish",
+    "title": "Chizma ko‘rinishi",
+    "hint": "O‘lchash uchun elementni ko‘rsating yoki bosing.",
+    "keyOn": "X tugmasi: yoqilgan",
+    "keyOff": "X tugmasi: o‘chirilgan",
+    "close": "Tayyor sahifaga qaytish"
   }
 }

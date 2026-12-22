@@ -1,16 +1,7 @@
 import { ArrowRight, ArrowUpRight, Github } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/components/link';
-import { Dimension } from '@/components/draft/dimension';
-import { Drawing } from '@/components/draft/drawing';
-import {
-  addressOf,
-  DESKTOP,
-  DesktopFrame,
-  PhoneFrame,
-  Screenshot,
-} from '@/components/draft/screens';
-import { BuildOnScroll } from '@/components/motion/build-on-scroll';
+import { ProjectScreens } from '@/components/project-screens';
 import { ButtonLink } from '@/components/ui/button';
 import { MovingIcon } from '@/components/ui/moving-icon';
 import { Section } from '@/components/ui/section';
@@ -62,34 +53,12 @@ async function FeaturedProject({
 
   return (
     <article className="grid items-center gap-x-14 gap-y-10 lg:grid-cols-12 xl:gap-x-20">
-      <div
-        data-reveal="draw"
-        className={cn('lg:col-span-7', !screensFirst && 'lg:order-2')}
-      >
-        <Dimension width={DESKTOP.width} className="mb-3" />
-        <div className="relative">
-          <DesktopFrame address={addressOf(project.liveUrl)}>
-            <BuildOnScroll
-              drawing={<Drawing slug={project.slug} />}
-              className="aspect-[16/10]"
-            >
-              <Screenshot
-                project={project}
-                device="desktop"
-                alt={t('screenshotAlt', { title: project.title })}
-                sizes="(max-width: 1024px) 94vw, 700px"
-              />
-            </BuildOnScroll>
-          </DesktopFrame>
-          <PhoneFrame
-            className={cn(
-              'absolute -bottom-8 w-[19%]',
-              screensFirst ? '-right-1 sm:-right-5' : '-left-1 sm:-left-5'
-            )}
-          >
-            <Screenshot project={project} device="phone" alt="" sizes="(max-width: 1024px) 18vw, 140px" />
-          </PhoneFrame>
-        </div>
+      <div className={cn('lg:col-span-7', !screensFirst && 'lg:order-2')}>
+        <ProjectScreens
+          project={project}
+          builds="on-scroll"
+          phoneSide={screensFirst ? 'right' : 'left'}
+        />
       </div>
 
       <div data-reveal="group" className="lg:col-span-5">

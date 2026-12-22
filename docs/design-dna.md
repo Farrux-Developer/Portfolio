@@ -37,6 +37,16 @@ All of it lives in [`app/motion.css`](../app/motion.css), which starts with a li
 3. **Move with `transform` and `opacity`.** Drawings also use `stroke-dashoffset`. Nothing animates layout, apart from questions that open.
 4. **React does not render during an animation.** Components write `--built` and similar variables, and CSS does the rest.
 5. **The visitor can take over.** The hero line follows the mouse, a finger or the arrow keys.
+6. **A screen is one object.** Mark the element around a project's screens with `data-project`, and they fly between pages instead of disappearing and coming back.
+
+## The X-ray view
+
+`X` turns any page into its own drawing. [`app/xray.css`](../app/xray.css) does it below `html[data-xray]`, and components don't know about it.
+
+1. **Two colours.** Every colour role becomes either drafting paper or the accent, so new components are covered as long as they use the roles.
+2. **Large headings become outlines.** Text you read stays solid.
+3. **Screens go back to their drawings.** Any other picture becomes a crossed box, the usual sign for an image in a wireframe.
+4. **It is optional.** There is a button for touch screens, `Esc` leaves, and the key can be turned off for people who use speech input.
 
 ## Adding a project
 

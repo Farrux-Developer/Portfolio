@@ -213,7 +213,6 @@
     "catalogHeading": "Four projects, <em>inside and out</em>",
     "catalogLead": "Each case study covers the problem, the architecture and a piece of the code. The live site and the repository are one click away.",
     "filterLabel": "Filter projects by type",
-    "screensLabel": "Screens",
     "phoneAlt": "{title} home page on a phone"
   },
   "process": {
@@ -329,7 +328,16 @@
     "cvValue": "Download the PDF",
     "clients": "Need a website built instead?",
     "clientsServices": "See services",
-    "clientsOrder": "Send a brief"
+    "clientsOrder": "Send a brief",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyEmail": "Copy email address"
+  },
+  "clock": {
+    "label": "Right now in Tashkent",
+    "same": "the same as yours",
+    "ahead": "{hours, plural, one {# hour} other {# hours}} ahead of you",
+    "behind": "{hours, plural, one {# hour} other {# hours}} behind you"
   },
   "order": {
     "heading": "Configure your <em>website order</em>",
@@ -527,5 +535,13 @@
     "body": "The page may have moved, or the address has a typo.",
     "home": "Go to the home page",
     "work": "See my work"
+  },
+  "xray": {
+    "button": "See this page as a drawing",
+    "title": "X-ray view",
+    "hint": "Point at or tap anything to measure it.",
+    "keyOn": "X key: on",
+    "keyOff": "X key: off",
+    "close": "Back to the finished page"
   }
 }

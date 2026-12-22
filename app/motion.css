@@ -54,6 +54,12 @@
   }
 }
 
+@keyframes vanish {
+  to {
+    opacity: 0;
+  }
+}
+
 @keyframes build {
   from {
     --built: 0;
@@ -326,6 +332,16 @@
         animation: rise 1s var(--ease-settle) 2.4s backwards;
       }
 
+      /* A case study does the same with its own project. */
+      .build-on-load {
+        animation: build 1.1s cubic-bezier(0.7, 0, 0.2, 1) 1.1s backwards;
+      }
+
+      /* Screens that flew in from the page before are finished already. */
+      [data-arrived] * {
+        animation: none !important;
+      }
+
       /* Projects wait as drawings until scrolling builds them. */
       .build-on-scroll {
         --built: 0;
@@ -365,7 +381,7 @@
       }
 
       /* From one page to the next. The header stays where it is. */
-      .site-header {
+      &:not([data-sweeping]) .site-header {
         view-transition-name: site-header;
       }
 
@@ -377,8 +393,17 @@
         animation: page-in 0.55s var(--ease-settle) 0.13s both;
       }
 
+      /* A project's screens fly to their place on the next page. See lib/page-transition.ts. */
+      &[data-navigating] [data-flying] [data-screen="desktop"] {
+        view-transition-name: desktop-screen;
+      }
+
+      &[data-navigating] [data-flying] [data-screen="phone"] {
+        view-transition-name: phone-screen;
+      }
+
       /* Filtering moves every project on its own. Page changes move them as one. */
-      &:not([data-navigating]) .filtered-card {
+      &:not([data-navigating], [data-sweeping]) .filtered-card {
         view-transition-name: var(--name);
       }
     }
@@ -390,6 +415,30 @@
     ::view-transition-group(*) {
       animation-timing-function: var(--ease-settle);
       animation-duration: 0.5s;
+    }
+
+    ::view-transition-group(desktop-screen),
+    ::view-transition-group(phone-screen) {
+      animation-duration: 0.75s;
+    }
+
+    /* The new screen covers the old one, so nothing shines through halfway. */
+    ::view-transition-new(desktop-screen):not(:only-child),
+    ::view-transition-new(phone-screen):not(:only-child) {
+      animation: appear 0.3s both;
+      mix-blend-mode: normal;
+    }
+
+    ::view-transition-old(desktop-screen):not(:only-child),
+    ::view-transition-old(phone-screen):not(:only-child) {
+      animation: vanish 0.3s 0.3s both;
+      mix-blend-mode: normal;
+    }
+
+    /* Its place on the next page is out of sight: leave with the rest of the page. */
+    ::view-transition-old(desktop-screen):only-child,
+    ::view-transition-old(phone-screen):only-child {
+      animation: vanish 0.16s ease-in both;
     }
 
     ::view-transition-group(site-header) {

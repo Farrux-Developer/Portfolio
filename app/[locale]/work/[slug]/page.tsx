@@ -3,18 +3,8 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/components/link';
-import { Dimension } from '@/components/draft/dimension';
-import { Drawing } from '@/components/draft/drawing';
-import {
-  addressOf,
-  DESKTOP,
-  DesktopFrame,
-  PHONE,
-  PhoneFrame,
-  Screenshot,
-} from '@/components/draft/screens';
 import { JsonLd } from '@/components/json-ld';
-import { BuildOnScroll } from '@/components/motion/build-on-scroll';
+import { ProjectScreens } from '@/components/project-screens';
 import { ButtonLink } from '@/components/ui/button';
 import { MovingIcon } from '@/components/ui/moving-icon';
 import { PageHeader } from '@/components/ui/page-header';
@@ -81,6 +71,7 @@ export default async function WorkCasePage({ params }: WorkCasePageProps) {
             <p className="mt-3">{t(`cases.${project.slug}.summary`)}</p>
           </>
         }
+        figure={<ProjectScreens project={project} builds="on-load" />}
       >
         <ButtonLink href={project.liveUrl} size="lg">
           {t('liveSite')}
@@ -100,40 +91,7 @@ export default async function WorkCasePage({ params }: WorkCasePageProps) {
         </ButtonLink>
       </PageHeader>
 
-      <Section tone="sheet" aria-label={t('screensLabel')}>
-        <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-14">
-          <div data-reveal="draw">
-            <Dimension width={DESKTOP.width} className="mb-3" />
-            <DesktopFrame address={addressOf(project.liveUrl)}>
-              <BuildOnScroll
-                drawing={<Drawing slug={project.slug} />}
-                className="aspect-[16/10]"
-              >
-                <Screenshot
-                  project={project}
-                  device="desktop"
-                  alt={t('screenshotAlt', { title: project.title })}
-                  sizes="(max-width: 1024px) 94vw, 880px"
-                  priority
-                />
-              </BuildOnScroll>
-            </DesktopFrame>
-          </div>
-          <div data-reveal="draw" className="mx-auto w-full max-w-[15rem] lg:max-w-none">
-            <Dimension width={PHONE.width} className="mb-3" />
-            <PhoneFrame>
-              <Screenshot
-                project={project}
-                device="phone"
-                alt={t('phoneAlt', { title: project.title })}
-                sizes="280px"
-              />
-            </PhoneFrame>
-          </div>
-        </div>
-      </Section>
-
-      <Section>
+      <Section tone="sheet">
         <div
           data-reveal="rules"
           className="ruled ruled-top grid gap-14 [--rule:var(--ink)] lg:grid-cols-2 lg:gap-20"
@@ -191,7 +149,7 @@ export default async function WorkCasePage({ params }: WorkCasePageProps) {
 
       <nav
         aria-label={t('backToWork')}
-        className="shell grid gap-px pb-24 sm:grid-cols-2 sm:pb-32"
+        className="shell grid gap-px py-20 sm:grid-cols-2 sm:py-28"
       >
         {[
           { project: previous, label: t('prevCase'), icon: ArrowLeft, to: 'left' },

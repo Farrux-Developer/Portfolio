@@ -12,6 +12,7 @@ import {
 } from '@/components/draft/screens';
 import { HeroScene } from '@/components/motion/hero-scene';
 import { MovingIcon } from '@/components/ui/moving-icon';
+import { XrayButton } from '@/components/xray/xray-button';
 import { getWorkCaseBySlug } from '@/config';
 
 const project = getWorkCaseBySlug('umomax')!;
@@ -19,9 +20,10 @@ const project = getWorkCaseBySlug('umomax')!;
 /** A real project, half drawing and half website. */
 export async function HeroStage() {
   const t = await getTranslations('hero.stage');
+  const tXray = await getTranslations('xray');
 
   return (
-    <figure data-reveal="draw" data-shown>
+    <figure data-project={project.slug} data-reveal="draw" data-shown>
       <Dimension width={DESKTOP.width} className="mb-3" />
       <HeroScene
         address={addressOf(project.liveUrl)}
@@ -31,7 +33,6 @@ export async function HeroStage() {
             project={project}
             device="desktop"
             alt={t('desktopAlt')}
-            sizes="(max-width: 1024px) 94vw, 700px"
             priority
           />
         }
@@ -43,7 +44,6 @@ export async function HeroStage() {
               project={project}
               device="phone"
               alt={t('phoneAlt')}
-              sizes="(max-width: 1024px) 20vw, 150px"
             />
           </PhoneFrame>
           <Dimension width={PHONE.width} className="mt-3" />
@@ -58,6 +58,7 @@ export async function HeroStage() {
           {t('caseStudy')}
           <MovingIcon icon={ArrowRight} className="size-3.5" />
         </Link>
+        <XrayButton className="mt-2 flex">{tXray('button')}</XrayButton>
       </figcaption>
     </figure>
   );
