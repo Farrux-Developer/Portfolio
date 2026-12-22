@@ -13,7 +13,6 @@ import { toLocale, type LocalePageProps } from '@/lib/locale';
 import { buildCanonicalAlternates } from '@/lib/seo';
 import { MotionRoot, MotionScript } from '@/components/motion/motion-root';
 import { ThemeProvider } from '@/components/theme-provider';
-import { ScrollProgress } from '@/components/scroll-progress';
 import { Navbar } from '@/components/navbar';
 import { CommandPaletteLauncher } from '@/components/command-palette-launcher';
 import { Footer } from '@/components/footer';
@@ -98,7 +97,6 @@ export default async function LocaleLayout({
         <NextIntlClientProvider locale={locale} messages={{ nav, command }}>
           <ThemeProvider>
             <MotionRoot />
-            <ScrollProgress />
             <a
               href="#main-content"
               className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-paper"

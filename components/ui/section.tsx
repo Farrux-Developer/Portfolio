@@ -12,7 +12,7 @@ export function Section({ tone = 'paper', className, children, ...props }: Secti
       <section className={cn('bg-paper px-2 sm:px-4', className)} {...props}>
         <div
           data-tone="ink"
-          className="relative isolate overflow-hidden rounded-[2rem] border border-line bg-paper py-20 text-ink sm:rounded-[2.75rem] sm:py-28"
+          className="settles relative isolate overflow-hidden rounded-[2rem] border border-line bg-paper py-20 text-ink sm:rounded-[2.75rem] sm:py-28"
         >
           <div aria-hidden="true" className="drafting-grid absolute inset-0 -z-10" />
           <div className="shell">{children}</div>

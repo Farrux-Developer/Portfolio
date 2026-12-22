@@ -246,6 +246,101 @@
 }
 
 @layer components {
+  /*
+   * A card is a sheet over a light. The light follows the mouse, so it shows as
+   * a bright edge and a faint sheen. See data-light in motion-root.tsx.
+   */
+  .card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--line);
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    z-index: -2;
+    top: -14rem;
+    left: -14rem;
+    width: 28rem;
+    height: 28rem;
+    border-radius: 9999px;
+    background: radial-gradient(closest-side, var(--accent), transparent);
+    opacity: 0;
+    transform: translate(var(--light-x, 0), var(--light-y, 0));
+    transition: opacity 0.4s;
+  }
+
+  .card::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 1px;
+    border-radius: calc(1.5rem - 1px);
+    background: color-mix(in srgb, var(--card) 95%, transparent);
+  }
+
+  @media (hover: hover) {
+    [data-light]:hover > .card::before {
+      opacity: 1;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .card {
+      border: 1px solid;
+    }
+  }
+
+  /* Hovering a button selects it, the way a design tool does. */
+  .selection-frame::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border: 1px solid var(--accent);
+    background:
+      linear-gradient(var(--accent) 0 0) left top,
+      linear-gradient(var(--accent) 0 0) right top,
+      linear-gradient(var(--accent) 0 0) left bottom,
+      linear-gradient(var(--accent) 0 0) right bottom;
+    background-origin: border-box;
+    background-repeat: no-repeat;
+    background-size: 5px 5px;
+    opacity: 0;
+    transform: scale(1.03, 1.18);
+    transition:
+      opacity 0.2s,
+      transform 0.45s var(--ease-settle);
+    pointer-events: none;
+  }
+
+  @media (hover: hover) {
+    .selection-frame:hover::before {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Questions open smoothly where the browser can animate to an unknown height. */
+  @supports (interpolate-size: allow-keywords) {
+    details {
+      interpolate-size: allow-keywords;
+    }
+
+    details::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height 0.45s var(--ease-settle),
+        content-visibility 0.45s allow-discrete;
+    }
+
+    details[open]::details-content {
+      height: auto;
+    }
+  }
+
   .moving-icon {
     position: relative;
     display: inline-block;

@@ -34,6 +34,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-paper/85 backdrop-blur-md">
+      <div aria-hidden="true" className="scroll-progress" />
       <div className="shell flex h-16 items-center justify-between gap-4">
         <Link
           href="/"

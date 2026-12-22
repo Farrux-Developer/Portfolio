@@ -29,6 +29,7 @@ export async function ServicesGrid() {
     <div
       data-reveal="group"
       data-shown
+      data-light
       className="grid gap-5 md:grid-cols-6"
     >
       {siteConfig.services.map((service, index) => {

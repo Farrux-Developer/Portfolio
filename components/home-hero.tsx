@@ -19,7 +19,7 @@ export async function HomeHero() {
       <div aria-hidden="true" className="drafting-grid absolute inset-0 -z-10" />
       <div aria-hidden="true" className="glow -top-[26rem] right-[-8%] -z-10" />
 
-      <div className="shell grid items-center gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12 xl:gap-16">
+      <div className="sinks shell grid items-center gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12 xl:gap-16">
         <div>
           <p data-reveal="rise" data-shown className="text-base text-soft">
             <span className="block font-semibold text-ink sm:text-lg">

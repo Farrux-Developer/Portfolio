@@ -4,13 +4,13 @@ import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
 
 export const buttonStyles = cva(
-  'inline-flex shrink-0 items-center justify-center gap-2 rounded-xl font-semibold transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-settle active:scale-[0.97]',
+  'relative inline-flex shrink-0 items-center justify-center gap-2 rounded-xl font-semibold transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-settle active:scale-[0.97]',
   {
     variants: {
       variant: {
-        primary: 'bg-ink text-paper shadow-card hover:shadow-raised',
+        primary: 'selection-frame bg-ink text-paper shadow-card',
         secondary:
-          'border border-line-strong bg-card text-ink hover:border-ink',
+          'selection-frame border border-line-strong bg-card text-ink hover:border-ink',
         quiet: 'text-ink underline-draw',
       },
       size: {

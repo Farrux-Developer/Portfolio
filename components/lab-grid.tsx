@@ -19,6 +19,7 @@ export async function LabGrid() {
 
       <div
         data-reveal="group"
+        data-light
         className="mt-12 grid gap-5 sm:mt-16 md:grid-cols-3"
       >
         {siteConfig.labRepos.map((repo) => (

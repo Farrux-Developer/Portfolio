@@ -26,6 +26,7 @@ export async function PackagesTeaser() {
       ) : (
         <div
           data-reveal="group"
+          data-light
           className="mt-12 grid gap-5 sm:mt-16 lg:grid-cols-3"
         >
           {PRICING_CONFIG.packages.slice(0, 3).map((pkg) => (

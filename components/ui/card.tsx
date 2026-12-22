@@ -12,7 +12,7 @@ export function Card<T extends ElementType = 'div'>({
   return (
     <Tag
       className={cn(
-        'relative rounded-3xl border border-line bg-card p-6 text-ink shadow-card sm:p-8',
+        'card rounded-3xl p-6 text-ink shadow-card sm:p-8',
         className
       )}
       {...props}

@@ -24,7 +24,7 @@ export function MotionScript() {
   return <script dangerouslySetInnerHTML={{ __html: HEAD_SCRIPT }} />;
 }
 
-/** One observer for every data-reveal on the site. */
+/** One observer for every data-reveal on the site, and one listener for every data-light. */
 export function MotionRoot() {
   useLayoutEffect(() => {
     window.clearTimeout(window.motionFailsafe);
@@ -33,7 +33,12 @@ export function MotionRoot() {
     if (!dataset.motion && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       dataset.motion = 'on';
     }
-    return watchReveals();
+    const stopReveals = watchReveals();
+    const stopLight = watchLight();
+    return () => {
+      stopReveals();
+      stopLight();
+    };
   }, []);
 
   return null;
@@ -88,4 +93,29 @@ function numberLines(heading: HTMLElement) {
     return line;
   });
   words.forEach((word, index) => word.style.setProperty('--line', String(lines[index])));
+}
+
+/** Every card of a data-light group learns where the mouse is, so edges light up together. */
+function watchLight() {
+  let frame = 0;
+  const onPointerMove = ({ target, clientX, clientY, pointerType }: PointerEvent) => {
+    if (pointerType !== 'mouse' || !(target instanceof Element)) return;
+    const group = target.closest('[data-light]');
+    if (!group) return;
+    window.cancelAnimationFrame(frame);
+    frame = window.requestAnimationFrame(() => {
+      const cards = [...group.children] as HTMLElement[];
+      const boxes = cards.map((card) => card.getBoundingClientRect());
+      cards.forEach((card, index) => {
+        card.style.setProperty('--light-x', `${clientX - boxes[index].left}px`);
+        card.style.setProperty('--light-y', `${clientY - boxes[index].top}px`);
+      });
+    });
+  };
+
+  document.addEventListener('pointermove', onPointerMove, { passive: true });
+  return () => {
+    document.removeEventListener('pointermove', onPointerMove);
+    window.cancelAnimationFrame(frame);
+  };
 }

@@ -39,7 +39,7 @@ export function PackagesGridClient() {
         ))}
       </div>
 
-      <div data-reveal="group" className="mt-6 grid gap-5 lg:grid-cols-3">
+      <div data-reveal="group" data-light className="mt-6 grid gap-5 lg:grid-cols-3">
         {PRICING_CONFIG.packages.slice(0, 3).map((pkg) => (
           <PackageCard
             key={pkg.id}
