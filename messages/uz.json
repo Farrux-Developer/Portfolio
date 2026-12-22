@@ -24,7 +24,8 @@
     "openMenu": "Menyuni ochish",
     "closeMenu": "Menyuni yopish",
     "themeDark": "Qorong‘i rejimga o‘tish",
-    "themeLight": "Yorug‘ rejimga o‘tish"
+    "themeLight": "Yorug‘ rejimga o‘tish",
+    "skipToContent": "Asosiy mazmunga o‘tish"
   },
   "hero": {
     "eyebrow": "Toshkent, O‘zbekiston · Buyurtmalar va Full-Stack loyihalar uchun ochiq",
@@ -40,10 +41,22 @@
   },
   "proof": {
     "items": [
-      { "value": "7+", "label": "GitHub’da ochiq va jonli loyihalar" },
-      { "value": "UZ · RU · EN", "label": "SEO uchun to‘liq SSR ko‘p tillilik" },
-      { "value": "Payme / Click", "label": "To‘lov va sug‘urta formalari tajribasi" },
-      { "value": "Postgres / SQLite", "label": "Ma’lumotlar bazasi va Excel sinxronizatsiyasi" }
+      {
+        "value": "7+",
+        "label": "GitHub’da ochiq va jonli loyihalar"
+      },
+      {
+        "value": "UZ · RU · EN",
+        "label": "SEO uchun to‘liq SSR ko‘p tillilik"
+      },
+      {
+        "value": "Payme / Click",
+        "label": "To‘lov va sug‘urta formalari tajribasi"
+      },
+      {
+        "value": "Postgres / SQLite",
+        "label": "Ma’lumotlar bazasi va Excel sinxronizatsiyasi"
+      }
     ]
   },
   "services": {
@@ -486,7 +499,9 @@
     "rights": "Farrux Igamberdiyev. Next.js va TypeScript’da qurilgan."
   },
   "command": {
-    "placeholder": "Bo‘lim, loyiha, til yoki buyurtmaga o‘tish...",
+    "title": "Qidiruv va tezkor amallar",
+    "home": "Bosh sahifa",
+    "placeholder": "Sahifa, loyiha yoki amalni qidiring...",
     "empty": "Mos natija topilmadi.",
     "groups": {
       "pages": "Sahifalar",
@@ -498,9 +513,9 @@
       "toggleTheme": "Mavzuni almashtirish (Qorong‘i / Yorug‘)",
       "copyEmail": "Emailni nusxalash",
       "copiedEmail": "Email nusxalandi",
-      "langEn": "Til -> English (EN)",
-      "langRu": "Til -> Русский (RU)",
-      "langUz": "Til -> O‘zbek (UZ)"
+      "langEn": "Ingliz tiliga o‘tish (English)",
+      "langRu": "Rus tiliga o‘tish (Русский)",
+      "langUz": "O‘zbek tiliga o‘tish"
     }
   },
   "notFound": {

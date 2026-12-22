@@ -338,7 +338,7 @@ export function OrderWizard() {
         <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-600/10 text-emerald-700 dark:text-emerald-400">
           <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
         </div>
-        <p className="mt-5 font-mono text-xs font-semibold uppercase tracking-wider text-zinc-500">
+        <p className="mt-5 font-mono text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
           {t('success.kicker')}
         </p>
         <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl dark:text-white">
@@ -346,7 +346,7 @@ export function OrderWizard() {
         </h2>
 
         <div className="mt-6 rounded-2xl border border-zinc-200 bg-[#FCFBF9] p-5 dark:border-zinc-800 dark:bg-zinc-900">
-          <p className="font-mono text-xs text-zinc-500">
+          <p className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
             {t('success.referenceLabel')}
           </p>
           <p
@@ -960,7 +960,7 @@ export function OrderWizard() {
                     'rounded-md px-2 py-1 font-mono text-[11px] font-semibold',
                     state.currency === cur
                       ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950'
-                      : 'text-zinc-500'
+                      : 'text-zinc-600 dark:text-zinc-400'
                   )}
                 >
                   {cur}

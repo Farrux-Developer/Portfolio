@@ -24,7 +24,8 @@
     "openMenu": "Open navigation menu",
     "closeMenu": "Close navigation menu",
     "themeDark": "Switch to dark mode",
-    "themeLight": "Switch to light mode"
+    "themeLight": "Switch to light mode",
+    "skipToContent": "Skip to main content"
   },
   "hero": {
     "eyebrow": "Tashkent, Uzbekistan · Available for client builds & full-stack roles",
@@ -40,10 +41,22 @@
   },
   "proof": {
     "items": [
-      { "value": "7+", "label": "Live public repositories on GitHub" },
-      { "value": "UZ · RU · EN", "label": "Native SSR multilingual delivery" },
-      { "value": "Payme / Click", "label": "Production payment & form flows" },
-      { "value": "Postgres / SQLite", "label": "Relational schemas & Excel sync" }
+      {
+        "value": "7+",
+        "label": "Live public repositories on GitHub"
+      },
+      {
+        "value": "UZ · RU · EN",
+        "label": "Native SSR multilingual delivery"
+      },
+      {
+        "value": "Payme / Click",
+        "label": "Production payment & form flows"
+      },
+      {
+        "value": "Postgres / SQLite",
+        "label": "Relational schemas & Excel sync"
+      }
     ]
   },
   "services": {
@@ -486,7 +499,9 @@
     "rights": "Farrux Igamberdiev. Built with Next.js & TypeScript."
   },
   "command": {
-    "placeholder": "Jump to section, case study, language, or order wizard...",
+    "title": "Search and quick actions",
+    "home": "Home",
+    "placeholder": "Search pages, projects or actions...",
     "empty": "No matching commands.",
     "groups": {
       "pages": "Pages & Sections",
@@ -498,9 +513,9 @@
       "toggleTheme": "Toggle Dark / Light Theme",
       "copyEmail": "Copy Email Address",
       "copiedEmail": "Email copied to clipboard",
-      "langEn": "Switch Language -> English (EN)",
-      "langRu": "Switch Language -> Русский (RU)",
-      "langUz": "Switch Language -> O‘zbek (UZ)"
+      "langEn": "Switch to English",
+      "langRu": "Switch to Russian (Русский)",
+      "langUz": "Switch to Uzbek (O‘zbekcha)"
     }
   },
   "notFound": {

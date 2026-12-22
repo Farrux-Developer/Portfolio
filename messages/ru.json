@@ -24,7 +24,8 @@
     "openMenu": "Открыть меню",
     "closeMenu": "Закрыть меню",
     "themeDark": "Включить тёмную тему",
-    "themeLight": "Включить светлую тему"
+    "themeLight": "Включить светлую тему",
+    "skipToContent": "Перейти к содержанию"
   },
   "hero": {
     "eyebrow": "Ташкент, Узбекистан · Заказы на разработку и Full-Stack роли",
@@ -40,10 +41,22 @@
   },
   "proof": {
     "items": [
-      { "value": "7+", "label": "Живых открытых репозиториев на GitHub" },
-      { "value": "UZ · RU · EN", "label": "Нативная SSR-локализация для SEO" },
-      { "value": "Payme / Click", "label": "Опыт платёжных и страховых форм" },
-      { "value": "Postgres / SQLite", "label": "Реляционные схемы и синхронизация Excel" }
+      {
+        "value": "7+",
+        "label": "Живых открытых репозиториев на GitHub"
+      },
+      {
+        "value": "UZ · RU · EN",
+        "label": "Нативная SSR-локализация для SEO"
+      },
+      {
+        "value": "Payme / Click",
+        "label": "Опыт платёжных и страховых форм"
+      },
+      {
+        "value": "Postgres / SQLite",
+        "label": "Реляционные схемы и синхронизация Excel"
+      }
     ]
   },
   "services": {
@@ -486,7 +499,9 @@
     "rights": "Фаррух Игамбердиев. На базе Next.js и TypeScript."
   },
   "command": {
-    "placeholder": "Перейти к разделу, кейсу, языку или заказу...",
+    "title": "Поиск и быстрые действия",
+    "home": "Главная",
+    "placeholder": "Страницы, проекты или действия...",
     "empty": "Ничего не найдено.",
     "groups": {
       "pages": "Разделы",
@@ -498,9 +513,9 @@
       "toggleTheme": "Переключить тему (Тёмная / Светлая)",
       "copyEmail": "Скопировать Email",
       "copiedEmail": "Email скопирован",
-      "langEn": "Язык -> English (EN)",
-      "langRu": "Язык -> Русский (RU)",
-      "langUz": "Язык -> O‘zbek (UZ)"
+      "langEn": "Переключить на английский (English)",
+      "langRu": "Переключить на русский",
+      "langUz": "Переключить на узбекский (O‘zbekcha)"
     }
   },
   "notFound": {
