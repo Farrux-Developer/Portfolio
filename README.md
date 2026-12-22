@@ -29,8 +29,8 @@ Next.js 15 (App Router) · React 19 · TypeScript in strict mode · Tailwind CSS
 
 | Check | Result |
 | --- | --- |
-| Lighthouse, mobile | 97 to 100 for performance, 100 for accessibility and best practices, on every type of page (local production build) |
-| Accessibility | no axe violations on any type of page, in light and dark mode |
+| Lighthouse, mobile | about 95 to 100 for performance depending on the run, 100 for accessibility and best practices, on every type of page (local production build) |
+| Accessibility | no axe violations on any type of page, in light and dark mode and in the X-ray view |
 | Layout | no overflow or cut-off text from 320 to 1440 px, in all three languages |
 
 CI runs the type check, the linter, the unit tests and a production build on every pull request.
