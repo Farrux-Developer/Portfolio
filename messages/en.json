@@ -1,17 +1,16 @@
 {
   "meta": {
-    "siteTitle": "Farrux Igamberdiev — Full-Stack Web Architect",
-    "siteDescription": "High-speed websites, custom web apps, Payme/Click payment flows, and data automation portals engineered by Farrux Igamberdiev in Tashkent & remote worldwide.",
-    "homeTitle": "Farrux Igamberdiev — Full-Stack Developer & Web Architect",
-    "workTitle": "Selected Work & Case Studies — Farrux Igamberdiev",
-    "workDescription": "Verified production projects by Farrux Igamberdiev: Kinora, RepoAudit, UMOMAX, and CORE-CODE with architecture details and live demos.",
-    "servicesTitle": "Web Development Services — Farrux Igamberdiev",
+    "siteTitle": "Farrux Igamberdiev, full-stack developer in Tashkent",
+    "siteDescription": "Full-stack developer working with TypeScript, Next.js and PostgreSQL. Live projects with public code and case studies. Open to roles in Tashkent or remote.",
+    "workTitle": "Projects",
+    "workDescription": "Kinora, RepoAudit, UMOMAX and CORE-CODE: the problem, the architecture and a piece of the code, with live sites and public repositories.",
+    "servicesTitle": "Web development services",
     "servicesDescription": "Landing pages, multilingual business websites, custom dashboards, Payme/Click integration, and Excel-to-SQL data automation.",
-    "orderTitle": "Order a Website — Farrux Igamberdiev",
+    "orderTitle": "Order a website",
     "orderDescription": "Configure your website scope, integrations, timeline, and budget in 5 clear steps.",
-    "aboutTitle": "About Farrux Igamberdiev — Tashkent Full-Stack Engineer",
-    "aboutDescription": "Full-stack developer focused on JavaScript/TypeScript, React, Next.js, Vue, Node.js, PostgreSQL, SQLite, and high-craft interactive interfaces.",
-    "privacyTitle": "Privacy Policy — Farrux Igamberdiev",
+    "aboutTitle": "About me",
+    "aboutDescription": "Full-stack developer in Tashkent. I work with TypeScript, React, Next.js, Vue, Node.js, PostgreSQL and SQLite.",
+    "privacyTitle": "Privacy",
     "privacyDescription": "How project brief and contact information submitted through the website order wizard is handled."
   },
   "nav": {

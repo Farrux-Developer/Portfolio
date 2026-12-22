@@ -1,17 +1,16 @@
 {
   "meta": {
-    "siteTitle": "Фаррух Игамбердиев — Full-Stack Web Architect",
-    "siteDescription": "Разработка быстрых сайтов, веб-приложений, интеграций Payme/Click и порталов данных под ключ от Фарруха Игамбердиева (Ташкент и удалённо).",
-    "homeTitle": "Фаррух Игамбердиев — Full-Stack разработчик и веб-архитектор",
-    "workTitle": "Кейсы и проекты — Фаррух Игамбердиев",
-    "workDescription": "Реальные проекты на GitHub и в продакшене: Kinora, RepoAudit, UMOMAX и CORE-CODE с архитектурой и живыми ссылками.",
-    "servicesTitle": "Услуги веб-разработки — Фаррух Игамбердиев",
+    "siteTitle": "Фаррух Игамбердиев, full-stack разработчик в Ташкенте",
+    "siteDescription": "Full-stack разработка на TypeScript, Next.js и PostgreSQL. Живые проекты с открытым кодом и разборами. Рассматриваю вакансии в Ташкенте и удалённо.",
+    "workTitle": "Проекты",
+    "workDescription": "Kinora, RepoAudit, UMOMAX и CORE-CODE: задача, архитектура и фрагмент кода, живые сайты и открытые репозитории.",
+    "servicesTitle": "Разработка сайтов и веб-приложений",
     "servicesDescription": "Лендинги, мультиязычные бизнес-сайты, кастомные веб-сервисы, интеграция Payme/Click и автоматизация Excel в SQL.",
-    "orderTitle": "Заказать сайт — Фаррух Игамбердиев",
+    "orderTitle": "Заказать сайт",
     "orderDescription": "Настройте тип сайта, интеграции, сроки и бюджет за 5 понятных шагов.",
-    "aboutTitle": "О разработчике — Фаррух Игамбердиев",
-    "aboutDescription": "Full-stack разработчик из Ташкента: JavaScript, TypeScript, React, Next.js, Vue, Node.js, PostgreSQL и SQLite.",
-    "privacyTitle": "Политика конфиденциальности — Фаррух Игамбердиев",
+    "aboutTitle": "Обо мне",
+    "aboutDescription": "Full-stack разработчик из Ташкента. Работаю с TypeScript, React, Next.js, Vue, Node.js, PostgreSQL и SQLite.",
+    "privacyTitle": "Конфиденциальность",
     "privacyDescription": "Как обрабатываются контактные данные и брифы, отправленные через форму заказа сайта."
   },
   "nav": {

@@ -40,7 +40,7 @@ export function buildPersonSchema(locale: LocaleCode) {
     alternateName: [siteConfig.owner.name.en, siteConfig.owner.githubUsername],
     url: baseUrl,
     email: siteConfig.owner.email,
-    jobTitle: 'Full-Stack Web Developer & Architect',
+    jobTitle: 'Full-stack developer',
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Tashkent',

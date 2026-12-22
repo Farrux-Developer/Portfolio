@@ -7,8 +7,9 @@ import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import '../globals.css';
 import { routing } from '@/i18n/routing';
-import { siteConfig, type LocaleCode } from '@/config';
+import { siteConfig } from '@/config';
 import { getCanonicalSiteUrl } from '@/lib/env';
+import { toLocale, type LocalePageProps } from '@/lib/locale';
 import { buildCanonicalAlternates } from '@/lib/seo';
 import { ThemeProvider } from '@/components/theme-provider';
 import { ScrollProgress } from '@/components/scroll-progress';
@@ -17,40 +18,24 @@ import { CommandPaletteLauncher } from '@/components/command-palette-launcher';
 import { Footer } from '@/components/footer';
 import { CYRILLIC_FONT_URL, fontVariables } from './fonts';
 
+const OPEN_GRAPH_LOCALES = { en: 'en_US', ru: 'ru_RU', uz: 'uz_UZ' };
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
 export async function generateMetadata({
   params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  const resolvedLocale: LocaleCode = hasLocale(routing.locales, locale)
-    ? (locale as LocaleCode)
-    : 'en';
-  const tMeta = await getTranslations({
-    locale: resolvedLocale,
-    namespace: 'meta',
-  });
-
-  const baseUrl = getCanonicalSiteUrl();
-  const ogLocale =
-    resolvedLocale === 'ru'
-      ? 'ru_RU'
-      : resolvedLocale === 'uz'
-        ? 'uz_UZ'
-        : 'en_US';
+}: LocalePageProps): Promise<Metadata> {
+  const locale = toLocale((await params).locale);
+  const t = await getTranslations({ locale, namespace: 'meta' });
+  const name = siteConfig.owner.name[locale];
 
   return {
-    metadataBase: new URL(baseUrl),
-    title: {
-      default: tMeta('siteTitle'),
-      template: `%s · ${siteConfig.owner.shortBrand}`,
-    },
-    description: tMeta('siteDescription'),
-    alternates: buildCanonicalAlternates(resolvedLocale, '/'),
+    metadataBase: new URL(getCanonicalSiteUrl()),
+    title: { default: t('siteTitle'), template: `%s · ${name}` },
+    description: t('siteDescription'),
+    alternates: buildCanonicalAlternates(locale, '/'),
     robots: {
       index: true,
       follow: true,
@@ -63,19 +48,12 @@ export async function generateMetadata({
       },
     },
     openGraph: {
-      title: tMeta('siteTitle'),
-      description: tMeta('siteDescription'),
-      url: baseUrl,
-      siteName: `${siteConfig.owner.shortBrand} — ${siteConfig.owner.name.en}`,
+      siteName: name,
       type: 'website',
-      locale: ogLocale,
-      alternateLocale: ['en_US', 'ru_RU', 'uz_UZ'],
+      locale: OPEN_GRAPH_LOCALES[locale],
+      alternateLocale: Object.values(OPEN_GRAPH_LOCALES),
     },
-    twitter: {
-      card: 'summary_large_image',
-      title: tMeta('siteTitle'),
-      description: tMeta('siteDescription'),
-    },
+    twitter: { card: 'summary_large_image' },
   };
 }
 

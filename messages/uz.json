@@ -1,17 +1,16 @@
 {
   "meta": {
-    "siteTitle": "Farrux Igamberdiyev — Full-Stack Web Architect",
-    "siteDescription": "Toshkent va masofadan butun dunyo bo‘ylab tezkor veb-saytlar, veb-ilovalar, Payme/Click to‘lovlari va ma’lumotlar portallari ishlab chiqish.",
-    "homeTitle": "Farrux Igamberdiyev — Full-Stack Dasturchi va Veb-Arxitektor",
-    "workTitle": "Loyihalar va Tahlillar — Farrux Igamberdiyev",
-    "workDescription": "GitHub’dagi haqiqiy ishlar: Kinora, RepoAudit, UMOMAX va CORE-CODE arxitekturasi hamda jonli demolari.",
-    "servicesTitle": "Veb-dasturlash xizmatlari — Farrux Igamberdiyev",
+    "siteTitle": "Farrux Igamberdiyev, Toshkentdagi full-stack dasturchi",
+    "siteDescription": "TypeScript, Next.js va PostgreSQL asosida full-stack dasturlash. Ochiq kodli jonli loyihalar va ularning tahlili. Toshkentda yoki masofadan ishlashga tayyorman.",
+    "workTitle": "Loyihalar",
+    "workDescription": "Kinora, RepoAudit, UMOMAX va CORE-CODE: vazifa, arxitektura va koddan parcha, jonli saytlar va ochiq repozitoriylar.",
+    "servicesTitle": "Veb-saytlar va ilovalar yaratish",
     "servicesDescription": "Lending sahifalar, ko‘p tilli biznes saytlar, maxsus panellar, Payme/Click integratsiyasi va Excel-dan SQL-ga avtomatlashtirish.",
-    "orderTitle": "Sayt buyurtma qilish — Farrux Igamberdiyev",
+    "orderTitle": "Sayt buyurtma qilish",
     "orderDescription": "Sayt turi, integratsiyalar, muddat va byudjetni 5 ta aniq bosqichda tanlang.",
-    "aboutTitle": "Dasturchi haqida — Farrux Igamberdiyev",
-    "aboutDescription": "Toshkentlik Full-stack dasturchi: JavaScript, TypeScript, React, Next.js, Vue, Node.js, PostgreSQL va SQLite.",
-    "privacyTitle": "Maxfiylik siyosati — Farrux Igamberdiyev",
+    "aboutTitle": "Men haqimda",
+    "aboutDescription": "Toshkentlik full-stack dasturchi. TypeScript, React, Next.js, Vue, Node.js, PostgreSQL va SQLite bilan ishlayman.",
+    "privacyTitle": "Maxfiylik",
     "privacyDescription": "Buyurtma shakli orqali yuborilgan aloqa va loyiha ma’lumotlari qanday qayta ishlanishi haqida."
   },
   "nav": {
