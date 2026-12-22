@@ -11,36 +11,96 @@
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
+/*
+ * Colour roles. Components name the role, never the shade, so a dark panel on
+ * a light page only needs data-tone="ink" and everything inside it follows.
+ */
+:root {
+  --paper: #ffffff;
+  --sheet: #fcfbf9;
+  --card: #ffffff;
+  --ink: #09090b;
+  --strong: #3f3f46;
+  --soft: #52525b;
+  --faint: #71717a;
+  --line: #e4e4e7;
+  --line-strong: #d4d4d8;
+  --accent: #2563eb;
+  --grid: rgb(9 9 11 / 0.055);
+  --glow: rgb(37 99 235 / 0.14);
+  --shadow-card:
+    0 1px 2px rgb(9 9 11 / 0.05), 0 8px 24px -12px rgb(9 9 11 / 0.12);
+  --shadow-raised:
+    0 1px 2px rgb(9 9 11 / 0.06), 0 16px 32px -12px rgb(9 9 11 / 0.16),
+    0 48px 80px -32px rgb(30 41 59 / 0.28);
+}
+
+.dark,
+[data-tone="ink"] {
+  --paper: #09090b;
+  --sheet: #0d0d10;
+  --card: #141418;
+  --ink: #fafafa;
+  --strong: #d4d4d8;
+  --soft: #a1a1aa;
+  --faint: #a1a1aa;
+  --line: #27272a;
+  --line-strong: #3f3f46;
+  --accent: #60a5fa;
+  --grid: rgb(250 250 250 / 0.05);
+  --glow: rgb(96 165 250 / 0.13);
+  --shadow-card:
+    inset 0 1px 0 rgb(255 255 255 / 0.05), 0 8px 24px -12px rgb(0 0 0 / 0.6);
+  --shadow-raised:
+    inset 0 1px 0 rgb(255 255 255 / 0.06), 0 16px 32px -12px rgb(0 0 0 / 0.6),
+    0 48px 80px -32px rgb(0 0 0 / 0.8);
+}
+
+[data-tone="ink"] {
+  --paper: #111111;
+  --card: #16161a;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-strong: var(--strong);
+  --color-soft: var(--soft);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --shadow-card: var(--shadow-card);
+  --shadow-raised: var(--shadow-raised);
+}
+
 @theme {
   --font-sans: "Manrope Cyrillic", var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Manrope Cyrillic", var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-editorial), ui-serif, Georgia, serif;
   --font-mono: var(--font-code), ui-monospace, SFMono-Regular, monospace;
-}
 
-@keyframes marquee {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(calc(-100% - var(--gap, 1.5rem)), 0, 0);
-  }
-}
+  /* The vw limit keeps long Russian and Uzbek words inside a 320px screen. */
+  --text-display: min(11.25vw, clamp(2.75rem, 1.7rem + 4.4vw, 5.25rem));
+  --text-display--line-height: 0.99;
+  --text-display--letter-spacing: -0.04em;
+  --text-title: clamp(2.1rem, 1.55rem + 2.4vw, 3.625rem);
+  --text-title--line-height: 1.05;
+  --text-title--letter-spacing: -0.033em;
+  --text-heading: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+  --text-heading--line-height: 1.14;
+  --text-heading--letter-spacing: -0.022em;
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  --text-lead--line-height: 1.62;
 
-.animate-marquee {
-  animation: marquee var(--duration, 36s) linear infinite;
-  will-change: transform;
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
+    scroll-padding-top: 5rem;
   }
 
   body {
@@ -50,33 +110,173 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  h1, h2, h3, h4 {
-    font-family: var(--font-display);
+  h1,
+  h2,
+  h3,
+  h4 {
     text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  /* The one accent in every heading: <em> in the messages. */
+  :is(h1, h2) em {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    color: var(--strong);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
-.bg-swiss-grid {
+/* The page column. Header, sections and footer all share it. */
+@utility shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1rem;
+
+  @variant sm {
+    padding-inline: 1.5rem;
+  }
+
+  @variant lg {
+    padding-inline: 2rem;
+  }
+}
+
+/* 60px drafting grid, fading out towards the edges. */
+@utility drafting-grid {
   background-image:
-    linear-gradient(to right, rgb(9 9 11 / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(9 9 11 / 0.045) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
   background-size: 60px 60px;
+  mask-image: radial-gradient(120% 90% at 60% 0%, black 35%, transparent 85%);
 }
 
-.dark .bg-swiss-grid {
-  background-image:
-    linear-gradient(to right, rgb(250 250 250 / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(250 250 250 / 0.045) 1px, transparent 1px);
-  background-size: 60px 60px;
+/* A soft light in the site's blue, behind a section. */
+@utility glow {
+  position: absolute;
+  width: 56rem;
+  height: 56rem;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, var(--glow), transparent);
+  pointer-events: none;
 }
 
-.perf-section {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 640px;
+/* A sheet of paper lying over the end of the section above it. */
+@utility sheet-edge {
+  margin-top: -2.5rem;
+  border-radius: 2rem 2rem 0 0;
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -20px 40px -34px rgb(9 9 11 / 0.22);
+
+  @variant sm {
+    border-radius: 2.75rem 2.75rem 0 0;
+  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
-    animation: none;
+/* Underline that grows from the left and leaves to the right. */
+@utility underline-draw {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 1.5px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.45s var(--ease-settle);
+  }
+
+  &:hover::after,
+  &:focus-visible::after,
+  &.is-active::after {
+    transform: none;
+    transform-origin: left;
+  }
+}
+
+@layer components {
+  .moving-icon {
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .moving-icon > svg {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s var(--ease-settle);
+  }
+
+  .moving-icon > svg + svg {
+    position: absolute;
+    inset: 0;
+    transform: translate(calc(var(--dx) * -110%), calc(var(--dy) * -110%));
+  }
+
+  :is(a, button):is(:hover, :focus-visible) .moving-icon > svg:first-child {
+    transform: translate(calc(var(--dx) * 110%), calc(var(--dy) * 110%));
+  }
+
+  :is(a, button):is(:hover, :focus-visible) .moving-icon > svg + svg {
+    transform: none;
+  }
+
+  .dimension-rule {
+    position: relative;
+    flex: 1;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.55;
+  }
+
+  /* The tick at the outer end of each half. */
+  .dimension-rule::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 0;
+    height: 9px;
+    border-left: 1px solid;
+  }
+
+  .dimension-rule:last-child::before {
+    left: auto;
+    right: 0;
+  }
+
+  .stack-list {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.35em;
+  }
+
+  .stack-list > li:not(:last-child)::after {
+    content: "/";
+    margin-left: 0.35em;
+    font-weight: 300;
+    color: var(--accent);
+  }
+
+  .contact-row {
+    transition: transform 0.5s var(--ease-settle);
+  }
+
+  .contact-row:is(:hover, :focus-visible) {
+    transform: translateX(0.75rem);
   }
 }

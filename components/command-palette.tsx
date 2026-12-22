@@ -41,7 +41,7 @@ function PaletteGroup({
   return (
     <Command.Group
       heading={heading}
-      className="px-2 py-1.5 [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-2 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wider [&_[cmdk-group-heading]]:text-zinc-500 dark:[&_[cmdk-group-heading]]:text-zinc-400"
+      className="px-2 py-1.5 **:[[cmdk-group-heading]]:px-3 **:[[cmdk-group-heading]]:py-2 **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-soft"
     >
       {children}
     </Command.Group>
@@ -62,15 +62,15 @@ function PaletteItem({
   return (
     <Command.Item
       onSelect={onSelect}
-      className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-zinc-800 aria-selected:bg-zinc-100 aria-selected:text-zinc-950 dark:text-zinc-200 dark:aria-selected:bg-zinc-900 dark:aria-selected:text-white"
+      className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-strong aria-selected:bg-ink/6 aria-selected:text-ink"
     >
       <Icon
-        className="h-4 w-4 shrink-0 text-zinc-500 dark:text-zinc-400"
+        className="size-4 shrink-0 text-soft"
         aria-hidden="true"
       />
       <span className="min-w-0 flex-1 truncate">{label}</span>
       {hint && (
-        <span className="hidden shrink-0 font-mono text-xs font-normal text-zinc-500 sm:inline dark:text-zinc-400">
+        <span className="hidden shrink-0 font-mono text-xs font-normal text-soft sm:inline">
           {hint}
         </span>
       )}
@@ -124,27 +124,27 @@ export function CommandPalette({
         <Dialog.Overlay className="fixed inset-0 z-[70] bg-zinc-950/50 backdrop-blur-xs" />
         <Dialog.Content
           aria-describedby={undefined}
-          className="fixed left-1/2 top-[16vh] z-[71] w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-2xl focus:outline-none dark:border-zinc-800 dark:bg-zinc-950"
+          className="fixed left-1/2 top-[16vh] z-[71] w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-2xl border border-line-strong bg-card text-ink shadow-raised focus:outline-none"
         >
           <Dialog.Title className="sr-only">{tCmd('title')}</Dialog.Title>
 
           <Command label={tCmd('title')} className="flex flex-col">
-            <div className="flex items-center gap-3 border-b border-zinc-200 px-4 py-3 dark:border-zinc-800">
+            <div className="flex items-center gap-3 border-b border-line px-4 py-3">
               <Search
-                className="h-4 w-4 shrink-0 text-zinc-500 dark:text-zinc-400"
+                className="size-4 shrink-0 text-soft"
                 aria-hidden="true"
               />
               <Command.Input
                 placeholder={tCmd('placeholder')}
-                className="w-full bg-transparent text-sm text-zinc-950 placeholder:text-zinc-500 focus:outline-none dark:text-white dark:placeholder:text-zinc-400"
+                className="w-full bg-transparent text-base placeholder:text-soft focus:outline-none sm:text-sm"
               />
-              <kbd className="rounded border border-zinc-200 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+              <kbd className="rounded border border-line px-1.5 py-0.5 font-mono text-[10px] text-soft">
                 ESC
               </kbd>
             </div>
 
             <Command.List className="max-h-80 overflow-y-auto p-1">
-              <Command.Empty className="px-4 py-8 text-center text-sm text-zinc-500 dark:text-zinc-400">
+              <Command.Empty className="px-4 py-8 text-center text-sm text-soft">
                 {tCmd('empty')}
               </Command.Empty>
 

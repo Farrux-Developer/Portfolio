@@ -40,7 +40,7 @@ export function ScrollProgress() {
       ref={barRef}
       aria-hidden="true"
       style={{ transform: 'scaleX(0)' }}
-      className="fixed top-0 left-0 right-0 z-[60] h-[2px] origin-left bg-zinc-950 will-change-transform dark:bg-white"
+      className="fixed top-0 left-0 right-0 z-[60] h-[2px] origin-left bg-ink will-change-transform"
     />
   );
 }
