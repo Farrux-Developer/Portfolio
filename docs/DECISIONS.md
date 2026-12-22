@@ -32,3 +32,7 @@
 8. **An Honest Receipt**
    - **Decision**: The order form says an order was sent only when Telegram or email confirmed it. Otherwise it keeps the draft and offers a ready-to-send email.
    - **Rationale**: Both channels are optional, so a preview without keys must not promise a reply to a message nobody received.
+
+9. **X-ray State Outside React**
+   - **Decision**: Whether the X-ray view is on lives in a small module, `lib/xray.ts`, that components read with `useSyncExternalStore`. The look is CSS below one attribute on `<html>`. The measuring tool loads on first use and writes to the DOM directly.
+   - **Rationale**: Changing the language replaces the whole document, and React state would be lost with it. One attribute restyles any page without touching a component, and visitors who never press the key don't download the tool.

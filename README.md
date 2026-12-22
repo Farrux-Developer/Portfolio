@@ -11,6 +11,10 @@ It is a production Next.js app in three languages, and the code is meant to be r
 
 **A page that builds itself.** The hero is a real project, traced as a line drawing. The lines draw themselves, then a line sweeps across and leaves the finished website behind it. You can move that line with the mouse, a finger or the arrow keys. Further down, every project is built from its own drawing as you scroll.
 
+**Press X.** A line sweeps over the page and leaves its drawing: outlined letters, wireframes and boxes. Point at anything to see its size and font. It works on every page and in both themes, and phones get a button for it. Colours are named by role, so most of it is a second palette. See [`app/xray.css`](app/xray.css).
+
+**Screens that travel.** Open a project, and its screenshot grows from the card into the case study. Go back, and it shrinks into its place again. See [`lib/page-transition.ts`](lib/page-transition.ts).
+
 **Motion that costs little.** Most of it is CSS. JavaScript only writes a few CSS variables, so React never renders during an animation. Page changes use the browser's View Transitions. Visitors who prefer reduced motion, print the page or block scripts get the finished page. See [`app/motion.css`](app/motion.css) and [`components/motion`](components/motion).
 
 **Three languages, rendered on the server.** English, Russian and Uzbek each have their own addresses, titles, link previews and structured data. Message keys are typed, and a test fails when a translation is missing.
@@ -52,9 +56,10 @@ bun run build   # production build
 | Path | What it holds |
 | --- | --- |
 | `app/[locale]` | Pages, layout, 404 and link preview image |
-| `app/globals.css`, `app/motion.css` | Colours by role, type sizes, shared styles and all animation |
+| `app/globals.css`, `app/motion.css`, `app/xray.css` | Colours by role, type sizes, shared styles, all animation and the X-ray view |
 | `components/draft` | The drawings: the house, the project wireframes, dimension lines and frames |
 | `components/motion` | The few parts of the motion that need JavaScript |
+| `components/xray`, `lib/xray.ts` | The X-ray view: its key, its state and the measuring tool |
 | `components/order`, `lib/order-*`, `app/actions` | The order form and its delivery |
 | `components/ui` | Buttons, cards, headings, form fields |
 | `config` | Projects, contact details, services and prices |
