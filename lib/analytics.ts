@@ -1,9 +1,6 @@
 'use client';
 
 export type TelemetryEventName =
-  | 'hero_order_cta_click'
-  | 'work_case_open'
-  | 'service_page_open'
   | 'order_step_advance'
   | 'order_submit_success'
   | 'order_submit_error'

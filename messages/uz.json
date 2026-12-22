@@ -423,6 +423,8 @@
       "emailPlaceholder": "you@company.com",
       "notes": "Loyiha maqsadi, auditoriya va asosiy sahifalar",
       "notesPlaceholder": "Sayt qanday vazifani bajarishi kerakligi va muhim integratsiyalar haqida yozing...",
+      "timeline": "Muddat",
+      "budget": "Byudjet",
       "privacyNote": "Yuborish orqali murojaatni qayta ishlash qoidalariga rozilik bildirasiz.",
       "summaryTitle": "Buyurtma xulosasi",
       "estimateLabel": "Taxminiy ko‘rinish",
@@ -438,8 +440,6 @@
       "body": "Loyihangiz tafsilotlarini ko‘rib chiqib, siz tanlagan aloqa kanali orqali javob beraman.",
       "emailNote": "farruxwebsitedeveloper@gmail.com manziliga yuborildi.",
       "telegramNote": "Telegram xabarnomasi yuborildi.",
-      "fallbackNote": "Saqlandi — shoshilinch bo‘lsa, tayyor xatni yuboring yoki Telegramdan yozing.",
-      "emailDraftCta": "Email orqali yuborish",
       "sendEmailBtn": "Email orqali jo‘natish (mailto)",
       "copyBriefBtn": "Brifni nusxalash",
       "copiedBtn": "Nusxalandi!",
@@ -448,7 +448,12 @@
       "messageTelegramBtn": "Telegramda yozish",
       "orderSummary": "Brif xulosasi",
       "newOrder": "Yangi brif yuborish",
-      "backHome": "Bosh sahifaga qaytish"
+      "backHome": "Bosh sahifaga qaytish",
+      "undelivered": {
+        "kicker": "Deyarli tayyor",
+        "title": "Bitta qadam qoldi: brifni menga yuboring",
+        "body": "Sayt so‘rovni o‘zi yetkaza olmadi. Tayyor xatni yuboring yoki Telegramdan yozing, men javob beraman."
+      }
     },
     "errors": {
       "rateLimited": "Juda ko‘p urinish. 15 daqiqa kuting yoki Telegramda yozing.",

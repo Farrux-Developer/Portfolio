@@ -423,6 +423,8 @@
       "emailPlaceholder": "you@company.com",
       "notes": "Project goals, target audience & key pages",
       "notesPlaceholder": "Describe what the website needs to accomplish, reference sites you like, or key integrations...",
+      "timeline": "Timeline",
+      "budget": "Budget",
       "privacyNote": "By submitting, you agree to the privacy notice for handling your inquiry.",
       "summaryTitle": "Order summary",
       "estimateLabel": "Indicative range",
@@ -438,8 +440,6 @@
       "body": "I will review your brief and respond via your chosen contact channel.",
       "emailNote": "Delivered to farruxwebsitedeveloper@gmail.com.",
       "telegramNote": "Telegram alert delivered.",
-      "fallbackNote": "Saved — if urgent, send your prefilled email draft or message on Telegram.",
-      "emailDraftCta": "Send email draft",
       "sendEmailBtn": "Send via Email (mailto)",
       "copyBriefBtn": "Copy order brief",
       "copiedBtn": "Copied!",
@@ -448,7 +448,12 @@
       "messageTelegramBtn": "Message on Telegram",
       "orderSummary": "Order brief summary",
       "newOrder": "Configure another brief",
-      "backHome": "Return home"
+      "backHome": "Return home",
+      "undelivered": {
+        "kicker": "Almost done",
+        "title": "One step left: send me your brief",
+        "body": "The site could not deliver it on its own. Send the prefilled email or message me on Telegram, and I will reply."
+      }
     },
     "errors": {
       "rateLimited": "Too many submissions from this connection. Please wait 15 minutes or reach out on Telegram.",

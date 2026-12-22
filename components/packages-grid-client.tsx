@@ -4,13 +4,12 @@ import * as React from 'react';
 import { useTranslations } from 'next-intl';
 import { PackageCard } from '@/components/package-card';
 import {
+  CURRENCIES,
   formatEstimateAmount,
   PRICING_CONFIG,
   type DisplayCurrency,
 } from '@/config/pricing.config';
 import { cn } from '@/lib/utils';
-
-const CURRENCIES: DisplayCurrency[] = ['USD', 'UZS'];
 
 export function PackagesGridClient() {
   const t = useTranslations('packages');
