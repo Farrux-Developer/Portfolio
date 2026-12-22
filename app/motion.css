@@ -254,13 +254,13 @@
 
       [data-reveal="rules"]:not([data-shown]) > *::before,
       [data-reveal="rules"]:not([data-shown]) > *::after,
-      [data-reveal="draw"]:not([data-shown]) :is(.dimension-rule, .drawing-bar) {
+      [data-reveal="draw"]:not([data-shown]) :is(.dimension-rule, .drawn-rule, .drawing-bar) {
         transform: scaleX(0);
       }
 
       [data-reveal="rules"][data-shown] > *::before,
       [data-reveal="rules"][data-shown] > *::after,
-      [data-reveal="draw"][data-shown] .dimension-rule {
+      [data-reveal="draw"][data-shown] :is(.dimension-rule, .drawn-rule) {
         animation: draw-rule 1.1s var(--ease-settle) calc(var(--order, 0) * 90ms) backwards;
       }
 
@@ -275,6 +275,32 @@
 
       [data-reveal="draw"][data-shown] .drawing-bar {
         animation: draw-rule 0.7s var(--ease-settle) calc(300ms + var(--order) * 40ms) backwards;
+      }
+
+      /* The house in the process section, one moment after the other. */
+      [data-reveal="draw"]:not([data-shown]) :is(.house-guide, .house-corner, .house-face, .house-light) {
+        opacity: 0;
+      }
+
+      [data-reveal="draw"][data-shown] :is(.house-guide, .house-corner, .house-face, .house-light) {
+        animation: appear 0.5s calc(var(--start, 150ms) + var(--order, 0) * 90ms) backwards;
+      }
+
+      /* Light goes on once the house is standing. */
+      [data-reveal="draw"][data-shown] .house-light {
+        animation-delay: calc(var(--start, 150ms) + 900ms + var(--order) * 110ms);
+      }
+
+      @media (width >= 64rem) {
+        .process-steps > :nth-child(2) {
+          --start: 550ms;
+        }
+        .process-steps > :nth-child(3) {
+          --start: 1000ms;
+        }
+        .process-steps > :nth-child(4) {
+          --start: 1450ms;
+        }
       }
 
       /* The hero: trace the lines, then build two thirds of the page. */

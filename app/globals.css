@@ -246,6 +246,12 @@
 }
 
 @layer components {
+  .drawn-rule {
+    height: 1px;
+    background: var(--line-strong);
+    transform-origin: left;
+  }
+
   /*
    * A card is a sheet over a light. The light follows the mouse, so it shows as
    * a bright edge and a faint sheen. See data-light in motion-root.tsx.
@@ -320,6 +326,45 @@
       opacity: 1;
       transform: none;
     }
+  }
+
+  .house-sketch {
+    --face: var(--ink);
+  }
+
+  .house-sketch .drawing-line {
+    stroke-width: 3.5;
+  }
+
+  .house-guide,
+  .house-corner {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 3.5;
+  }
+
+  .house-guide {
+    stroke-dasharray: 3 13;
+    opacity: 0.7;
+  }
+
+  .house-face {
+    fill: color-mix(in srgb, var(--face) 8%, var(--paper));
+  }
+
+  .house-face[data-shade="2"] {
+    fill: color-mix(in srgb, var(--face) 15%, var(--paper));
+  }
+
+  .house-face[data-shade="3"] {
+    fill: color-mix(in srgb, var(--face) 24%, var(--paper));
+  }
+
+  .house-light {
+    fill: var(--accent);
+    fill-opacity: 0.85;
+    stroke: var(--paper);
+    stroke-width: 5;
   }
 
   /* Questions open smoothly where the browser can animate to an unknown height. */
