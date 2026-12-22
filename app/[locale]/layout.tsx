@@ -51,7 +51,9 @@ export async function generateMetadata({
       siteName: name,
       type: 'website',
       locale: OPEN_GRAPH_LOCALES[locale],
-      alternateLocale: Object.values(OPEN_GRAPH_LOCALES),
+      alternateLocale: routing.locales
+        .filter((other) => other !== locale)
+        .map((other) => OPEN_GRAPH_LOCALES[other]),
     },
     twitter: { card: 'summary_large_image' },
   };
