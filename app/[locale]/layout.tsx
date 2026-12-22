@@ -1,10 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import {
-  JetBrains_Mono,
-  Playfair_Display,
-  Plus_Jakarta_Sans,
-} from 'next/font/google';
+import { preload } from 'react-dom';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { Analytics } from '@vercel/analytics/next';
@@ -19,25 +15,7 @@ import { ScrollProgress } from '@/components/scroll-progress';
 import { Navbar } from '@/components/navbar';
 import { CommandPaletteLauncher } from '@/components/command-palette-launcher';
 import { Footer } from '@/components/footer';
-
-const bodyFont = Plus_Jakarta_Sans({
-  subsets: ['latin', 'latin-ext', 'cyrillic-ext'],
-  variable: '--font-body',
-  display: 'swap',
-});
-
-const editorialFont = Playfair_Display({
-  subsets: ['latin', 'cyrillic'],
-  style: ['normal', 'italic'],
-  variable: '--font-editorial',
-  display: 'swap',
-});
-
-const codeFont = JetBrains_Mono({
-  subsets: ['latin', 'cyrillic'],
-  variable: '--font-code',
-  display: 'swap',
-});
+import { CYRILLIC_FONT_URL, fontVariables } from './fonts';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -114,6 +92,14 @@ export default async function LocaleLayout({
   }
 
   setRequestLocale(locale);
+  if (locale === 'ru') {
+    preload(CYRILLIC_FONT_URL, {
+      as: 'font',
+      type: 'font/woff2',
+      crossOrigin: 'anonymous',
+    });
+  }
+
   const allMessages = await getMessages();
   const clientMessages = {
     nav: allMessages.nav,
@@ -131,7 +117,7 @@ export default async function LocaleLayout({
       lang={locale}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${bodyFont.variable} ${editorialFont.variable} ${codeFont.variable}`}
+      className={fontVariables}
     >
       <body className="min-h-screen bg-white text-zinc-950 antialiased selection:bg-zinc-950 selection:text-white dark:bg-[#09090B] dark:text-[#FAFAFA] dark:selection:bg-white dark:selection:text-zinc-950">
         <NextIntlClientProvider locale={locale} messages={clientMessages}>
