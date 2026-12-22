@@ -73,6 +73,15 @@
   }
 }
 
+@keyframes stand-up-on-scroll {
+  from {
+    transform: perspective(1400px) translateY(-6%) rotateX(52deg) rotateZ(var(--lean, -14deg)) scale(0.82);
+  }
+  to {
+    transform: perspective(1400px) translateY(0) rotateX(0deg) rotateZ(0deg) scale(1);
+  }
+}
+
 @keyframes slide-under {
   from {
     transform: translate3d(0, 0, -1px);
@@ -411,6 +420,27 @@
         --built: 0;
       }
 
+      /* Cards and screens lean towards the mouse, and a phone in front comes closer. */
+      @media (hover: hover) {
+        [data-tilt] {
+          transform-style: preserve-3d;
+          transition: transform 0.5s var(--ease-settle);
+        }
+
+        [data-tilt] [data-screen="phone"] {
+          transition: transform 0.5s var(--ease-settle);
+        }
+
+        [data-tilt]:hover {
+          transform: perspective(1100px) rotateX(calc(var(--tilt-y, 0) * 4deg))
+            rotateY(calc(var(--tilt-x, 0) * -5deg));
+        }
+
+        [data-tilt]:hover [data-screen="phone"] {
+          transform: translateZ(60px);
+        }
+      }
+
       /* On the projects page, hovering a project shows the drawing behind it. */
       .build-on-hover .build-stage {
         --built: 1;
@@ -429,6 +459,13 @@
           animation: sink linear both;
           animation-timeline: view();
           animation-range: exit;
+        }
+
+        /* Projects lie on the table and stand up while they are being built. */
+        .stands-up {
+          animation: stand-up-on-scroll linear both;
+          animation-timeline: view();
+          animation-range: entry 5% cover 42%;
         }
 
         .settles {

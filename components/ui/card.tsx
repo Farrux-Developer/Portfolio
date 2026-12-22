@@ -11,6 +11,7 @@ export function Card<T extends ElementType = 'div'>({
   const Tag: ElementType = as ?? 'div';
   return (
     <Tag
+      data-tilt
       className={cn(
         'card rounded-3xl p-6 text-ink shadow-card sm:p-8',
         className

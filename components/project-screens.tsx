@@ -39,9 +39,17 @@ export async function ProjectScreens({
   );
 
   return (
-    <div data-project={project.slug} data-reveal="draw" data-shown={onLoad || undefined}>
+    <div
+      data-project={project.slug}
+      data-reveal="draw"
+      data-shown={onLoad || undefined}
+      className={cn(
+        !onLoad && 'stands-up',
+        phoneSide === 'left' && '[--lean:14deg]'
+      )}
+    >
       <Dimension width={DESKTOP.width} className="mb-3" />
-      <div className="relative">
+      <div data-tilt className="relative">
         <DesktopFrame address={addressOf(project.liveUrl)}>
           {onLoad ? (
             <div data-axis="y" className="build-stage build-on-load aspect-[16/10]">
