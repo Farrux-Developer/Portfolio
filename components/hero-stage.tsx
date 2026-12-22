@@ -23,8 +23,8 @@ export async function HeroStage() {
 
   return (
     <figure data-project={project.slug} data-reveal="draw" data-shown>
-      <Dimension width={DESKTOP.width} className="mb-3" />
       <HeroScene
+        above={<Dimension width={DESKTOP.width} className="mb-3" />}
         address={addressOf(project.liveUrl)}
         labels={{ slider: t('slider'), built: t('built'), draft: t('draft') }}
         screen={
@@ -37,7 +37,7 @@ export async function HeroStage() {
         }
         drawing={<Drawing slug={project.slug} height={810} />}
       >
-        <div className="hero-phone absolute top-[64%] left-[4%] w-[18%]">
+        <div className="hero-phone pointer-events-none absolute top-[64%] left-[4%] w-[18%]">
           <PhoneFrame>
             <Screenshot
               project={project}

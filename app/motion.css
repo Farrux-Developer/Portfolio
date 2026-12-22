@@ -66,6 +66,26 @@
   }
 }
 
+/* From lying on the table to standing in front of you. */
+@keyframes stand-up {
+  from {
+    transform: translateY(-4%) rotateX(56deg) rotateY(0deg) rotateZ(var(--lean, -20deg)) scale(0.84);
+  }
+}
+
+@keyframes slide-under {
+  from {
+    transform: translate3d(0, 0, -1px);
+  }
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translateZ(420px);
+  }
+}
+
 @keyframes sink {
   to {
     transform: translateY(7rem);
@@ -200,9 +220,43 @@
     transform-origin: left;
   }
 
-  /* Depth in the hero: the closer something is, the more it moves with the mouse. */
+  /*
+   * The hero has real depth: a sheet of paper, the screen and the phone, one in
+   * front of the other. Both transforms list the same steps in the same order, so
+   * the browser turns them step by step.
+   */
+  .hero-scene {
+    perspective: 1500px;
+  }
+
+  .hero-model,
+  .hero-layers {
+    transform-style: preserve-3d;
+  }
+
+  .hero-paper {
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: 1rem;
+    background-color: var(--sheet);
+    background-image:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    transform: translate3d(3%, 5%, -60px);
+  }
+
   .hero-phone {
-    translate: calc(var(--tilt-x, 0) * -10px) calc(var(--tilt-y, 0) * -8px);
+    transform: translateZ(70px);
+  }
+
+  .build-handle {
+    transition: scale 0.3s var(--ease-settle);
+  }
+
+  .hero-scene:is(:hover, [data-held]) .build-handle {
+    scale: 1.2;
   }
 
   .word,
@@ -323,13 +377,23 @@
         }
       }
 
-      /* The hero: trace the lines, then build two thirds of the page. */
+      /* The hero: trace the lines on the table, stand up, then build two thirds of the page. */
+      .hero-model {
+        transform: translateY(0) rotateX(calc(var(--tilt-y) * -5deg))
+          rotateY(calc(var(--tilt-x) * 8deg)) rotateZ(0deg) scale(1);
+        animation: stand-up 1.5s cubic-bezier(0.6, 0, 0.15, 1) 0.7s backwards;
+      }
+
       .hero-scene:not([data-taken]) {
-        animation: build 1.5s cubic-bezier(0.7, 0, 0.2, 1) 1.7s backwards;
+        animation: build 1.4s cubic-bezier(0.7, 0, 0.2, 1) 1.6s backwards;
+      }
+
+      .hero-paper {
+        animation: slide-under 1.2s var(--ease-settle) 1.6s backwards;
       }
 
       .hero-phone {
-        animation: rise 1s var(--ease-settle) 2.4s backwards;
+        animation: land 0.9s var(--ease-settle) 2.1s backwards;
       }
 
       /* A case study does the same with its own project. */
