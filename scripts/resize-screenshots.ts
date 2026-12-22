@@ -14,8 +14,8 @@ for (const { slug } of siteConfig.work) {
 
     for (const width of SMALLER_WIDTHS[device]) {
       const copy = sharp(`${original}.webp`).resize({ width });
-      await copy.clone().avif({ quality: 60, effort: 7 }).toFile(`${original}-${width}.avif`);
-      await copy.clone().webp({ quality: 82, effort: 6 }).toFile(`${original}-${width}.webp`);
+      await copy.clone().avif({ quality: 50, effort: 7 }).toFile(`${original}-${width}.avif`);
+      await copy.clone().webp({ quality: 75, effort: 6 }).toFile(`${original}-${width}.webp`);
     }
   }
   console.log(`${slug}: done`);

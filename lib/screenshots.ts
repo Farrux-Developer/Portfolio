@@ -8,7 +8,7 @@ export type Device = 'desktop' | 'mobile';
 
 /** The copies `bun run images` makes next to each original. */
 export const SMALLER_WIDTHS: Record<Device, number[]> = {
-  desktop: [640, 960],
+  desktop: [750, 1120],
   mobile: [240],
 };
 
