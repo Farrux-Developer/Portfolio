@@ -12,7 +12,7 @@ export function Dimension({ width, className }: DimensionProps) {
     <div
       aria-hidden="true"
       className={cn(
-        'dimension flex items-center gap-3 font-mono text-xs leading-none text-accent',
+        'flex items-center gap-3 font-mono text-xs leading-none text-accent',
         className
       )}
     >

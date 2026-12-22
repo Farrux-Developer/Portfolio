@@ -1,6 +1,6 @@
 /*
- * Motion: drafted, then built. Lines draw themselves and headings rise out of
- * their baseline.
+ * Motion: drafted, then built. Lines draw themselves, headings rise out of their
+ * baseline and screenshots take the place of drawings.
  *
  * Content only waits out of sight below html[data-motion="on"], which a script
  * in the layout sets when the visitor accepts motion. With reduced motion, in
@@ -10,11 +10,18 @@
  *   data-reveal="group"   its children do, one after another
  *   data-reveal="lines"   a heading rises line by line (components/motion/rising-heading.tsx)
  *   data-reveal="rules"   list items: the rule draws itself, the content follows
- *   data-reveal="draw"    the dimension lines inside draw themselves
+ *   data-reveal="draw"    the drawings and dimension lines inside trace themselves
  *
  * The observer in components/motion/motion-root.tsx adds data-shown. Elements at
  * the top of a page carry data-shown from the server, so they start at first paint.
  */
+
+/* How much of a drawing has been replaced by the real thing, 0 to 1. */
+@property --built {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
 
 @keyframes rise {
   from {
@@ -35,9 +42,21 @@
   }
 }
 
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
 @keyframes appear {
   from {
     opacity: 0;
+  }
+}
+
+@keyframes build {
+  from {
+    --built: 0;
   }
 }
 
@@ -54,6 +73,118 @@
 }
 
 @layer components {
+  /* A finished screen under its drawing. `--built` moves the edge between them. */
+  .build-stage {
+    --across: 1;
+    --down: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .build-stage[data-axis="y"] {
+    --across: 0;
+    --down: 1;
+  }
+
+  .build-cover,
+  .build-cover > *,
+  .build-line {
+    --edge: calc(var(--built, 1) * 100%);
+    position: absolute;
+    inset: 0;
+  }
+
+  .build-cover {
+    overflow: hidden;
+    transform: translate(calc(var(--across) * var(--edge)), calc(var(--down) * var(--edge)));
+  }
+
+  .build-cover > * {
+    transform: translate(calc(var(--across) * var(--edge) * -1), calc(var(--down) * var(--edge) * -1));
+    background-color: var(--sheet);
+    background-image:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .build-line {
+    pointer-events: none;
+    border: 0 solid var(--accent);
+    border-width: calc(var(--down) * 2px) 0 0 calc(var(--across) * 2px);
+    transform: translate(calc(var(--across) * var(--edge)), calc(var(--down) * var(--edge)));
+    /* The line only shows while there is something on both sides of it. */
+    opacity: min(1, var(--built, 1) * 40, (1 - var(--built, 1)) * 40);
+  }
+
+  .build-handle,
+  .build-labels {
+    position: absolute;
+    left: -1px;
+    transform: translateX(-50%);
+    box-shadow: var(--shadow-card);
+  }
+
+  .build-handle {
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-top: -1.125rem;
+    border-radius: 9999px;
+    background: var(--accent);
+    color: var(--paper);
+  }
+
+  .build-labels {
+    bottom: 1rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-radius: 0.5rem;
+    background: var(--card);
+    color: var(--soft);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .build-labels > * {
+    padding: 0.5rem 0.75rem;
+    text-align: right;
+  }
+
+  .build-labels > * + * {
+    border-left: 1px solid var(--line);
+    text-align: left;
+  }
+
+  .drawing-line {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.2;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    opacity: 0.8;
+
+    /* The drawing is scaled down more on phones, so its lines start out thicker. */
+    @media (width < 40rem) {
+      stroke-width: 4;
+    }
+  }
+
+  .drawing-bar {
+    fill: var(--line-strong);
+    transform-box: fill-box;
+    transform-origin: left;
+  }
+
+  /* Depth in the hero: the closer something is, the more it moves with the mouse. */
+  .hero-phone {
+    translate: calc(var(--tilt-x, 0) * -10px) calc(var(--tilt-y, 0) * -8px);
+  }
+
   .word,
   .word > span {
     display: inline-block;
@@ -123,7 +254,7 @@
 
       [data-reveal="rules"]:not([data-shown]) > *::before,
       [data-reveal="rules"]:not([data-shown]) > *::after,
-      [data-reveal="draw"]:not([data-shown]) .dimension-rule {
+      [data-reveal="draw"]:not([data-shown]) :is(.dimension-rule, .drawing-bar) {
         transform: scaleX(0);
       }
 
@@ -131,6 +262,45 @@
       [data-reveal="rules"][data-shown] > *::after,
       [data-reveal="draw"][data-shown] .dimension-rule {
         animation: draw-rule 1.1s var(--ease-settle) calc(var(--order, 0) * 90ms) backwards;
+      }
+
+      [data-reveal="draw"]:not([data-shown]) .drawing-line {
+        stroke-dashoffset: 1;
+      }
+
+      [data-reveal="draw"][data-shown] .drawing-line {
+        animation: trace 1.1s cubic-bezier(0.6, 0, 0.3, 1)
+          calc(var(--start, 150ms) + var(--order) * 45ms) backwards;
+      }
+
+      [data-reveal="draw"][data-shown] .drawing-bar {
+        animation: draw-rule 0.7s var(--ease-settle) calc(300ms + var(--order) * 40ms) backwards;
+      }
+
+      /* The hero: trace the lines, then build two thirds of the page. */
+      .hero-scene:not([data-taken]) {
+        animation: build 1.5s cubic-bezier(0.7, 0, 0.2, 1) 1.7s backwards;
+      }
+
+      .hero-phone {
+        animation: rise 1s var(--ease-settle) 2.4s backwards;
+      }
+
+      /* Projects wait as drawings until scrolling builds them. */
+      .build-on-scroll {
+        --built: 0;
+      }
+
+      /* On the projects page, hovering a project shows the drawing behind it. */
+      .build-on-hover .build-stage {
+        --built: 1;
+        transition: --built 0.9s var(--ease-settle);
+      }
+
+      @media (hover: hover) {
+        .build-on-hover:hover .build-stage {
+          --built: 0.6;
+        }
       }
 
       /* Sections as layers, where the browser can tie motion to scrolling by itself. */
@@ -164,5 +334,12 @@
     height: 2px;
     background: var(--accent);
     transform-origin: left;
+  }
+
+  /* Scrolling has already set --built on these, so this has to be louder. */
+  @media print, (prefers-reduced-motion: reduce) {
+    .build-on-scroll {
+      --built: 1 !important;
+    }
   }
 }

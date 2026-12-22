@@ -59,6 +59,7 @@ export function Screenshot({ project, device, alt, sizes, priority }: Screenshot
       fill
       sizes={sizes}
       priority={priority}
+      fetchPriority={priority ? 'high' : 'auto'}
       className="object-cover object-top"
     />
   );

@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight, Github } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { Dimension } from '@/components/draft/dimension';
+import { Drawing } from '@/components/draft/drawing';
 import {
   addressOf,
   DESKTOP,
@@ -9,6 +10,7 @@ import {
   PhoneFrame,
   Screenshot,
 } from '@/components/draft/screens';
+import { BuildOnScroll } from '@/components/motion/build-on-scroll';
 import { ButtonLink } from '@/components/ui/button';
 import { MovingIcon } from '@/components/ui/moving-icon';
 import { Section } from '@/components/ui/section';
@@ -67,14 +69,17 @@ async function FeaturedProject({
         <Dimension width={DESKTOP.width} className="mb-3" />
         <div className="relative">
           <DesktopFrame address={addressOf(project.liveUrl)}>
-            <div className="relative aspect-[16/10]">
+            <BuildOnScroll
+              drawing={<Drawing slug={project.slug} />}
+              className="aspect-[16/10]"
+            >
               <Screenshot
                 project={project}
                 device="desktop"
                 alt={t('screenshotAlt', { title: project.title })}
                 sizes="(max-width: 1024px) 94vw, 700px"
               />
-            </div>
+            </BuildOnScroll>
           </DesktopFrame>
           <PhoneFrame
             className={cn(

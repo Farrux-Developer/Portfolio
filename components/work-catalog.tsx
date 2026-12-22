@@ -1,7 +1,9 @@
 import { ArrowRight, ArrowUpRight, Github } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
+import { Drawing } from '@/components/draft/drawing';
 import { addressOf, DesktopFrame, Screenshot } from '@/components/draft/screens';
+import { BuildLine } from '@/components/motion/build-line';
 import { ButtonLink } from '@/components/ui/button';
 import { MovingIcon } from '@/components/ui/moving-icon';
 import { WorkFilter } from '@/components/work-filter';
@@ -34,9 +36,9 @@ async function WorkCard({
   const t = await getTranslations('work');
 
   return (
-    <article className="flex h-full flex-col">
+    <article className="build-on-hover flex h-full flex-col">
       <DesktopFrame address={addressOf(project.liveUrl)}>
-        <div className="relative aspect-[16/10]">
+        <div className="build-stage aspect-[16/10]">
           <Screenshot
             project={project}
             device="desktop"
@@ -44,6 +46,7 @@ async function WorkCard({
             sizes="(max-width: 768px) 94vw, 600px"
             priority={priority}
           />
+          <BuildLine drawing={<Drawing slug={project.slug} />} />
         </div>
       </DesktopFrame>
       <p className="mt-6 font-mono text-sm text-faint">

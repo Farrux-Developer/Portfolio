@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { Dimension } from '@/components/draft/dimension';
+import { Drawing } from '@/components/draft/drawing';
 import {
   addressOf,
   DESKTOP,
@@ -13,6 +14,7 @@ import {
   Screenshot,
 } from '@/components/draft/screens';
 import { JsonLd } from '@/components/json-ld';
+import { BuildOnScroll } from '@/components/motion/build-on-scroll';
 import { ButtonLink } from '@/components/ui/button';
 import { MovingIcon } from '@/components/ui/moving-icon';
 import { PageHeader } from '@/components/ui/page-header';
@@ -103,7 +105,10 @@ export default async function WorkCasePage({ params }: WorkCasePageProps) {
           <div data-reveal="draw">
             <Dimension width={DESKTOP.width} className="mb-3" />
             <DesktopFrame address={addressOf(project.liveUrl)}>
-              <div className="relative aspect-[16/10]">
+              <BuildOnScroll
+                drawing={<Drawing slug={project.slug} />}
+                className="aspect-[16/10]"
+              >
                 <Screenshot
                   project={project}
                   device="desktop"
@@ -111,7 +116,7 @@ export default async function WorkCasePage({ params }: WorkCasePageProps) {
                   sizes="(max-width: 1024px) 94vw, 880px"
                   priority
                 />
-              </div>
+              </BuildOnScroll>
             </DesktopFrame>
           </div>
           <div data-reveal="draw" className="mx-auto w-full max-w-[15rem] lg:max-w-none">
