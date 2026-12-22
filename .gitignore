@@ -1,7 +1,17 @@
+# dependencies
 node_modules/
+
+# build output
 .next/
+out/
 coverage/
-.DS_Store
-*.log
+*.tsbuildinfo
+
+# environment: only the template belongs in git
 .env*
 !.env.example
+
+# misc
+.DS_Store
+*.log
+.vercel/
