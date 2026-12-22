@@ -36,3 +36,7 @@
 9. **X-ray State Outside React**
    - **Decision**: Whether the X-ray view is on lives in a small module, `lib/xray.ts`, that components read with `useSyncExternalStore`. The look is CSS below one attribute on `<html>`. The measuring tool loads on first use and writes to the DOM directly.
    - **Rationale**: Changing the language replaces the whole document, and React state would be lost with it. One attribute restyles any page without touching a component, and visitors who never press the key don't download the tool.
+
+10. **Ready-Made Image Sizes**
+    - **Decision**: Screenshots are plain AVIF and WebP files in every size the site needs, made once by `bun run images`. `next/image` is not used.
+    - **Rationale**: Vercel's image service has a monthly quota. When it ran out, every size that was not cached yet answered with `402 Payment Required`, and the pictures disappeared. There are four projects, so a script and 24 small files do the same job without a limit.

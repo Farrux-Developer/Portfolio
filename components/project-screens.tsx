@@ -3,7 +3,6 @@ import { Dimension } from '@/components/draft/dimension';
 import { Drawing } from '@/components/draft/drawing';
 import {
   addressOf,
-  DESKTOP,
   DesktopFrame,
   PhoneFrame,
   Screenshot,
@@ -11,6 +10,7 @@ import {
 import { BuildLine } from '@/components/motion/build-line';
 import { BuildOnScroll } from '@/components/motion/build-on-scroll';
 import type { WorkCaseStudy } from '@/config';
+import { DESKTOP } from '@/lib/screenshots';
 import { cn } from '@/lib/utils';
 
 type ProjectScreensProps = {
@@ -62,7 +62,7 @@ export async function ProjectScreens({
         >
           <Screenshot
             project={project}
-            device="phone"
+            device="mobile"
             alt={onLoad ? t('phoneAlt', { title: project.title }) : ''}
           />
         </PhoneFrame>

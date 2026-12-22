@@ -5,8 +5,6 @@ import { Dimension } from '@/components/draft/dimension';
 import { Drawing } from '@/components/draft/drawing';
 import {
   addressOf,
-  DESKTOP,
-  PHONE,
   PhoneFrame,
   Screenshot,
 } from '@/components/draft/screens';
@@ -14,6 +12,7 @@ import { HeroScene } from '@/components/motion/hero-scene';
 import { MovingIcon } from '@/components/ui/moving-icon';
 import { XrayButton } from '@/components/xray/xray-button';
 import { getWorkCaseBySlug } from '@/config';
+import { DESKTOP, PHONE } from '@/lib/screenshots';
 
 const project = getWorkCaseBySlug('umomax')!;
 
@@ -42,7 +41,7 @@ export async function HeroStage() {
           <PhoneFrame>
             <Screenshot
               project={project}
-              device="phone"
+              device="mobile"
               alt={t('phoneAlt')}
             />
           </PhoneFrame>

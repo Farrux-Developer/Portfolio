@@ -1,11 +1,7 @@
 import type { ReactNode } from 'react';
-import Image from 'next/image';
 import type { WorkCaseStudy } from '@/config';
+import { screenshotFiles, type Device } from '@/lib/screenshots';
 import { cn } from '@/lib/utils';
-
-/** Every project screenshot was taken at these sizes. */
-export const DESKTOP = { width: 1440, height: 900 } as const;
-export const PHONE = { width: 390, height: 844 } as const;
 
 /*
  * The same on every page, so the browser picks the same file everywhere and has
@@ -13,7 +9,7 @@ export const PHONE = { width: 390, height: 844 } as const;
  */
 const SIZES = {
   desktop: '(max-width: 1024px) 94vw, 700px',
-  phone: '(max-width: 1024px) 20vw, 150px',
+  mobile: '(max-width: 1024px) 20vw, 150px',
 };
 
 type ScreenProps = { children: ReactNode; className?: string };
@@ -55,23 +51,37 @@ export function PhoneFrame({ children, className }: ScreenProps) {
 
 type ScreenshotProps = {
   project: WorkCaseStudy;
-  device: 'desktop' | 'phone';
+  device: Device;
   alt: string;
   priority?: boolean;
 };
 
-/** Fills its positioned parent, anchored to the top of the page. */
+/**
+ * Fills its positioned parent, anchored to the top of the page. The files are
+ * ready-made in every size, because hosted image services have quotas, and once
+ * those are used up the pictures disappear.
+ */
 export function Screenshot({ project, device, alt, priority }: ScreenshotProps) {
+  const sourceSet = (format: 'avif' | 'webp') =>
+    screenshotFiles(project.slug, device, format)
+      .map(({ src, width }) => `${src} ${width}w`)
+      .join(', ');
+
   return (
-    <Image
-      src={device === 'desktop' ? project.desktopImage : project.mobileImage}
-      alt={alt}
-      fill
-      sizes={SIZES[device]}
-      priority={priority}
-      fetchPriority={priority ? 'high' : 'auto'}
-      className="object-cover object-top"
-    />
+    <picture>
+      <source type="image/avif" srcSet={sourceSet('avif')} sizes={SIZES[device]} />
+      <img
+        src={screenshotFiles(project.slug, device, 'webp').at(-1)!.src}
+        srcSet={sourceSet('webp')}
+        sizes={SIZES[device]}
+        alt={alt}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchPriority={priority ? 'high' : 'auto'}
+        decoding="async"
+        draggable={false}
+        className="absolute inset-0 size-full object-cover object-top"
+      />
+    </picture>
   );
 }
 

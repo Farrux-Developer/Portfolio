@@ -51,5 +51,5 @@ All of it lives in [`app/motion.css`](../app/motion.css), which starts with a li
 ## Adding a project
 
 1. Add it to `config/index.ts`, and its text to all three files in `messages/`.
-2. Save two screenshots in `public/images/work/`: 1440×900 and 390×844.
+2. Save two screenshots in `public/images/work/`: `<slug>-desktop` at 1440×900 and `<slug>-mobile` at 390×844, each as `.avif` and `.webp`. Then run `bun run images` for the smaller copies. A test names any file that is missing.
 3. Measure the desktop screenshot and add its drawing to `components/draft/wireframes.ts`. TypeScript asks for it, and a test checks that it stays inside the screen.
