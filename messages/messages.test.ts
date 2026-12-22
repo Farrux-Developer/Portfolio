@@ -5,38 +5,45 @@ import uz from './uz.json';
 
 type Json = string | number | boolean | null | Json[] | { [key: string]: Json };
 
-/** Every leaf path, so a missing key or a shorter list shows up by name. */
-function leafPaths(value: Json, path = ''): string[] {
-  if (value !== null && typeof value === 'object') {
-    return Object.entries(value).flatMap(([key, child]) =>
-      leafPaths(child as Json, path ? `${path}.${key}` : key)
-    );
+/** Every text with its path, so a missing key or a shorter list shows up by name. */
+function textsByPath(messages: Json, path = ''): Record<string, string> {
+  if (messages === null || typeof messages !== 'object') {
+    return { [path]: String(messages) };
   }
-  return [path];
+  return Object.assign(
+    {},
+    ...Object.entries(messages).map(([key, child]) =>
+      textsByPath(child as Json, path ? `${path}.${key}` : key)
+    )
+  );
 }
 
-function emptyPaths(value: Json, path = ''): string[] {
-  if (value !== null && typeof value === 'object') {
-    return Object.entries(value).flatMap(([key, child]) =>
-      emptyPaths(child as Json, path ? `${path}.${key}` : key)
-    );
-  }
-  return typeof value === 'string' && value.trim() === '' ? [path] : [];
+function mapTexts<T>(texts: Record<string, string>, map: (text: string) => T) {
+  return Object.fromEntries(
+    Object.entries(texts).map(([path, text]) => [path, map(text)])
+  );
 }
+
+const isEmpty = (text: string) => text.trim() === '';
+
+/** The tags and {placeholders} a component fills in, in any order. */
+const markup = (text: string) => (text.match(/<\/?\w+>|\{\w+/g) ?? []).sort();
+
+const english = textsByPath(en);
 
 describe.each([
-  ['ru', ru],
-  ['uz', uz],
-] as const)('%s messages', (_locale, messages) => {
+  ['ru', textsByPath(ru)],
+  ['uz', textsByPath(uz)],
+])('%s messages', (_locale, texts) => {
   test('have exactly the same keys as English', () => {
-    expect(leafPaths(messages as Json).sort()).toEqual(
-      leafPaths(en as Json).sort()
-    );
+    expect(Object.keys(texts).sort()).toEqual(Object.keys(english).sort());
   });
 
   test('are empty only where English is empty', () => {
-    expect(emptyPaths(messages as Json).sort()).toEqual(
-      emptyPaths(en as Json).sort()
-    );
+    expect(mapTexts(texts, isEmpty)).toEqual(mapTexts(english, isEmpty));
+  });
+
+  test('use the same tags and placeholders as English', () => {
+    expect(mapTexts(texts, markup)).toEqual(mapTexts(english, markup));
   });
 });
