@@ -218,6 +218,7 @@
   "process": {
     "heading": "How I work, <em>from brief to handover</em>",
     "subheading": "Every step ends in something you can open and check.",
+    "turnHint": "Drag to turn the house",
     "steps": [
       {
         "title": "Understand the problem",

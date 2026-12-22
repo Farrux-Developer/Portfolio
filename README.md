@@ -9,11 +9,13 @@ It is a production Next.js app in three languages, and the code is meant to be r
 
 ## What to look at
 
-**A page that builds itself.** The hero is a real project, traced as a line drawing. The lines draw themselves, then a line sweeps across and leaves the finished website behind it. You can move that line with the mouse, a finger or the arrow keys. Further down, every project is built from its own drawing as you scroll.
+**A page that builds itself.** The hero is a real project, traced as a line drawing. It draws itself lying on a table, stands up, and a line sweeps across that leaves the finished website behind it. You can drag that line with the mouse or a finger, or use the arrow keys. Further down, every project gets up from the table and is built from its own drawing as you scroll.
 
 **Press X.** A line sweeps over the page and leaves its drawing: outlined letters, wireframes and boxes. Point at anything to see its size and font. It works on every page and in both themes, and phones get a button for it. Colours are named by role, so most of it is a second palette. See [`app/xray.css`](app/xray.css).
 
 **Screens that travel.** Open a project, and its screenshot grows from the card into the case study. Go back, and it shrinks into its place again. See [`lib/page-transition.ts`](lib/page-transition.ts).
+
+**A 3D house without a 3D library.** The steps of my process scroll past a house that is measured from above, drawn, built floor by floor and lit. Drag it to look around. The model, the camera and the painting order are less than 400 lines of TypeScript in [`lib/house`](lib/house), and the result is plain SVG that also comes from the server.
 
 **Motion that costs little.** Most of it is CSS. JavaScript only writes a few CSS variables, so React never renders during an animation. Page changes use the browser's View Transitions. Visitors who prefer reduced motion, print the page or block scripts get the finished page. See [`app/motion.css`](app/motion.css) and [`components/motion`](components/motion).
 
@@ -59,6 +61,7 @@ bun run build   # production build
 | `app/globals.css`, `app/motion.css`, `app/xray.css` | Colours by role, type sizes, shared styles, all animation and the X-ray view |
 | `components/draft` | The drawings: the house, the project wireframes, dimension lines and frames |
 | `components/motion` | The few parts of the motion that need JavaScript |
+| `lib/house` | The 3D house: its model, the camera and the drawing |
 | `components/xray`, `lib/xray.ts` | The X-ray view: its key, its state and the measuring tool |
 | `components/order`, `lib/order-*`, `app/actions` | The order form and its delivery |
 | `components/ui` | Buttons, cards, headings, form fields |

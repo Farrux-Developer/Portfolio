@@ -5,8 +5,6 @@ import { Dimension } from '@/components/draft/dimension';
 import { Drawing } from '@/components/draft/drawing';
 import {
   addressOf,
-  DESKTOP,
-  PHONE,
   PhoneFrame,
   Screenshot,
 } from '@/components/draft/screens';
@@ -14,6 +12,7 @@ import { HeroScene } from '@/components/motion/hero-scene';
 import { MovingIcon } from '@/components/ui/moving-icon';
 import { XrayButton } from '@/components/xray/xray-button';
 import { getWorkCaseBySlug } from '@/config';
+import { DESKTOP, PHONE } from '@/lib/screenshots';
 
 const project = getWorkCaseBySlug('umomax')!;
 
@@ -24,8 +23,8 @@ export async function HeroStage() {
 
   return (
     <figure data-project={project.slug} data-reveal="draw" data-shown>
-      <Dimension width={DESKTOP.width} className="mb-3" />
       <HeroScene
+        above={<Dimension width={DESKTOP.width} className="mb-3" />}
         address={addressOf(project.liveUrl)}
         labels={{ slider: t('slider'), built: t('built'), draft: t('draft') }}
         screen={
@@ -38,11 +37,11 @@ export async function HeroStage() {
         }
         drawing={<Drawing slug={project.slug} height={810} />}
       >
-        <div className="hero-phone absolute top-[64%] left-[4%] w-[18%]">
+        <div className="hero-phone pointer-events-none absolute top-[64%] left-[4%] w-[18%]">
           <PhoneFrame>
             <Screenshot
               project={project}
-              device="phone"
+              device="mobile"
               alt={t('phoneAlt')}
             />
           </PhoneFrame>

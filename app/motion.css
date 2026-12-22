@@ -66,6 +66,35 @@
   }
 }
 
+/* From lying on the table to standing in front of you. */
+@keyframes stand-up {
+  from {
+    transform: translateY(-4%) rotateX(56deg) rotateY(0deg) rotateZ(var(--lean, -20deg)) scale(0.84);
+  }
+}
+
+@keyframes stand-up-on-scroll {
+  from {
+    transform: perspective(1400px) translateY(-6%) rotateX(52deg) rotateZ(var(--lean, -14deg)) scale(0.82);
+  }
+  to {
+    transform: perspective(1400px) translateY(0) rotateX(0deg) rotateZ(0deg) scale(1);
+  }
+}
+
+@keyframes slide-under {
+  from {
+    transform: translate3d(0, 0, -1px);
+  }
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translateZ(420px);
+  }
+}
+
 @keyframes sink {
   to {
     transform: translateY(7rem);
@@ -200,9 +229,43 @@
     transform-origin: left;
   }
 
-  /* Depth in the hero: the closer something is, the more it moves with the mouse. */
+  /*
+   * The hero has real depth: a sheet of paper, the screen and the phone, one in
+   * front of the other. Both transforms list the same steps in the same order, so
+   * the browser turns them step by step.
+   */
+  .hero-scene {
+    perspective: 1500px;
+  }
+
+  .hero-model,
+  .hero-layers {
+    transform-style: preserve-3d;
+  }
+
+  .hero-paper {
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: 1rem;
+    background-color: var(--sheet);
+    background-image:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    transform: translate3d(3%, 5%, -60px);
+  }
+
   .hero-phone {
-    translate: calc(var(--tilt-x, 0) * -10px) calc(var(--tilt-y, 0) * -8px);
+    transform: translateZ(70px);
+  }
+
+  .build-handle {
+    transition: scale 0.3s var(--ease-settle);
+  }
+
+  .hero-scene:is(:hover, [data-held]) .build-handle {
+    scale: 1.2;
   }
 
   .word,
@@ -274,13 +337,13 @@
 
       [data-reveal="rules"]:not([data-shown]) > *::before,
       [data-reveal="rules"]:not([data-shown]) > *::after,
-      [data-reveal="draw"]:not([data-shown]) :is(.dimension-rule, .drawn-rule, .drawing-bar) {
+      [data-reveal="draw"]:not([data-shown]) :is(.dimension-rule, .drawing-bar) {
         transform: scaleX(0);
       }
 
       [data-reveal="rules"][data-shown] > *::before,
       [data-reveal="rules"][data-shown] > *::after,
-      [data-reveal="draw"][data-shown] :is(.dimension-rule, .drawn-rule) {
+      [data-reveal="draw"][data-shown] .dimension-rule {
         animation: draw-rule 1.1s var(--ease-settle) calc(var(--order, 0) * 90ms) backwards;
       }
 
@@ -297,39 +360,42 @@
         animation: draw-rule 0.7s var(--ease-settle) calc(300ms + var(--order) * 40ms) backwards;
       }
 
-      /* The house in the process section, one moment after the other. */
-      [data-reveal="draw"]:not([data-shown]) :is(.house-guide, .house-corner, .house-face, .house-light) {
-        opacity: 0;
-      }
+      /* Every step of the process gets room to scroll past the house. */
+      .house-step {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 42svh;
+        transition:
+          opacity 0.5s,
+          transform 0.6s var(--ease-settle);
 
-      [data-reveal="draw"][data-shown] :is(.house-guide, .house-corner, .house-face, .house-light) {
-        animation: appear 0.5s calc(var(--start, 150ms) + var(--order, 0) * 90ms) backwards;
-      }
-
-      /* Light goes on once the house is standing. */
-      [data-reveal="draw"][data-shown] .house-light {
-        animation-delay: calc(var(--start, 150ms) + 900ms + var(--order) * 110ms);
-      }
-
-      @media (width >= 64rem) {
-        .process-steps > :nth-child(2) {
-          --start: 550ms;
-        }
-        .process-steps > :nth-child(3) {
-          --start: 1000ms;
-        }
-        .process-steps > :nth-child(4) {
-          --start: 1450ms;
+        @variant lg {
+          min-height: 62vh;
         }
       }
 
-      /* The hero: trace the lines, then build two thirds of the page. */
+      .house-step[data-current] {
+        transform: translateX(0.5rem);
+      }
+
+      /* The hero: trace the lines on the table, stand up, then build two thirds of the page. */
+      .hero-model {
+        transform: translateY(0) rotateX(calc(var(--tilt-y) * -5deg))
+          rotateY(calc(var(--tilt-x) * 8deg)) rotateZ(0deg) scale(1);
+        animation: stand-up 1.5s cubic-bezier(0.6, 0, 0.15, 1) 0.7s backwards;
+      }
+
       .hero-scene:not([data-taken]) {
-        animation: build 1.5s cubic-bezier(0.7, 0, 0.2, 1) 1.7s backwards;
+        animation: build 1.4s cubic-bezier(0.7, 0, 0.2, 1) 1.6s backwards;
+      }
+
+      .hero-paper {
+        animation: slide-under 1.2s var(--ease-settle) 1.6s backwards;
       }
 
       .hero-phone {
-        animation: rise 1s var(--ease-settle) 2.4s backwards;
+        animation: land 0.9s var(--ease-settle) 2.1s backwards;
       }
 
       /* A case study does the same with its own project. */
@@ -345,6 +411,27 @@
       /* Projects wait as drawings until scrolling builds them. */
       .build-on-scroll {
         --built: 0;
+      }
+
+      /* Cards and screens lean towards the mouse, and a phone in front comes closer. */
+      @media (hover: hover) {
+        [data-tilt] {
+          transform-style: preserve-3d;
+          transition: transform 0.5s var(--ease-settle);
+        }
+
+        [data-tilt] [data-screen="phone"] {
+          transition: transform 0.5s var(--ease-settle);
+        }
+
+        [data-tilt]:hover {
+          transform: perspective(1100px) rotateX(calc(var(--tilt-y, 0) * 4deg))
+            rotateY(calc(var(--tilt-x, 0) * -5deg));
+        }
+
+        [data-tilt]:hover [data-screen="phone"] {
+          transform: translateZ(60px);
+        }
       }
 
       /* On the projects page, hovering a project shows the drawing behind it. */
@@ -365,6 +452,13 @@
           animation: sink linear both;
           animation-timeline: view();
           animation-range: exit;
+        }
+
+        /* Projects lie on the table and stand up while they are being built. */
+        .stands-up {
+          animation: stand-up-on-scroll linear both;
+          animation-timeline: view();
+          animation-range: entry 5% cover 42%;
         }
 
         .settles {

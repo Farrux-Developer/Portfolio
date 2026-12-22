@@ -252,12 +252,6 @@
 }
 
 @layer components {
-  .drawn-rule {
-    height: 1px;
-    background: var(--line-strong);
-    transform-origin: left;
-  }
-
   /*
    * A card is a sheet over a light. The light follows the mouse, so it shows as
    * a bright edge and a faint sheen. See data-light in motion-root.tsx.
@@ -334,43 +328,126 @@
     }
   }
 
-  .house-sketch {
-    --face: var(--ink);
+  /*
+   * The house in the process section: components/motion/house-story.tsx. It stays in
+   * view while the steps scroll past, beside them or, on small screens, above them.
+   */
+  .house-stage {
+    position: sticky;
+    z-index: 1;
+    top: 3.5rem;
+    margin-inline: -1rem;
+    padding-block: 0.5rem 2.5rem;
+    background: linear-gradient(var(--paper) calc(100% - 2.25rem), transparent);
+
+    @variant lg {
+      top: calc(50vh - 15rem);
+      align-self: start;
+      margin-inline: 0;
+      padding-block: 0;
+      background: none;
+    }
   }
 
-  .house-sketch .drawing-line {
-    stroke-width: 3.5;
+  .house {
+    display: block;
+    width: 100%;
+    max-height: 44svh;
+    overflow: visible;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+
+    &:active {
+      cursor: grabbing;
+    }
+
+    @variant lg {
+      max-height: none;
+    }
   }
 
-  .house-guide,
-  .house-corner {
+  .house text {
+    fill: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 22px;
+    text-anchor: middle;
+    dominant-baseline: middle;
+
+    @variant lg {
+      font-size: 13px;
+    }
+  }
+
+  .house path {
     fill: none;
     stroke: var(--accent);
-    stroke-width: 3.5;
+    stroke-width: 1.25;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
   }
 
-  .house-guide {
-    stroke-dasharray: 3 13;
-    opacity: 0.7;
+  .house path[data-kind="guide"] {
+    stroke-dasharray: 2 5;
   }
 
-  .house-face {
-    fill: color-mix(in srgb, var(--face) 8%, var(--paper));
+  .house path[data-kind="face"] {
+    fill: color-mix(in srgb, var(--ink) calc(5% + var(--light, 0) * 17%), var(--paper));
   }
 
-  .house-face[data-shade="2"] {
-    fill: color-mix(in srgb, var(--face) 15%, var(--paper));
+  .house path[data-kind="glass"] {
+    fill: color-mix(in srgb, var(--accent) 16%, var(--paper));
   }
 
-  .house-face[data-shade="3"] {
-    fill: color-mix(in srgb, var(--face) 24%, var(--paper));
-  }
-
-  .house-light {
+  .house path[data-kind="light"],
+  .house path[data-kind="beam"] {
     fill: var(--accent);
-    fill-opacity: 0.85;
-    stroke: var(--paper);
-    stroke-width: 5;
+    stroke: none;
+  }
+
+  .house-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+    color: var(--faint);
+    font-size: 0.8125rem;
+
+    @media (scripting: none) {
+      display: none;
+    }
+  }
+
+  /* A measuring rod runs along the steps and fills up while they pass. */
+  .house-steps {
+    position: relative;
+    padding-left: 1.75rem;
+
+    @variant lg {
+      padding-left: 2.5rem;
+    }
+  }
+
+  .house-steps::before,
+  .house-steps::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: 1px;
+    background: var(--line-strong);
+  }
+
+  .house-steps::after {
+    width: 2px;
+    background: var(--accent);
+    transform: scaleY(var(--progress, 1));
+    transform-origin: top;
+  }
+
+  .house-step {
+    padding-block: 2rem;
   }
 
   /* Questions open smoothly where the browser can animate to an unknown height. */

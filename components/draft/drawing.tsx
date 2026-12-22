@@ -1,6 +1,6 @@
-import { DESKTOP } from '@/components/draft/screens';
 import { WIREFRAMES } from '@/components/draft/wireframes';
 import type { WorkCaseStudy } from '@/config';
+import { DESKTOP } from '@/lib/screenshots';
 
 type DrawingProps = {
   slug: WorkCaseStudy['slug'];

@@ -26,7 +26,7 @@ export function MotionScript() {
   return <script dangerouslySetInnerHTML={{ __html: HEAD_SCRIPT }} />;
 }
 
-/** One observer for every data-reveal on the site, and one listener for every data-light. */
+/** One observer for every data-reveal on the site, and one listener for data-light and data-tilt. */
 export function MotionRoot() {
   const pathname = usePathname();
 
@@ -38,10 +38,10 @@ export function MotionRoot() {
       dataset.motion = 'on';
     }
     const stopReveals = watchReveals();
-    const stopLight = watchLight();
+    const stopPointer = watchPointer();
     return () => {
       stopReveals();
-      stopLight();
+      stopPointer();
     };
   }, []);
 
@@ -101,21 +101,35 @@ function numberLines(heading: HTMLElement) {
   words.forEach((word, index) => word.style.setProperty('--line', String(lines[index])));
 }
 
-/** Every card of a data-light group learns where the mouse is, so edges light up together. */
-function watchLight() {
+/**
+ * Every card of a data-light group learns where the mouse is, so edges light up
+ * together. A data-tilt element learns where the mouse is on it, from -1 to 1, and
+ * leans towards it.
+ */
+function watchPointer() {
   let frame = 0;
   const onPointerMove = ({ target, clientX, clientY, pointerType }: PointerEvent) => {
     if (pointerType !== 'mouse' || !(target instanceof Element)) return;
-    const group = target.closest('[data-light]');
-    if (!group) return;
+    const lit = [...(target.closest('[data-light]')?.children ?? [])] as HTMLElement[];
+    const tilted = target.closest<HTMLElement>('[data-tilt]');
+    if (!lit.length && !tilted) return;
+
     window.cancelAnimationFrame(frame);
     frame = window.requestAnimationFrame(() => {
-      const cards = [...group.children] as HTMLElement[];
-      const boxes = cards.map((card) => card.getBoundingClientRect());
-      cards.forEach((card, index) => {
+      /* Measure everything first, so writing never forces a second layout. */
+      const boxes = lit.map((card) => card.getBoundingClientRect());
+      const box = tilted?.getBoundingClientRect();
+
+      lit.forEach((card, index) => {
         card.style.setProperty('--light-x', `${clientX - boxes[index].left}px`);
         card.style.setProperty('--light-y', `${clientY - boxes[index].top}px`);
       });
+      if (tilted && box) {
+        const x = ((clientX - box.left) / box.width) * 2 - 1;
+        const y = ((clientY - box.top) / box.height) * 2 - 1;
+        tilted.style.setProperty('--tilt-x', x.toFixed(3));
+        tilted.style.setProperty('--tilt-y', y.toFixed(3));
+      }
     });
   };
 

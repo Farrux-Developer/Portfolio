@@ -15,10 +15,6 @@ export interface WorkCaseStudy {
   repoName: string;
   githubUrl: string;
   liveUrl: string;
-  desktopImage: string;
-  desktopWebp: string;
-  mobileImage: string;
-  mobileWebp: string;
   codeFile: string;
   codeLanguage: string;
   codeSnippet: string;
@@ -154,10 +150,6 @@ export const siteConfig = {
       repoName: 'Kinora',
       githubUrl: 'https://github.com/Farrux-Developer/Kinora',
       liveUrl: 'https://kinora-gilt.vercel.app/',
-      desktopImage: '/images/work/kinora-desktop.avif',
-      desktopWebp: '/images/work/kinora-desktop.webp',
-      mobileImage: '/images/work/kinora-mobile.avif',
-      mobileWebp: '/images/work/kinora-mobile.webp',
       codeFile: 'prisma/schema.prisma',
       codeLanguage: 'prisma',
       codeSnippet: `model ListItem {
@@ -190,10 +182,6 @@ export const siteConfig = {
       repoName: 'RepoAudit',
       githubUrl: 'https://github.com/Farrux-Developer/RepoAudit',
       liveUrl: 'https://repo-audit-psi.vercel.app',
-      desktopImage: '/images/work/repoaudit-desktop.avif',
-      desktopWebp: '/images/work/repoaudit-desktop.webp',
-      mobileImage: '/images/work/repoaudit-mobile.avif',
-      mobileWebp: '/images/work/repoaudit-mobile.webp',
       codeFile: 'app/api/audit/route.ts',
       codeLanguage: 'typescript',
       codeSnippet: `// Structured intake -> findings -> refactor cards -> interview prep
@@ -224,10 +212,6 @@ const AuditInputSchema = z.object({
       repoName: 'UMOMAX',
       githubUrl: 'https://github.com/Farrux-Developer/UMOMAX',
       liveUrl: 'https://umomax-premium-real-m3mk.bolt.host',
-      desktopImage: '/images/work/umomax-desktop.avif',
-      desktopWebp: '/images/work/umomax-desktop.webp',
-      mobileImage: '/images/work/umomax-mobile.avif',
-      mobileWebp: '/images/work/umomax-mobile.webp',
       codeFile: 'src/components/Hero.tsx',
       codeLanguage: 'typescript',
       codeSnippet: `gsap.to(imgRef.current, {
@@ -258,10 +242,6 @@ const AuditInputSchema = z.object({
       repoName: 'CORE-CODE',
       githubUrl: 'https://github.com/Farrux-Developer/CORE-CODE',
       liveUrl: 'https://core-code-rho.vercel.app',
-      desktopImage: '/images/work/core-code-desktop.avif',
-      desktopWebp: '/images/work/core-code-desktop.webp',
-      mobileImage: '/images/work/core-code-mobile.avif',
-      mobileWebp: '/images/work/core-code-mobile.webp',
       codeFile: 'src/index.css',
       codeLanguage: 'css',
       codeSnippet: `@theme {

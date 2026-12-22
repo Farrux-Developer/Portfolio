@@ -37,17 +37,19 @@ async function WorkCard({
 
   return (
     <article data-project={project.slug} className="build-on-hover flex h-full flex-col">
-      <DesktopFrame address={addressOf(project.liveUrl)}>
-        <div className="build-stage aspect-[16/10]">
-          <Screenshot
-            project={project}
-            device="desktop"
-            alt={t('screenshotAlt', { title: project.title })}
-            priority={priority}
-          />
-          <BuildLine drawing={<Drawing slug={project.slug} />} />
-        </div>
-      </DesktopFrame>
+      <div data-tilt>
+        <DesktopFrame address={addressOf(project.liveUrl)}>
+          <div className="build-stage aspect-[16/10]">
+            <Screenshot
+              project={project}
+              device="desktop"
+              alt={t('screenshotAlt', { title: project.title })}
+              priority={priority}
+            />
+            <BuildLine drawing={<Drawing slug={project.slug} />} />
+          </div>
+        </DesktopFrame>
+      </div>
       <p className="mt-6 font-mono text-sm text-faint">
         {project.category}, {project.year}
       </p>
