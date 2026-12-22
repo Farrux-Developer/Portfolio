@@ -1,56 +1,42 @@
 import { Plus } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
+import { JsonLd } from '@/components/json-ld';
+import { Section } from '@/components/ui/section';
+import { SectionHeading } from '@/components/ui/section-heading';
+import { richText } from '@/lib/rich-text';
 import { buildFaqSchema } from '@/lib/seo';
 
 export async function FaqSection() {
   const t = await getTranslations('faq');
   const items = t.raw('items') as { q: string; a: string }[];
-  const faqSchema = buildFaqSchema(items);
 
   return (
-    <section
-      id="faq"
-      aria-labelledby="faq-heading"
-      className="perf-section border-b border-zinc-200/80 bg-white py-20 sm:py-24 dark:border-zinc-800/80 dark:bg-[#09090B]"
-    >
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
-            {t('kicker')}
-          </p>
-          <h2
-            id="faq-heading"
-            className="mt-3 font-display text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl dark:text-white"
-          >
-            {t('headingBefore')}
-            <span className="font-serif font-normal italic text-zinc-700 dark:text-zinc-300">
-              {t('headingItalic')}
-            </span>
-          </h2>
-        </div>
-
-        <div className="mt-10 divide-y divide-zinc-200 border-y border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
+    <Section id="faq" tone="sheet" aria-labelledby="faq-heading" className="pb-28 sm:pb-36">
+      <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <SectionHeading id="faq-heading" className="lg:col-span-5">
+          {t.rich('heading', richText)}
+        </SectionHeading>
+        <div className="lg:col-span-7">
           {items.map((item) => (
-            <details key={item.q} className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left font-display text-base font-semibold text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 sm:text-lg dark:text-white">
-                <span>{item.q}</span>
+            <details
+              key={item.q}
+              className="group border-t border-line-strong last:border-b"
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                {item.q}
                 <Plus
-                  className="h-4 w-4 shrink-0 text-zinc-500 transition-transform duration-200 group-open:rotate-45 dark:text-zinc-400"
                   aria-hidden="true"
+                  className="size-5 shrink-0 text-accent transition-transform duration-300 ease-settle group-open:rotate-45"
                 />
               </summary>
-              <p className="mt-3 pr-8 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              <p className="max-w-[62ch] pr-10 pb-7 leading-relaxed text-soft">
                 {item.a}
               </p>
             </details>
           ))}
         </div>
-
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
       </div>
-    </section>
+      <JsonLd data={buildFaqSchema(items)} />
+    </Section>
   );
 }

@@ -1,200 +1,122 @@
-import Image from 'next/image';
 import { ArrowRight, ArrowUpRight, Github } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { siteConfig } from '@/config';
+import { Dimension } from '@/components/draft/dimension';
+import {
+  addressOf,
+  DESKTOP,
+  DesktopFrame,
+  PhoneFrame,
+  Screenshot,
+} from '@/components/draft/screens';
+import { ButtonLink } from '@/components/ui/button';
+import { MovingIcon } from '@/components/ui/moving-icon';
+import { Section } from '@/components/ui/section';
+import { SectionHeading } from '@/components/ui/section-heading';
+import { siteConfig, type WorkCaseStudy } from '@/config';
+import { richText } from '@/lib/rich-text';
+import { cn } from '@/lib/utils';
 
 export async function FeaturedWork() {
   const t = await getTranslations('work');
-  const featured = siteConfig.work.filter((item) => item.featured);
+  const featured = siteConfig.work.filter((project) => project.featured);
 
   return (
-    <section
-      id="work"
-      aria-labelledby="work-heading"
-      className="perf-section border-b border-zinc-200/80 bg-[#FCFBF9] py-20 sm:py-24 dark:border-zinc-800/80 dark:bg-[#0D0D10]"
-    >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
-              {t('kicker')}
-            </p>
-            <h2
-              id="work-heading"
-              className="mt-3 font-display text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl lg:text-5xl dark:text-white"
-            >
-              {t('headingBefore')}
-              <span className="font-serif font-normal italic text-zinc-700 dark:text-zinc-300">
-                {t('headingItalic')}
-              </span>
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-zinc-400">
-              {t('subheading')}
-            </p>
-          </div>
+    <Section id="work" aria-labelledby="work-heading">
+      <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
+        <SectionHeading id="work-heading" lead={t('subheading')}>
+          {t.rich('heading', richText)}
+        </SectionHeading>
+        <ButtonLink href="/work" variant="secondary">
+          {t('viewAll')}
+          <MovingIcon icon={ArrowRight} />
+        </ButtonLink>
+      </div>
 
-          <Link
-            href="/work"
-            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 self-start rounded-xl border border-zinc-300 bg-white px-5 py-2.5 text-sm font-semibold text-zinc-900 transition-colors hover:border-zinc-950 md:self-auto dark:border-zinc-700 dark:bg-zinc-900 dark:text-white dark:hover:border-zinc-500"
+      <div className="mt-16 space-y-24 sm:mt-24 lg:space-y-40">
+        {featured.map((project, index) => (
+          <FeaturedProject
+            key={project.slug}
+            project={project}
+            screensFirst={index % 2 === 0}
+          />
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+async function FeaturedProject({
+  project,
+  screensFirst,
+}: {
+  project: WorkCaseStudy;
+  screensFirst: boolean;
+}) {
+  const t = await getTranslations('work');
+  const highlights = t.raw(`cases.${project.slug}.highlights`) as string[];
+
+  return (
+    <article className="grid items-center gap-x-14 gap-y-10 lg:grid-cols-12 xl:gap-x-20">
+      <div className={cn('lg:col-span-7', !screensFirst && 'lg:order-2')}>
+        <Dimension width={DESKTOP.width} className="mb-3" />
+        <div className="relative">
+          <DesktopFrame address={addressOf(project.liveUrl)}>
+            <div className="relative aspect-[16/10]">
+              <Screenshot
+                project={project}
+                device="desktop"
+                alt={t('screenshotAlt', { title: project.title })}
+                sizes="(max-width: 1024px) 94vw, 700px"
+              />
+            </div>
+          </DesktopFrame>
+          <PhoneFrame
+            className={cn(
+              'absolute -bottom-8 w-[19%]',
+              screensFirst ? '-right-1 sm:-right-5' : '-left-1 sm:-left-5'
+            )}
           >
-            <span>{t('viewAll')}</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </div>
-
-        {/* CORE-CODE alternating white-paper and obsidian case containers */}
-        <div className="mt-12 space-y-10">
-          {featured.map((project, index) => {
-            const isDarkSurface = index % 2 === 1;
-            const highlights = t.raw(
-              `cases.${project.slug}.highlights`
-            ) as string[];
-
-            return (
-              <article
-                key={project.slug}
-                className={`overflow-hidden rounded-3xl border p-6 sm:p-10 transition-colors ${
-                  isDarkSurface
-                    ? 'border-zinc-800 bg-[#111111] text-white'
-                    : 'border-zinc-200 bg-white text-zinc-950 dark:border-zinc-800 dark:bg-[#16161A] dark:text-white'
-                }`}
-              >
-                <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-                  <div className="min-w-0 lg:col-span-6">
-                    <p
-                      className={`font-mono text-xs ${
-                        isDarkSurface
-                          ? 'text-zinc-400'
-                          : 'text-zinc-500 dark:text-zinc-400'
-                      }`}
-                    >
-                      {project.category} · {project.year}
-                    </p>
-
-                    <h3 className="mt-3 font-display text-2xl font-bold tracking-tight sm:text-3xl">
-                      {project.title}
-                    </h3>
-
-                    <p
-                      className={`mt-2 text-sm font-medium ${
-                        isDarkSurface
-                          ? 'text-zinc-200'
-                          : 'text-zinc-700 dark:text-zinc-300'
-                      }`}
-                    >
-                      {t(`cases.${project.slug}.tagline`)}
-                    </p>
-
-                    <p
-                      className={`mt-4 text-sm leading-relaxed ${
-                        isDarkSurface
-                          ? 'text-zinc-300'
-                          : 'text-zinc-600 dark:text-zinc-300'
-                      }`}
-                    >
-                      {t(`cases.${project.slug}.summary`)}
-                    </p>
-
-                    <ul className="mt-5 space-y-2 text-sm">
-                      {highlights.slice(0, 3).map((point) => (
-                        <li
-                          key={point}
-                          className={`flex items-start gap-2.5 ${
-                            isDarkSurface
-                              ? 'text-zinc-300'
-                              : 'text-zinc-700 dark:text-zinc-300'
-                          }`}
-                        >
-                          <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-current" />
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <p
-                      className={`mt-6 font-mono text-xs ${
-                        isDarkSurface
-                          ? 'text-zinc-400'
-                          : 'text-zinc-500 dark:text-zinc-400'
-                      }`}
-                    >
-                      {project.techStack.join(' · ')}
-                    </p>
-
-                    <div className="mt-6 flex flex-wrap items-center gap-3">
-                      <Link
-                        href={`/work/${project.slug}`}
-                        className={`inline-flex min-h-[42px] items-center gap-2 rounded-xl px-5 py-2 text-sm font-semibold transition-colors ${
-                          isDarkSurface
-                            ? 'bg-white text-zinc-950 hover:bg-zinc-200'
-                            : 'bg-zinc-950 text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200'
-                        }`}
-                      >
-                        <span>{t('readCase')}</span>
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </Link>
-
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border px-4 py-2 text-sm font-medium transition-colors ${
-                          isDarkSurface
-                            ? 'border-zinc-700 text-zinc-200 hover:border-zinc-400'
-                            : 'border-zinc-300 text-zinc-800 hover:border-zinc-950 dark:border-zinc-700 dark:text-zinc-200'
-                        }`}
-                      >
-                        <span>{t('liveSite')}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </a>
-
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`inline-flex min-h-[42px] items-center gap-1.5 px-2 text-sm font-medium underline underline-offset-4 ${
-                          isDarkSurface
-                            ? 'text-zinc-300 decoration-zinc-600 hover:text-white'
-                            : 'text-zinc-700 decoration-zinc-300 hover:text-zinc-950 dark:text-zinc-300'
-                        }`}
-                      >
-                        <Github className="h-4 w-4" aria-hidden="true" />
-                        <span>{t('sourceCode')}</span>
-                        <span className="sr-only"> ({project.title})</span>
-                      </a>
-                    </div>
-                  </div>
-
-                  {/* Verified real desktop screenshot of live site */}
-                  <div className="min-w-0 lg:col-span-6">
-                    <Link
-                      href={`/work/${project.slug}`}
-                      className={`group block overflow-hidden rounded-2xl border ${
-                        isDarkSurface
-                          ? 'border-zinc-800 bg-zinc-950'
-                          : 'border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-950'
-                      }`}
-                    >
-                      <div className="relative aspect-[16/10] w-full overflow-hidden">
-                        <Image
-                          src={project.desktopImage}
-                          alt={`${project.title} live website screenshot`}
-                          fill
-                          priority={index === 0}
-                          sizes="(max-width: 1024px) 100vw, 560px"
-                          referrerPolicy="no-referrer"
-                          className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
-                        />
-                      </div>
-                    </Link>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+            <Screenshot project={project} device="phone" alt="" sizes="(max-width: 1024px) 18vw, 140px" />
+          </PhoneFrame>
         </div>
       </div>
-    </section>
+
+      <div className="lg:col-span-5">
+        <h3 className="text-title font-bold text-ink">
+          <Link href={`/work/${project.slug}`} className="underline-draw">
+            {project.title}
+          </Link>
+        </h3>
+        <p className="mt-3 font-medium text-strong">
+          {t(`cases.${project.slug}.tagline`)}
+        </p>
+        <p className="mt-5 leading-relaxed text-soft">
+          {t(`cases.${project.slug}.summary`)}
+        </p>
+        <ul className="mt-6 space-y-2.5 border-l border-line-strong pl-5 text-sm leading-relaxed text-soft">
+          {highlights.slice(0, 2).map((highlight) => (
+            <li key={highlight}>{highlight}</li>
+          ))}
+        </ul>
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <ButtonLink href={`/work/${project.slug}`} className="max-sm:w-full">
+            {t('readCase')}
+            <span className="sr-only">: {project.title}</span>
+            <MovingIcon icon={ArrowRight} />
+          </ButtonLink>
+          <ButtonLink href={project.liveUrl} variant="quiet">
+            {t('liveSite')}
+            <span className="sr-only">: {project.title}</span>
+            <MovingIcon icon={ArrowUpRight} to="up-right" />
+          </ButtonLink>
+          <ButtonLink href={project.githubUrl} variant="quiet">
+            <Github aria-hidden="true" className="size-4" />
+            {t('sourceCode')}
+            <span className="sr-only">: {project.title}</span>
+          </ButtonLink>
+        </div>
+      </div>
+    </article>
   );
 }

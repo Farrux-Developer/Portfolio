@@ -2,6 +2,8 @@ import type { ProjectTypeId } from './pricing.config';
 
 export type LocaleCode = 'en' | 'ru' | 'uz';
 
+export type Localized = Record<LocaleCode, string>;
+
 export interface WorkCaseStudy {
   slug: 'kinora' | 'repoaudit' | 'umomax' | 'core-code';
   title: string;
@@ -23,7 +25,7 @@ export interface WorkCaseStudy {
 }
 
 export interface LabRepo {
-  slug: string;
+  slug: 'core-code' | 'admin-panel' | 'vue-app';
   title: string;
   stack: string[];
   githubUrl: string;
@@ -47,15 +49,21 @@ export interface ContactConfig {
 
 export const siteConfig = {
   owner: {
-    nameEn: 'Farrux Igamberdiev',
-    // TODO(owner): Confirm Russian spelling "Фаррух Игамбердиев"
-    nameRu: 'Фаррух Игамбердиев',
-    nameUz: 'Farrux Igamberdiyev',
+    name: {
+      en: 'Farrux Igamberdiev',
+      // TODO(owner): Confirm the Russian spelling "Фаррух Игамбердиев"
+      ru: 'Фаррух Игамбердиев',
+      uz: 'Farrux Igamberdiyev',
+    } satisfies Localized,
+    location: {
+      en: 'Tashkent, Uzbekistan',
+      ru: 'Ташкент, Узбекистан',
+      uz: 'Toshkent, O‘zbekiston',
+    } satisfies Localized,
     shortBrand: 'FARRUX',
     githubUsername: 'Farrux-Developer',
-    locationEn: 'Tashkent, Uzbekistan · Remote Worldwide',
-    locationRu: 'Ташкент, Узбекистан · Удалённо по всему миру',
-    locationUz: 'Toshkent, O‘zbekiston · Masofadan butun dunyo bo‘ylab',
+    telegramUsername: '@farrux_igamberdiev',
+    linkedinUsername: 'farrux-igamberdiev',
     email: 'farruxwebsitedeveloper@gmail.com',
     // Keep phone ONLY behind interactive tel: or WhatsApp links, never raw HTML text.
     phoneHref: 'tel:+998333030340',
@@ -77,7 +85,7 @@ export const siteConfig = {
     whatsappHref: 'https://wa.me/998333030340',
     responsePromise: 'I usually reply within 24 hours.',
   } satisfies ContactConfig,
-  techMarquee: [
+  stack: [
     'TypeScript',
     'Next.js',
     'React 19',

@@ -9,14 +9,12 @@ import {
   buildWebsiteSchema,
 } from '@/lib/seo';
 import { HomeHero } from '@/components/home-hero';
-import { ProofStrip } from '@/components/proof-strip';
-import { ServicesBento } from '@/components/services-bento';
+import { FactsStrip } from '@/components/facts-strip';
 import { FeaturedWork } from '@/components/featured-work';
 import { ProcessSection } from '@/components/process-section';
-import { PackagesTeaser } from '@/components/packages-teaser';
 import { AboutTeaser } from '@/components/about-teaser';
 import { LabGrid } from '@/components/lab-grid';
-import { FaqSection } from '@/components/faq-section';
+import { JsonLd } from '@/components/json-ld';
 
 export async function generateMetadata({
   params,
@@ -59,18 +57,12 @@ export default async function HomePage({
   return (
     <>
       <HomeHero />
-      <ProofStrip />
-      <ServicesBento />
+      <FactsStrip />
       <FeaturedWork />
       <ProcessSection />
-      <PackagesTeaser />
       <AboutTeaser />
       <LabGrid />
-      <FaqSection />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
+      <JsonLd data={structuredData} />
     </>
   );
 }

@@ -1,63 +1,51 @@
 import type { Metadata } from 'next';
-import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { routing } from '@/i18n/routing';
-import type { LocaleCode } from '@/config';
-import { buildBreadcrumbSchema, buildCanonicalAlternates } from '@/lib/seo';
-import { ServicesBento } from '@/components/services-bento';
-import { PackagesTeaser } from '@/components/packages-teaser';
 import { FaqSection } from '@/components/faq-section';
+import { JsonLd } from '@/components/json-ld';
+import { PackagesTeaser } from '@/components/packages-teaser';
+import { ServicesGrid } from '@/components/services-grid';
+import { PageHeader } from '@/components/ui/page-header';
+import { Section } from '@/components/ui/section';
+import { toLocale, type LocalePageProps } from '@/lib/locale';
+import { richText } from '@/lib/rich-text';
+import { buildBreadcrumbSchema, buildCanonicalAlternates } from '@/lib/seo';
 
 export async function generateMetadata({
   params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  const resolvedLocale: LocaleCode = hasLocale(routing.locales, locale)
-    ? (locale as LocaleCode)
-    : 'en';
-  const tMeta = await getTranslations({
-    locale: resolvedLocale,
-    namespace: 'meta',
-  });
+}: LocalePageProps): Promise<Metadata> {
+  const locale = toLocale((await params).locale);
+  const t = await getTranslations({ locale, namespace: 'meta' });
 
   return {
-    title: tMeta('servicesTitle'),
-    description: tMeta('servicesDescription'),
-    alternates: buildCanonicalAlternates(resolvedLocale, '/services'),
+    title: t('servicesTitle'),
+    description: t('servicesDescription'),
+    alternates: buildCanonicalAlternates(locale, '/services'),
   };
 }
 
-export default async function ServicesPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  const { locale } = await params;
-  const resolvedLocale: LocaleCode = hasLocale(routing.locales, locale)
-    ? (locale as LocaleCode)
-    : 'en';
-
-  setRequestLocale(resolvedLocale);
+export default async function ServicesPage({ params }: LocalePageProps) {
+  const locale = toLocale((await params).locale);
+  setRequestLocale(locale);
   const t = await getTranslations('services');
-
-  const breadcrumb = buildBreadcrumbSchema(
-    [
-      { name: 'Home', path: '/' },
-      { name: t('kicker'), path: '/services' },
-    ],
-    resolvedLocale
-  );
+  const tNav = await getTranslations('nav');
+  const tFooter = await getTranslations('footer');
 
   return (
     <>
-      <ServicesBento headingAs="h1" />
+      <PageHeader title={t.rich('heading', richText)} lead={t('subheading')} />
+      <Section tone="sheet" className="pt-12 sm:pt-16">
+        <ServicesGrid />
+      </Section>
       <PackagesTeaser />
       <FaqSection />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      <JsonLd
+        data={buildBreadcrumbSchema(
+          [
+            { name: tFooter('home'), path: '/' },
+            { name: tNav('services'), path: '/services' },
+          ],
+          locale
+        )}
       />
     </>
   );

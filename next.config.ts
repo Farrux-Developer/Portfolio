@@ -47,7 +47,12 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/contact',
-        destination: '/order',
+        destination: '/#contact',
+        permanent: false,
+      },
+      {
+        source: '/:locale(ru|uz)/contact',
+        destination: '/:locale#contact',
         permanent: false,
       },
     ];

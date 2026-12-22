@@ -1,79 +1,47 @@
 import { ArrowUpRight, Github } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
+import { ButtonLink } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { MovingIcon } from '@/components/ui/moving-icon';
+import { Section } from '@/components/ui/section';
+import { SectionHeading } from '@/components/ui/section-heading';
 import { siteConfig } from '@/config';
+import { richText } from '@/lib/rich-text';
 
 export async function LabGrid() {
   const t = await getTranslations('lab');
 
   return (
-    <section
-      id="lab"
-      aria-labelledby="lab-heading"
-      className="perf-section border-b border-zinc-200/80 bg-[#FCFBF9] py-20 sm:py-24 dark:border-zinc-800/80 dark:bg-[#0D0D10]"
-    >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
-            {t('kicker')}
-          </p>
-          <h2
-            id="lab-heading"
-            className="mt-3 font-display text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl dark:text-white"
-          >
-            {t('headingBefore')}
-            <span className="font-serif font-normal italic text-zinc-700 dark:text-zinc-300">
-              {t('headingItalic')}
-            </span>
-          </h2>
-          <p className="mt-4 text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-zinc-400">
-            {t('subheading')}
-          </p>
-        </div>
+    <Section id="lab" tone="sheet" aria-labelledby="lab-heading">
+      <SectionHeading id="lab-heading" lead={t('subheading')}>
+        {t.rich('heading', richText)}
+      </SectionHeading>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {siteConfig.labRepos.map((repo) => (
-            <article
-              key={repo.slug}
-              className="flex flex-col justify-between rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-[#141418]"
-            >
-              <div>
-                <h3 className="font-display text-base font-bold text-zinc-950 dark:text-white">
-                  {repo.title}
-                </h3>
-                <p className="mt-2 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
-                  {t(`items.${repo.slug}`)}
-                </p>
-              </div>
-
-              <div className="mt-5 border-t border-zinc-200/80 pt-4 dark:border-zinc-800">
-                <p className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
-                  {repo.stack.join(' · ')}
-                </p>
-                <div className="mt-3 flex items-center gap-4 text-xs font-semibold">
-                  <a
-                    href={repo.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-zinc-950 hover:underline dark:text-white"
-                  >
-                    <span>{t('liveLink')}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                  <a
-                    href={repo.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
-                  >
-                    <Github className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{t('repoLink')}</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+      <div className="mt-12 grid gap-5 sm:mt-16 md:grid-cols-3">
+        {siteConfig.labRepos.map((repo) => (
+          <Card as="article" key={repo.slug} className="flex h-full flex-col">
+            <h3 className="text-xl font-bold tracking-tight">{repo.title}</h3>
+            <p className="mt-2.5 text-sm leading-relaxed text-soft">
+              {t(`items.${repo.slug}`)}
+            </p>
+            <p className="mt-auto pt-8 font-mono text-xs leading-relaxed text-faint">
+              {repo.stack.join(', ')}
+            </p>
+            <div className="mt-4 flex gap-6 border-t border-line pt-4">
+              <ButtonLink href={repo.liveUrl} variant="quiet">
+                {t('liveLink')}
+                <span className="sr-only">: {repo.title}</span>
+                <MovingIcon icon={ArrowUpRight} to="up-right" />
+              </ButtonLink>
+              <ButtonLink href={repo.githubUrl} variant="quiet">
+                <Github aria-hidden="true" className="size-4" />
+                {t('repoLink')}
+                <span className="sr-only">: {repo.title}</span>
+              </ButtonLink>
+            </div>
+          </Card>
+        ))}
       </div>
-    </section>
+    </Section>
   );
 }

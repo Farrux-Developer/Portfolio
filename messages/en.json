@@ -25,44 +25,51 @@
     "closeMenu": "Close navigation menu",
     "themeDark": "Switch to dark mode",
     "themeLight": "Switch to light mode",
-    "skipToContent": "Skip to main content"
+    "skipToContent": "Skip to main content",
+    "contact": "Contact",
+    "cv": "CV"
   },
   "hero": {
-    "eyebrow": "Tashkent, Uzbekistan · Available for client builds & full-stack roles",
-    "headlineBefore": "Websites & software ",
-    "headlineItalic": "engineered",
-    "headlineAfter": " for speed, search & conversion.",
-    "lead": "I design and build high-performing landing pages, multi-language commercial sites, payment flows (Payme/Click), and relational data portals using Next.js, TypeScript, and PostgreSQL.",
-    "primaryCta": "Order a website",
-    "secondaryCta": "See my work",
-    "contactLink": "Contact directly",
-    "canvasHint": "Interactive Swiss architectural geometry",
-    "proofStripLabel": "Verified technologies & repositories"
+    "role": "Full-stack developer in Tashkent",
+    "headline": "I draft it, <em>then I build it.</em>",
+    "lead": "I take products from the database schema to the finished interface, with TypeScript, Next.js and PostgreSQL. I’m open to full-stack roles, in Tashkent or remote.",
+    "seeWork": "See my work",
+    "downloadCv": "Download CV",
+    "contact": "Contact me",
+    "stage": {
+      "draft": "Draft",
+      "built": "Built",
+      "slider": "How much of the page is built, in percent",
+      "caption": "UMOMAX, a site for ready-built homes in Uzbekistan.",
+      "caseStudy": "Read the case study",
+      "desktopAlt": "UMOMAX home page on a desktop screen: a brick house at dusk with lit windows",
+      "phoneAlt": "The same page on a phone"
+    }
   },
-  "proof": {
+  "facts": {
+    "label": "At a glance",
+    "stackLabel": "What I build with",
     "items": [
       {
         "value": "7+",
-        "label": "Live public repositories on GitHub"
+        "label": "live public repositories on GitHub"
       },
       {
-        "value": "UZ · RU · EN",
-        "label": "Native SSR multilingual delivery"
+        "value": "3 languages",
+        "label": "every page here is served in English, Russian and Uzbek"
       },
       {
-        "value": "Payme / Click",
-        "label": "Production payment & form flows"
+        "value": "Payme, Click",
+        "label": "checkout and policy forms for insurance platforms"
       },
       {
-        "value": "Postgres / SQLite",
-        "label": "Relational schemas & Excel sync"
+        "value": "Excel to SQL",
+        "label": "spreadsheets turned into PostgreSQL and SQLite portals"
       }
     ]
   },
   "services": {
-    "kicker": "Services",
-    "headingBefore": "What I build for ",
-    "headingItalic": "businesses & teams",
+    "heading": "What I build for <em>businesses & teams</em>",
     "subheading": "Clear technical scope from clean marketing launches to authenticated full-stack applications and internal automation.",
     "fromCaseLabel": "Built like",
     "exploreService": "Explore scope",
@@ -75,7 +82,7 @@
     "readyToStartLabel": "Configure scope & timeline",
     "items": {
       "landing-page": {
-        "title": "01. High-Impact Landing Page",
+        "title": "High-Impact Landing Page",
         "tagline": "Fast, search-ready launch pages built to turn visitors into inquiries.",
         "summary": "Custom design system, Swiss-grid typography, interactive motion on capable desktops, mobile-first ergonomics, and verified form/Telegram lead capture.",
         "forWhom": "Product launches, real-estate developments, agencies, and service brands.",
@@ -87,7 +94,7 @@
         ]
       },
       "business-website": {
-        "title": "02. Multilingual Business Website",
+        "title": "Multilingual Business Website",
         "tagline": "UZ / RU / EN SSR architecture where every language ranks independently.",
         "summary": "Full company presentation with dedicated URLs per language, clean editorial hierarchy, fast static generation, and structured case or product catalogs.",
         "forWhom": "B2B companies, developers, clinics, and regional brands operating across Uzbekistan & CIS.",
@@ -99,7 +106,7 @@
         ]
       },
       "web-app-dashboard": {
-        "title": "03. Custom Web App & Dashboard",
+        "title": "Custom Web App & Dashboard",
         "tagline": "Authenticated portals, user libraries, roles, and clean relational databases.",
         "summary": "End-to-end TypeScript applications with NextAuth/JWT authentication, Prisma ORM, PostgreSQL or SQLite schemas, and Zod-validated APIs.",
         "forWhom": "SaaS founders, internal operations teams, and media/catalog platforms.",
@@ -111,7 +118,7 @@
         ]
       },
       "payments-integration": {
-        "title": "04. Payment & Insurance Flows (Payme / Click)",
+        "title": "Payment & Insurance Flows (Payme / Click)",
         "tagline": "Reliable checkout gateways, policy workflows, and strict input validation.",
         "summary": "Battle-tested frontend and backend integration for Payme, Click, and multi-step insurance or booking forms where validation accuracy is critical.",
         "forWhom": "Insurance portals, ticketing, local e-commerce, and service platforms in Uzbekistan.",
@@ -123,7 +130,7 @@
         ]
       },
       "data-automation": {
-        "title": "05. Data Portals & Excel-to-SQL Sync",
+        "title": "Data Portals & Excel-to-SQL Sync",
         "tagline": "Turn messy spreadsheets and manual files into searchable relational systems.",
         "summary": "Automated pipelines that parse Excel spreadsheets, validate rows against schemas, and synchronize records cleanly into SQLite or PostgreSQL portals.",
         "forWhom": "Insurance teams, back-office operations, and analytics-heavy organizations.",
@@ -137,26 +144,21 @@
     }
   },
   "work": {
-    "kicker": "Featured Case Studies",
-    "headingBefore": "Selected ",
-    "headingItalic": "production work",
-    "subheading": "Four live public repositories inspected by real architecture, stack decisions, and live deployment URLs.",
-    "viewAll": "View all case studies",
-    "readCase": "Inspect case study",
-    "liveSite": "Live deployment",
-    "sourceCode": "GitHub repository",
+    "subheading": "Each one has a live site, a public repository and a case study that explains the decisions.",
+    "viewAll": "All projects",
+    "readCase": "Read the case study",
+    "liveSite": "Live site",
+    "sourceCode": "Code",
     "orderSimilar": "Order something similar",
-    "problemLabel": "Challenge",
-    "solutionLabel": "Engineering Approach",
-    "architectureLabel": "Architecture & Trade-offs",
-    "desktopPreview": "Desktop (1440px)",
-    "mobilePreview": "Mobile (390px)",
-    "filterAll": "All Work",
-    "backToWork": "All case studies",
-    "codeLabel": "Production Code Excerpt",
-    "stackLabel": "Verified Stack",
-    "prevCase": "Previous case",
-    "nextCase": "Next case",
+    "problemLabel": "The problem",
+    "solutionLabel": "What I built",
+    "architectureLabel": "How it fits together",
+    "filterAll": "All",
+    "backToWork": "All projects",
+    "codeLabel": "From the code",
+    "stackLabel": "Stack",
+    "prevCase": "Previous project",
+    "nextCase": "Next project",
     "cases": {
       "kinora": {
         "tagline": "Cinema, Series & Anime Catalog · PostgreSQL + Prisma + Three.js",
@@ -206,40 +208,39 @@
           "Visual foundation adapted and upgraded for this full-stack Next.js platform"
         ]
       }
-    }
+    },
+    "heading": "Three projects, <em>from draft to live</em>",
+    "screenshotAlt": "{title} home page on a desktop screen",
+    "catalogHeading": "Four projects, <em>inside and out</em>",
+    "catalogLead": "Each case study covers the problem, the architecture and a piece of the code. The live site and the repository are one click away.",
+    "filterLabel": "Filter projects by type",
+    "screensLabel": "Screens",
+    "phoneAlt": "{title} home page on a phone"
   },
   "process": {
-    "kicker": "How We Work",
-    "headingBefore": "Four transparent stages from ",
-    "headingItalic": "brief to launch",
-    "subheading": "Clear milestones, working preview links at every step, and production ownership transferred directly to you.",
+    "heading": "How I work, <em>from brief to handover</em>",
+    "subheading": "Every step ends in something you can open and check.",
     "steps": [
       {
-        "number": "01",
-        "title": "Brief & Technical Architecture",
-        "description": "You complete the 5-step order form or message directly on Telegram. I review goals, pages, integrations, and confirm realistic timeline and budget."
+        "title": "Understand the problem",
+        "description": "I read the brief, ask about integrations and edge cases, and agree a realistic scope before I write code."
       },
       {
-        "number": "02",
-        "title": "Visual Prototype & Design System",
-        "description": "High-contrast layout, typography hierarchy, and real copy in English, Russian, or Uzbek — verified on desktop and mobile before heavy coding."
+        "title": "Draft it",
+        "description": "Wireframes, type and real copy in every language the product needs, checked on desktop and phone."
       },
       {
-        "number": "03",
-        "title": "Full-Stack Build & Preview Deploys",
-        "description": "Clean TypeScript implementation, relational database schemas, payment or Telegram integrations, and live staging links as features land."
+        "title": "Build it",
+        "description": "Strict TypeScript, the database schema, payments or bots. Each finished module gets a preview link."
       },
       {
-        "number": "04",
-        "title": "SEO, Speed Audit & Handover",
-        "description": "Automated browser tests, Lighthouse optimization, sitemap/OpenGraph verification, and clean repository plus documentation handover."
+        "title": "Check it and hand it over",
+        "description": "Browser tests, a Lighthouse pass, sitemap and link previews, then a repository with documentation."
       }
     ]
   },
   "packages": {
-    "kicker": "Scope & Estimation",
-    "headingBefore": "Tailored ",
-    "headingItalic": "packages & estimator",
+    "heading": "Tailored <em>packages & estimator</em>",
     "subheading": "Pick a starting format or open the interactive 5-step wizard to configure integrations and timeline.",
     "quoteBadge": "Get a quote",
     "startingFrom": "From",
@@ -250,64 +251,55 @@
     "timelineUnitDays": "working days"
   },
   "about": {
-    "kicker": "About",
-    "headingBefore": "Built by ",
-    "headingItalic": "Farrux Igamberdiev",
-    "lead": "Full-stack web developer based in Tashkent, Uzbekistan. Focused on turning product ideas into clean, resilient TypeScript code across frontend craft and database design.",
+    "lead": "I’m based in Tashkent, Uzbekistan. I turn product ideas into clean, predictable TypeScript, from complex interfaces down to database design.",
     "details": [
       {
-        "label": "Frontend Craft",
-        "text": "JavaScript, TypeScript, React 19, Next.js App Router, Vue 3, Tailwind CSS, GSAP, Three.js, and intentional cursor/motion mechanics."
+        "label": "Frontend",
+        "text": "JavaScript, TypeScript, React 19, Next.js App Router, Vue 3, Tailwind CSS, GSAP, Three.js and custom scroll and cursor motion."
       },
       {
-        "label": "Backend & Data",
-        "text": "Node.js APIs, PostgreSQL, SQLite, Prisma ORM, NextAuth authentication, Excel-to-SQLite data portals, and Payme/Click payment workflows."
+        "label": "Backend and data",
+        "text": "Node.js APIs, PostgreSQL, SQLite, Prisma, NextAuth, Excel-to-SQLite data portals and Payme/Click payment flows."
       },
       {
-        "label": "Environment & Workflow",
-        "text": "Linux, Git, VS Code, currently advancing in distributed Next.js architectures and microservices."
+        "label": "Tools, and what’s next",
+        "text": "Linux, Git and VS Code. Right now I’m going deeper into Next.js architecture and microservices."
       }
     ],
-    "readMore": "Full profile & contact channels",
-    "profileKicker": "Engineer Profile",
-    "focusTitle": "Core Engineering Focus",
-    "experienceTitle": "Production Experience Highlights",
+    "readMore": "More about me",
+    "focusTitle": "What I work with",
+    "experienceTitle": "Experience highlights",
     "experienceItems": [
       {
-        "title": "Insurance Platforms & Local Payments",
-        "desc": "Built Payme and Click payment checkout integrations alongside complex multi-step policy validation flows."
+        "title": "Insurance platforms and local payments",
+        "desc": "Payme and Click checkout integrations, plus multi-step policy forms with strict validation."
       },
       {
-        "title": "Data Portals & Automation",
-        "desc": "Engineered pipelines converting multi-sheet Excel workbooks into structured relational SQLite & PostgreSQL portals."
+        "title": "Data portals and automation",
+        "desc": "Pipelines that turn multi-sheet Excel workbooks into structured SQLite and PostgreSQL portals."
       },
       {
-        "title": "Interactive UI & Spatial Motion",
-        "desc": "Crafted GSAP scroll choreography, Three.js scenes, and custom cursor/glitch mechanics that degrade cleanly for reduced motion."
+        "title": "Interactive interfaces and 3D",
+        "desc": "GSAP scroll choreography, Three.js scenes and custom cursor effects that step aside for reduced motion."
       }
     ],
-    "channelsTitle": "Direct Contact & Channels",
-    "phoneAction": "Call",
-    "whatsappAction": "WhatsApp",
-    "downloadCv": "Download CV (PDF)"
+    "downloadCv": "Download CV (PDF)",
+    "statement": "I turn product ideas into clean TypeScript, <em>from the interface to the database.</em>",
+    "heading": "{name}, <em>full-stack developer</em>"
   },
   "lab": {
-    "kicker": "Lab & Experiments",
-    "headingBefore": "More public ",
-    "headingItalic": "repositories",
-    "subheading": "Focused experiments exploring Vue 3, Three.js admin interfaces, and Swiss motion systems.",
+    "subheading": "Experiments with Vue 3, Three.js admin screens and motion on a Swiss grid.",
     "liveLink": "Live",
-    "repoLink": "GitHub",
+    "repoLink": "Code",
     "items": {
-      "core-code": "Architectural monochrome portfolio prototype establishing our Swiss-grid visual DNA.",
+      "core-code": "The monochrome Swiss-grid prototype that this site’s look grew out of.",
       "admin-panel": "Next.js 16 operational dashboard combining Three.js visuals, Recharts, Zustand, and JOSE JWT auth.",
       "vue-app": "Lightweight Vue 3.5 + Vite reactive interface built for fast client-side state experiments."
-    }
+    },
+    "heading": "Smaller builds, <em>also in the open</em>"
   },
   "faq": {
-    "kicker": "FAQ",
-    "headingBefore": "Common questions before ",
-    "headingItalic": "starting a project",
+    "heading": "Common questions before <em>starting a project</em>",
     "items": [
       {
         "q": "What happens right after I submit the order form?",
@@ -327,19 +319,21 @@
       }
     ]
   },
-  "ctaBanner": {
-    "kicker": "Ready to launch",
-    "headingBefore": "Have a website or web app ",
-    "headingItalic": "in mind",
-    "headingAfter": "?",
-    "body": "Configure your scope in 2 minutes through the interactive order wizard or reach out directly on Telegram.",
-    "primary": "Order a website",
-    "secondary": "Message on Telegram"
+  "contact": {
+    "heading": "Hiring a full-stack developer? <em>Let’s talk.</em>",
+    "lead": "Write by email or on Telegram. I usually reply within 24 hours.",
+    "email": "Email",
+    "telegram": "Telegram",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "cv": "CV",
+    "cvValue": "Download the PDF",
+    "clients": "Need a website built instead?",
+    "clientsServices": "See services",
+    "clientsOrder": "Send a brief"
   },
   "order": {
-    "kicker": "Order Wizard · 5 Steps",
-    "headingBefore": "Configure your ",
-    "headingItalic": "website order",
+    "heading": "Configure your <em>website order</em>",
     "subheading": "Select the type of build, visual finish, integrations, and timeline. No commitment until we confirm scope together.",
     "stepLabel": "Step",
     "ofLabel": "of",
@@ -492,11 +486,17 @@
     ]
   },
   "footer": {
-    "tagline": "Full-Stack Web Architect · Tashkent, Uzbekistan",
-    "navHeading": "Navigation",
-    "connectHeading": "Connect",
+    "role": "Full-stack developer",
+    "drawnBy": "Drawn by",
+    "location": "Location",
+    "navHeading": "Pages",
+    "connectHeading": "Elsewhere",
+    "home": "Home",
+    "order": "Order a website",
+    "channel": "Telegram channel",
     "privacy": "Privacy",
-    "rights": "Farrux Igamberdiev. Built with Next.js & TypeScript."
+    "rights": "Built with Next.js and TypeScript.",
+    "call": "Call me"
   },
   "command": {
     "title": "Search and quick actions",
@@ -519,10 +519,9 @@
     }
   },
   "notFound": {
-    "code": "404",
-    "heading": "This route does not exist.",
-    "body": "The page may have moved or the URL has a typo. Jump back home or configure your website brief.",
-    "home": "Back to Home",
-    "order": "Order a website"
+    "heading": "This sheet isn’t in the set.",
+    "body": "The page may have moved, or the address has a typo.",
+    "home": "Go to the home page",
+    "work": "See my work"
   }
 }

@@ -1,71 +1,44 @@
 import type { Metadata } from 'next';
-import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { routing } from '@/i18n/routing';
-import type { LocaleCode } from '@/config';
+import { PageHeader } from '@/components/ui/page-header';
+import { Section } from '@/components/ui/section';
+import { toLocale, type LocalePageProps } from '@/lib/locale';
 import { buildCanonicalAlternates } from '@/lib/seo';
 
 export async function generateMetadata({
   params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  const resolvedLocale: LocaleCode = hasLocale(routing.locales, locale)
-    ? (locale as LocaleCode)
-    : 'en';
-  const tMeta = await getTranslations({
-    locale: resolvedLocale,
-    namespace: 'meta',
-  });
+}: LocalePageProps): Promise<Metadata> {
+  const locale = toLocale((await params).locale);
+  const t = await getTranslations({ locale, namespace: 'meta' });
 
   return {
-    title: tMeta('privacyTitle'),
-    description: tMeta('privacyDescription'),
-    alternates: buildCanonicalAlternates(resolvedLocale, '/privacy'),
+    title: t('privacyTitle'),
+    description: t('privacyDescription'),
+    alternates: buildCanonicalAlternates(locale, '/privacy'),
   };
 }
 
-export default async function PrivacyPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  const { locale } = await params;
-  const resolvedLocale: LocaleCode = hasLocale(routing.locales, locale)
-    ? (locale as LocaleCode)
-    : 'en';
-
-  setRequestLocale(resolvedLocale);
+export default async function PrivacyPage({ params }: LocalePageProps) {
+  setRequestLocale(toLocale((await params).locale));
   const t = await getTranslations('privacy');
   const sections = t.raw('sections') as { title: string; body: string }[];
 
   return (
-    <div className="border-b border-zinc-200/80 bg-white py-16 sm:py-24 dark:border-zinc-800/80 dark:bg-[#09090B]">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
-          {t('kicker')} · {t('updated')}
-        </p>
-        <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl dark:text-white">
-          {t('heading')}
-        </h1>
-
-        <div className="mt-10 space-y-6">
+    <>
+      <PageHeader title={t('heading')} lead={t('updated')} />
+      <Section tone="sheet" className="pb-28 sm:pb-36">
+        <div className="max-w-3xl">
           {sections.map((section) => (
             <section
               key={section.title}
-              className="rounded-2xl border border-zinc-200 bg-[#FCFBF9] p-6 dark:border-zinc-800 dark:bg-[#111111]"
+              className="border-t border-line-strong py-8 last:border-b"
             >
-              <h2 className="font-display text-lg font-bold text-zinc-950 dark:text-white">
-                {section.title}
-              </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
-                {section.body}
-              </p>
+              <h2 className="text-heading font-bold text-ink">{section.title}</h2>
+              <p className="mt-3 leading-relaxed text-soft">{section.body}</p>
             </section>
           ))}
         </div>
-      </div>
-    </div>
+      </Section>
+    </>
   );
 }

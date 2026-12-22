@@ -66,7 +66,7 @@ export async function generateMetadata({
       title: tMeta('siteTitle'),
       description: tMeta('siteDescription'),
       url: baseUrl,
-      siteName: `${siteConfig.owner.shortBrand} — ${siteConfig.owner.nameEn}`,
+      siteName: `${siteConfig.owner.shortBrand} — ${siteConfig.owner.name.en}`,
       type: 'website',
       locale: ogLocale,
       alternateLocale: ['en_US', 'ru_RU', 'uz_UZ'],
@@ -101,16 +101,8 @@ export default async function LocaleLayout({
   }
 
   const tNav = await getTranslations('nav');
-  const allMessages = await getMessages();
-  const clientMessages = {
-    nav: allMessages.nav,
-    command: allMessages.command,
-    work: allMessages.work,
-    services: allMessages.services,
-    packages: allMessages.packages,
-    order: allMessages.order,
-    footer: allMessages.footer,
-  };
+  /* Only what the header and Ctrl+K need. /order and /services add their own. */
+  const { nav, command } = await getMessages();
   const isVercelDeployment = process.env.VERCEL === '1';
 
   return (
@@ -120,13 +112,13 @@ export default async function LocaleLayout({
       suppressHydrationWarning
       className={fontVariables}
     >
-      <body className="min-h-screen bg-white text-zinc-950 antialiased selection:bg-zinc-950 selection:text-white dark:bg-[#09090B] dark:text-[#FAFAFA] dark:selection:bg-white dark:selection:text-zinc-950">
-        <NextIntlClientProvider locale={locale} messages={clientMessages}>
+      <body className="min-h-screen bg-paper text-ink selection:bg-ink selection:text-paper">
+        <NextIntlClientProvider locale={locale} messages={{ nav, command }}>
           <ThemeProvider>
             <ScrollProgress />
             <a
               href="#main-content"
-              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-zinc-950 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white dark:focus:bg-white dark:focus:text-zinc-950"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-paper"
             >
               {tNav('skipToContent')}
             </a>

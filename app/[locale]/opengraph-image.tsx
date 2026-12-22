@@ -90,7 +90,7 @@ export default async function OpenGraphImage({
             color: '#D4D4D8',
           }}
         >
-          <span>{siteConfig.owner.nameEn}</span>
+          <span>{siteConfig.owner.name.en}</span>
           <span>github.com/{siteConfig.owner.githubUsername}</span>
         </div>
       </div>

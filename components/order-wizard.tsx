@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { useSearchParams } from 'next/navigation';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations, type Messages } from 'next-intl';
 import { toast } from 'sonner';
 import {
   ArrowLeft,
@@ -15,7 +15,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
-import { siteConfig, type LocaleCode } from '@/config';
+import { siteConfig } from '@/config';
 import {
   PRICING_CONFIG,
   calculateOrderEstimate,
@@ -38,8 +38,16 @@ import { cn } from '@/lib/utils';
 
 const DRAFT_KEY = 'farrux-order-draft-v1';
 
+const STEPS = [1, 2, 3, 4, 5] as const;
+type OrderStep = (typeof STEPS)[number];
+
+/** Validation answers with message keys, on the client and on the server. */
+type OrderErrorKey =
+  | `errors.${keyof Messages['order']['errors']}`
+  | `validation.${keyof Messages['order']['validation']}`;
+
 interface OrderDraftState {
-  step: number;
+  step: OrderStep;
   projectType: ProjectTypeId;
   designTier: DesignTierId;
   integrations: OrderIntegrationId[];
@@ -85,7 +93,8 @@ export function OrderWizard() {
   const tSvc = useTranslations('services');
   const tPkg = useTranslations('packages');
   const tFooter = useTranslations('footer');
-  const locale = useLocale() as LocaleCode;
+  const tError = (key: string) => t(key as OrderErrorKey);
+  const locale = useLocale();
   const searchParams = useSearchParams();
 
   const paramType = searchParams.get('type') as ProjectTypeId | null;
@@ -215,14 +224,14 @@ export function OrderWizard() {
   };
 
   const nextStep = () => {
-    const next = Math.min(5, state.step + 1);
+    const next = Math.min(5, state.step + 1) as OrderStep;
     trackEvent('order_step_advance', { step: next });
     setState((prev) => ({ ...prev, step: next }));
     setFormError(null);
   };
 
   const prevStep = () => {
-    setState((prev) => ({ ...prev, step: Math.max(1, prev.step - 1) }));
+    setState((prev) => ({ ...prev, step: Math.max(1, prev.step - 1) as OrderStep }));
     setFormError(null);
   };
 
@@ -258,7 +267,7 @@ export function OrderWizard() {
         if (result.fieldErrors) {
           setFieldErrors(result.fieldErrors);
         }
-        const msg = t(result.errorKey);
+        const msg = tError(result.errorKey);
         setFormError(msg);
         toast.error(msg);
         trackEvent('order_submit_error', { code: result.code });
@@ -468,7 +477,7 @@ export function OrderWizard() {
             aria-label="Progress"
             className="hidden shrink-0 items-center gap-1.5 sm:flex"
           >
-            {[1, 2, 3, 4, 5].map((num) => (
+            {STEPS.map((num) => (
               <button
                 key={num}
                 type="button"
@@ -725,7 +734,7 @@ export function OrderWizard() {
                 />
                 {fieldErrors.name?.[0] && (
                   <p role="alert" className="mt-1 text-xs text-red-600 dark:text-red-400">
-                    {t(fieldErrors.name[0])}
+                    {tError(fieldErrors.name[0])}
                   </p>
                 )}
               </div>
@@ -804,7 +813,7 @@ export function OrderWizard() {
                 />
                 {fieldErrors.contactValue?.[0] && (
                   <p role="alert" className="mt-1 text-xs text-red-600 dark:text-red-400">
-                    {t(fieldErrors.contactValue[0])}
+                    {tError(fieldErrors.contactValue[0])}
                   </p>
                 )}
               </div>
@@ -830,7 +839,7 @@ export function OrderWizard() {
               />
               {fieldErrors.email?.[0] && (
                 <p role="alert" className="mt-1 text-xs text-red-600 dark:text-red-400">
-                  {t(fieldErrors.email[0])}
+                  {tError(fieldErrors.email[0])}
                 </p>
               )}
             </div>
@@ -856,7 +865,7 @@ export function OrderWizard() {
               />
               {fieldErrors.notes?.[0] && (
                 <p role="alert" className="mt-1 text-xs text-red-600 dark:text-red-400">
-                  {t(fieldErrors.notes[0])}
+                  {tError(fieldErrors.notes[0])}
                 </p>
               )}
             </div>
