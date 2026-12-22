@@ -15,6 +15,7 @@ import { LocalClock } from '@/components/local-clock';
 import { RisingHeading } from '@/components/motion/rising-heading';
 import { ButtonLink } from '@/components/ui/button';
 import { MovingIcon } from '@/components/ui/moving-icon';
+import { XrayButton } from '@/components/xray/xray-button';
 import { siteConfig } from '@/config';
 import { richText } from '@/lib/rich-text';
 import { cn } from '@/lib/utils';
@@ -166,6 +167,7 @@ function EmailText({ address }: { address: string }) {
 async function TitleBlock() {
   const t = await getTranslations('footer');
   const tNav = await getTranslations('nav');
+  const tXray = await getTranslations('xray');
   const locale = await getLocale();
   const { owner, socials } = siteConfig;
 
@@ -225,9 +227,12 @@ async function TitleBlock() {
           ))}
         </ul>
       </nav>
-      <p className="border-t border-line px-5 py-4 text-faint md:col-span-3">
-        © {new Date().getFullYear()} {owner.name[locale]}. {t('rights')}
-      </p>
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-line px-5 py-3 text-faint md:col-span-3">
+        <p>
+          © {new Date().getFullYear()} {owner.name[locale]}. {t('rights')}
+        </p>
+        <XrayButton>{tXray('button')}</XrayButton>
+      </div>
     </div>
   );
 }

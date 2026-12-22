@@ -14,6 +14,7 @@ import {
   Home,
   Layers,
   Moon,
+  PencilRuler,
   Search,
   Sparkles,
   Sun,
@@ -26,6 +27,7 @@ import { useCopyEmail } from '@/components/use-copy-email';
 import { siteConfig } from '@/config';
 import { trackEvent } from '@/lib/analytics';
 import { runPageTransition } from '@/lib/page-transition';
+import { toggleXray } from '@/lib/xray';
 
 const LANGUAGES = [
   { locale: 'en', label: 'actions.langEn' },
@@ -90,6 +92,7 @@ export function CommandPalette({
   const { copied, copyEmail } = useCopyEmail();
   const tCmd = useTranslations('command');
   const tNav = useTranslations('nav');
+  const tXray = useTranslations('xray');
   const router = useRouter();
   const pathname = usePathname();
   const currentLocale = useLocale();
@@ -176,6 +179,15 @@ export function CommandPalette({
                   onSelect={() => {
                     setTheme(isDark ? 'light' : 'dark');
                     onOpenChange(false);
+                  }}
+                />
+                <PaletteItem
+                  icon={PencilRuler}
+                  label={tXray('button')}
+                  hint="X"
+                  onSelect={() => {
+                    onOpenChange(false);
+                    toggleXray();
                   }}
                 />
                 {LANGUAGES.map(({ locale, label }) => (

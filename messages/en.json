@@ -535,5 +535,13 @@
     "body": "The page may have moved, or the address has a typo.",
     "home": "Go to the home page",
     "work": "See my work"
+  },
+  "xray": {
+    "button": "See this page as a drawing",
+    "title": "X-ray view",
+    "hint": "Point at or tap anything to measure it.",
+    "keyOn": "X key: on",
+    "keyOff": "X key: off",
+    "close": "Back to the finished page"
   }
 }

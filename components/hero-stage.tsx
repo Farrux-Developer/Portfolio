@@ -12,6 +12,7 @@ import {
 } from '@/components/draft/screens';
 import { HeroScene } from '@/components/motion/hero-scene';
 import { MovingIcon } from '@/components/ui/moving-icon';
+import { XrayButton } from '@/components/xray/xray-button';
 import { getWorkCaseBySlug } from '@/config';
 
 const project = getWorkCaseBySlug('umomax')!;
@@ -19,6 +20,7 @@ const project = getWorkCaseBySlug('umomax')!;
 /** A real project, half drawing and half website. */
 export async function HeroStage() {
   const t = await getTranslations('hero.stage');
+  const tXray = await getTranslations('xray');
 
   return (
     <figure data-project={project.slug} data-reveal="draw" data-shown>
@@ -56,6 +58,7 @@ export async function HeroStage() {
           {t('caseStudy')}
           <MovingIcon icon={ArrowRight} className="size-3.5" />
         </Link>
+        <XrayButton className="mt-2 flex">{tXray('button')}</XrayButton>
       </figcaption>
     </figure>
   );

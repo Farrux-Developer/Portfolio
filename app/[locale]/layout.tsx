@@ -13,6 +13,7 @@ import { toLocale, type LocalePageProps } from '@/lib/locale';
 import { buildCanonicalAlternates } from '@/lib/seo';
 import { MotionRoot, MotionScript } from '@/components/motion/motion-root';
 import { ThemeProvider } from '@/components/theme-provider';
+import { XrayMode } from '@/components/xray/xray-mode';
 import { Navbar } from '@/components/navbar';
 import { CommandPaletteLauncher } from '@/components/command-palette-launcher';
 import { Footer } from '@/components/footer';
@@ -82,7 +83,7 @@ export default async function LocaleLayout({
 
   const tNav = await getTranslations('nav');
   /* Only what client components on every page need. /order and /services add their own. */
-  const { nav, command, clock } = await getMessages();
+  const { nav, command, clock, xray } = await getMessages();
   const isVercelDeployment = process.env.VERCEL === '1';
 
   return (
@@ -96,9 +97,10 @@ export default async function LocaleLayout({
         <MotionScript />
       </head>
       <body className="min-h-screen bg-paper text-ink selection:bg-ink selection:text-paper">
-        <NextIntlClientProvider locale={locale} messages={{ nav, command, clock }}>
+        <NextIntlClientProvider locale={locale} messages={{ nav, command, clock, xray }}>
           <ThemeProvider>
             <MotionRoot />
+            <XrayMode />
             <a
               href="#main-content"
               className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-paper"

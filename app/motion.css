@@ -381,7 +381,7 @@
       }
 
       /* From one page to the next. The header stays where it is. */
-      .site-header {
+      &:not([data-sweeping]) .site-header {
         view-transition-name: site-header;
       }
 
@@ -403,7 +403,7 @@
       }
 
       /* Filtering moves every project on its own. Page changes move them as one. */
-      &:not([data-navigating]) .filtered-card {
+      &:not([data-navigating], [data-sweeping]) .filtered-card {
         view-transition-name: var(--name);
       }
     }

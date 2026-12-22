@@ -535,5 +535,13 @@
     "body": "Sahifa ko‘chirilgan yoki manzilda xato bo‘lishi mumkin.",
     "home": "Bosh sahifaga o‘tish",
     "work": "Loyihalarni ko‘rish"
+  },
+  "xray": {
+    "button": "Sahifani chizma ko‘rinishida ochish",
+    "title": "Chizma ko‘rinishi",
+    "hint": "O‘lchash uchun elementni ko‘rsating yoki bosing.",
+    "keyOn": "X tugmasi: yoqilgan",
+    "keyOff": "X tugmasi: o‘chirilgan",
+    "close": "Tayyor sahifaga qaytish"
   }
 }
