@@ -15,7 +15,7 @@ export async function FeaturedWork() {
   const featured = siteConfig.work.filter((project) => project.featured);
 
   return (
-    <Section id="work" aria-labelledby="work-heading">
+    <Section id="work" aria-labelledby="work-heading" className="overflow-x-clip">
       <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
         <SectionHeading id="work-heading" lead={t('subheading')}>
           {t.rich('heading', richText)}

@@ -97,10 +97,14 @@ html[data-xray] {
       inset 0 0 0 1px var(--line-strong);
   }
 
-  & :is(.house-face, .house-light) {
-    fill: none;
+  & .house path[data-kind="face"],
+  & .house path[data-kind="glass"] {
+    fill: var(--paper);
     stroke: var(--line-strong);
-    stroke-width: 3;
+  }
+
+  & .house path:is([data-kind="light"], [data-kind="beam"]) {
+    fill: none;
   }
 }
 

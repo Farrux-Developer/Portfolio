@@ -218,6 +218,7 @@
   "process": {
     "heading": "Qanday ishlayman, <em>vazifadan topshirishgacha</em>",
     "subheading": "Har bir bosqich ochib tekshirsa bo‘ladigan natija bilan tugaydi.",
+    "turnHint": "Uyni aylantirish uchun suring",
     "steps": [
       {
         "title": "Vazifani tushunish",
