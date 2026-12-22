@@ -101,7 +101,7 @@ export function CommandPalette({
 
   const goTo = (href: string) => {
     onOpenChange(false);
-    if (href !== pathname) runPageTransition(() => router.push(href));
+    if (href !== pathname) runPageTransition(() => router.push(href), href);
   };
 
   const switchLanguage = (locale: AppLocale) => {

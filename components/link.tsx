@@ -20,7 +20,7 @@ export function Link({ href, ...props }: LinkProps) {
       onNavigate={(event) => {
         if (staysHere) return;
         event.preventDefault();
-        runPageTransition(() => router.push(href));
+        runPageTransition(() => router.push(href), href);
       }}
       {...props}
     />

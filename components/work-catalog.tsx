@@ -36,14 +36,13 @@ async function WorkCard({
   const t = await getTranslations('work');
 
   return (
-    <article className="build-on-hover flex h-full flex-col">
+    <article data-project={project.slug} className="build-on-hover flex h-full flex-col">
       <DesktopFrame address={addressOf(project.liveUrl)}>
         <div className="build-stage aspect-[16/10]">
           <Screenshot
             project={project}
             device="desktop"
             alt={t('screenshotAlt', { title: project.title })}
-            sizes="(max-width: 768px) 94vw, 600px"
             priority={priority}
           />
           <BuildLine drawing={<Drawing slug={project.slug} />} />

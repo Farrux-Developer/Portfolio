@@ -115,7 +115,11 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           </div>
 
           {example && (
-            <aside data-reveal="rise" className="lg:col-span-5">
+            <aside
+              data-project={example.slug}
+              data-reveal="rise"
+              className="lg:col-span-5"
+            >
               <h2 className="text-base font-semibold text-soft">
                 {t('matchedCaseLabel')}
               </h2>
@@ -125,7 +129,6 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                     project={example}
                     device="desktop"
                     alt={tWork('screenshotAlt', { title: example.title })}
-                    sizes="(max-width: 1024px) 94vw, 480px"
                     priority
                   />
                 </div>

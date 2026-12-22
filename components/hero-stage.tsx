@@ -21,7 +21,7 @@ export async function HeroStage() {
   const t = await getTranslations('hero.stage');
 
   return (
-    <figure data-reveal="draw" data-shown>
+    <figure data-project={project.slug} data-reveal="draw" data-shown>
       <Dimension width={DESKTOP.width} className="mb-3" />
       <HeroScene
         address={addressOf(project.liveUrl)}
@@ -31,7 +31,6 @@ export async function HeroStage() {
             project={project}
             device="desktop"
             alt={t('desktopAlt')}
-            sizes="(max-width: 1024px) 94vw, 700px"
             priority
           />
         }
@@ -43,7 +42,6 @@ export async function HeroStage() {
               project={project}
               device="phone"
               alt={t('phoneAlt')}
-              sizes="(max-width: 1024px) 20vw, 150px"
             />
           </PhoneFrame>
           <Dimension width={PHONE.width} className="mt-3" />
