@@ -1,5 +1,6 @@
 import { createEnv } from '@t3-oss/env-nextjs';
 import { z } from 'zod';
+import { resolveSiteUrl } from './site-url';
 
 export const env = createEnv({
   server: {
@@ -64,9 +65,9 @@ export const env = createEnv({
 export const isPricingPublic = env.NEXT_PUBLIC_PRICING_PUBLIC === 'true';
 
 export function getCanonicalSiteUrl(): string {
-  return (
-    env.APP_URL ||
-    env.NEXT_PUBLIC_APP_URL ||
-    'https://portfolio-farrux2.vercel.app'
-  ).replace(/\/$/, '');
+  return resolveSiteUrl({
+    APP_URL: env.APP_URL,
+    NEXT_PUBLIC_APP_URL: env.NEXT_PUBLIC_APP_URL,
+    VERCEL_PROJECT_PRODUCTION_URL: process.env.VERCEL_PROJECT_PRODUCTION_URL,
+  });
 }
