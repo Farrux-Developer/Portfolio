@@ -9,12 +9,15 @@ import {
   Send,
 } from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
+import { CopyEmailButton } from '@/components/copy-email-button';
 import { Link } from '@/components/link';
+import { LocalClock } from '@/components/local-clock';
 import { RisingHeading } from '@/components/motion/rising-heading';
 import { ButtonLink } from '@/components/ui/button';
 import { MovingIcon } from '@/components/ui/moving-icon';
 import { siteConfig } from '@/config';
 import { richText } from '@/lib/rich-text';
+import { cn } from '@/lib/utils';
 
 /** Closes every page: how to reach me, then the drawing's title block. */
 export function Footer() {
@@ -77,9 +80,12 @@ async function Contact() {
         >
           {t('lead')}
         </p>
+        <div data-reveal="rise" style={{ '--order': 3 }} className="mt-10">
+          <LocalClock />
+        </div>
         <div
           data-reveal="rise"
-          style={{ '--order': 3 }}
+          style={{ '--order': 4 }}
           className="mt-10 border-t border-line pt-6"
         >
           <p className="text-soft">{t('clients')}</p>
@@ -100,34 +106,60 @@ async function Contact() {
         {channels.map(({ label, value, href, Icon }) => {
           const isFile = href.endsWith('.pdf');
           const opensNewTab = isFile || href.startsWith('http');
+          const isEmail = href === socials.email;
           return (
-            <li key={label}>
+            <li key={label} className="flex items-center gap-2 sm:gap-4">
               <a
                 href={href}
                 {...(opensNewTab && {
                   target: '_blank',
                   rel: 'noopener noreferrer',
                 })}
-                className="contact-row flex items-center gap-4 py-5"
+                className="contact-row flex min-w-0 flex-1 items-center gap-4 py-5"
               >
                 <Icon aria-hidden="true" className="size-5 shrink-0 text-faint" />
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm text-soft">{label}</span>
-                  <span className="block font-semibold wrap-anywhere sm:text-lg">
-                    {value}
+                  <span
+                    className={cn(
+                      'block font-semibold wrap-anywhere sm:text-lg',
+                      isEmail && 'max-sm:text-[0.9375rem] lg:text-base xl:text-lg'
+                    )}
+                  >
+                    {isEmail ? <EmailText address={value} /> : value}
                   </span>
                 </span>
                 <MovingIcon
                   icon={isFile ? Download : ArrowUpRight}
                   to={isFile ? 'down' : 'up-right'}
-                  className="size-5"
+                  className={cn('size-5', isEmail && 'max-sm:hidden lg:max-xl:hidden')}
                 />
               </a>
+              {isEmail && (
+                <CopyEmailButton
+                  labels={{
+                    copy: t('copy'),
+                    copied: t('copied'),
+                    description: t('copyEmail'),
+                  }}
+                />
+              )}
             </li>
           );
         })}
       </ul>
     </section>
+  );
+}
+
+/** On the narrowest phones the address breaks before the @, not in the middle of a word. */
+function EmailText({ address }: { address: string }) {
+  const [name, domain] = address.split('@');
+  return (
+    <>
+      {name}
+      <wbr />@{domain}
+    </>
   );
 }
 

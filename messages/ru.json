@@ -328,7 +328,16 @@
     "cvValue": "Скачать PDF",
     "clients": "Нужен сайт под заказ?",
     "clientsServices": "Смотреть услуги",
-    "clientsOrder": "Отправить бриф"
+    "clientsOrder": "Отправить бриф",
+    "copy": "Копировать",
+    "copied": "Скопировано",
+    "copyEmail": "Копировать адрес почты"
+  },
+  "clock": {
+    "label": "Сейчас в Ташкенте",
+    "same": "как и у вас",
+    "ahead": "на {hours, plural, one {# час} few {# часа} many {# часов} other {# часа}} больше, чем у вас",
+    "behind": "на {hours, plural, one {# час} few {# часа} many {# часов} other {# часа}} меньше, чем у вас"
   },
   "order": {
     "heading": "Оформите <em>заявку на сайт</em>",

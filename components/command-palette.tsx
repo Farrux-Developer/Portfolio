@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { usePathname, useRouter } from '@/i18n/navigation';
 import type { AppLocale } from '@/i18n/routing';
+import { useCopyEmail } from '@/components/use-copy-email';
 import { siteConfig } from '@/config';
 import { trackEvent } from '@/lib/analytics';
 import { runPageTransition } from '@/lib/page-transition';
@@ -86,7 +87,7 @@ export function CommandPalette({
   open: boolean;
   onOpenChange: (next: boolean) => void;
 }) {
-  const [copied, setCopied] = React.useState(false);
+  const { copied, copyEmail } = useCopyEmail();
   const tCmd = useTranslations('command');
   const tNav = useTranslations('nav');
   const router = useRouter();
@@ -108,17 +109,6 @@ export function CommandPalette({
     onOpenChange(false);
     if (locale !== currentLocale) {
       runPageTransition(() => router.replace(pathname, { locale }));
-    }
-  };
-
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(siteConfig.owner.email);
-      setCopied(true);
-      toast.success(tCmd('actions.copiedEmail'));
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      window.location.href = siteConfig.socials.email;
     }
   };
 
@@ -176,7 +166,9 @@ export function CommandPalette({
                   icon={copied ? Check : Copy}
                   label={tCmd(copied ? 'actions.copiedEmail' : 'actions.copyEmail')}
                   hint={siteConfig.owner.email}
-                  onSelect={copyEmail}
+                  onSelect={async () => {
+                    if (await copyEmail()) toast.success(tCmd('actions.copiedEmail'));
+                  }}
                 />
                 <PaletteItem
                   icon={isDark ? Sun : Moon}

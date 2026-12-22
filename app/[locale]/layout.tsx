@@ -81,8 +81,8 @@ export default async function LocaleLayout({
   }
 
   const tNav = await getTranslations('nav');
-  /* Only what the header and Ctrl+K need. /order and /services add their own. */
-  const { nav, command } = await getMessages();
+  /* Only what client components on every page need. /order and /services add their own. */
+  const { nav, command, clock } = await getMessages();
   const isVercelDeployment = process.env.VERCEL === '1';
 
   return (
@@ -96,7 +96,7 @@ export default async function LocaleLayout({
         <MotionScript />
       </head>
       <body className="min-h-screen bg-paper text-ink selection:bg-ink selection:text-paper">
-        <NextIntlClientProvider locale={locale} messages={{ nav, command }}>
+        <NextIntlClientProvider locale={locale} messages={{ nav, command, clock }}>
           <ThemeProvider>
             <MotionRoot />
             <a

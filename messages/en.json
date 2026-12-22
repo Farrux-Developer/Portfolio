@@ -328,7 +328,16 @@
     "cvValue": "Download the PDF",
     "clients": "Need a website built instead?",
     "clientsServices": "See services",
-    "clientsOrder": "Send a brief"
+    "clientsOrder": "Send a brief",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyEmail": "Copy email address"
+  },
+  "clock": {
+    "label": "Right now in Tashkent",
+    "same": "the same as yours",
+    "ahead": "{hours, plural, one {# hour} other {# hours}} ahead of you",
+    "behind": "{hours, plural, one {# hour} other {# hours}} behind you"
   },
   "order": {
     "heading": "Configure your <em>website order</em>",

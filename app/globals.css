@@ -413,6 +413,10 @@
     transform: none;
   }
 
+  .copy-icon {
+    animation: settle 0.4s var(--ease-settle);
+  }
+
   .dimension-rule {
     position: relative;
     flex: 1;

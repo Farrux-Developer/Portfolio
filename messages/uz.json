@@ -328,7 +328,16 @@
     "cvValue": "PDF yuklab olish",
     "clients": "Buyurtma asosida sayt kerakmi?",
     "clientsServices": "Xizmatlarni ko‘rish",
-    "clientsOrder": "Brif yuborish"
+    "clientsOrder": "Brif yuborish",
+    "copy": "Nusxalash",
+    "copied": "Nusxalandi",
+    "copyEmail": "Nusxalash: email manzili"
+  },
+  "clock": {
+    "label": "Hozir Toshkentda",
+    "same": "sizdagi bilan bir xil",
+    "ahead": "sizdan {hours} soat oldinda",
+    "behind": "sizdan {hours} soat orqada"
   },
   "order": {
     "heading": "Sayt uchun <em>buyurtmani sozlang</em>",
