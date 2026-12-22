@@ -16,4 +16,5 @@
 ## 3. Crawling, Security & Domain Hygiene
 - `app/robots.ts`: allows `/`, disallows `/api/` and `/admin`, references `${APP_URL}/sitemap.xml`.
 - Legacy routes `/projects` and `/projects/[slug]` permanently redirect (`308`) to `/work` and `/work/[slug]` in `next.config.ts`.
-- Pre-launch Deployment Protection blocker noted in `docs/OWNER-TODO.md` (`portfolio-farrux2.vercel.app` currently returns `302` SSO + `x-robots-tag: noindex`).
+- `lib/site-url.ts` decides the public address: `APP_URL` first, then the production domain Vercel reports. A localhost value is ignored on Vercel.
+- `app/[locale]/opengraph-image.tsx` draws one link preview per language at build time.

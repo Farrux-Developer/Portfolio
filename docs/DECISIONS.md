@@ -6,17 +6,29 @@
    - **Compatibility**: Preserved 308 permanent redirects from legacy `/projects` and `/projects/:slug` paths to `/work` and `/work/:slug`.
 
 2. **Fonts & Uzbek/Cyrillic Glyph Coverage**
-   - **Decision**: Use `Plus_Jakarta_Sans` (`latin`, `latin-ext`, `cyrillic-ext`), `Playfair_Display` (`latin`, `cyrillic`, `italic`), and `JetBrains_Mono` (`latin`, `cyrillic`) via `next/font/google` without passing `weight` arrays on variable fonts.
-   - **Rationale**: Variable fonts throw runtime crashes in `next/font/google` if explicit `weight` arrays mismatch; omitting `weight` loads variable axes reliably. Pairing `Plus Jakarta Sans` with italic `Playfair Display` preserves `CORE-CODE`'s architectural sans + editorial italic contrast while supporting English, Russian Cyrillic, and Uzbek Latin (`oʻ`, `gʻ`).
+   - **Decision**: `Plus_Jakarta_Sans`, italic `Playfair_Display` and `JetBrains_Mono` through `next/font/google`, plus a self-hosted Cyrillic cut of Manrope for Russian text. Only the Latin files are preloaded, and the Cyrillic one on `/ru`.
+   - **Rationale**: Plus Jakarta Sans has no basic Cyrillic, so Russian pages used to fall back to a system font. Manrope has the same proportions. The other subsets stay behind their `unicode-range` and load only when a page needs them.
 
 3. **Strict Truthfulness & `PRICING_PUBLIC` Feature Flag**
    - **Decision**: Default `NEXT_PUBLIC_PRICING_PUBLIC=false` in `config/pricing.config.ts` and omit all fabricated metrics and testimonials.
    - **Rationale**: Unapproved package numbers, fake response times, or invented quotes violate truthfulness rules. Keeping pure pricing/estimate math cleanly decoupled in `config/pricing.config.ts` allows instant activation via a single env flag once Farrux confirms final rates, while still rendering real step-by-step scope selection and package tiers (`"Get a quote"` / `"По запросу"` / `"So‘rov bo‘yicha"`).
 
 4. **Security & Order Delivery Pipeline (`app/actions/order.ts`)**
-   - **Decision**: Implement a Server Action pipeline with Zod validation, honeypot field, optional Cloudflare Turnstile verification, Upstash Redis (with in-memory sliding-window fallback) rate limiting, HTML-escaped Telegram Bot API messages (`parse_mode: 'HTML'`), direct delivery to `farruxwebsitedeveloper@gmail.com` with prefilled mailto links, one-click brief copying, optional standard SMTP (nodemailer), and optional Postgres persistence when `DATABASE_URL` is configured.
+   - **Decision**: Implement a Server Action pipeline with Zod validation, honeypot field, optional Cloudflare Turnstile verification, Upstash Redis (with in-memory sliding-window fallback) rate limiting, HTML-escaped Telegram Bot API messages (`parse_mode: 'HTML'`), direct delivery to `farruxwebsitedeveloper@gmail.com` with prefilled mailto links, one-click brief copying, and optional standard SMTP (nodemailer).
    - **Rationale**: Ensures `/order` works cleanly across zero-config previews and full production environments without exposing secrets, leaking PII in server logs, or crashing when optional third-party credentials are absent.
 
-5. **Real Visual Assets & Performance Budget**
-   - **Decision**: Capture live screenshots of `kinora-gilt.vercel.app`, `repo-audit-psi.vercel.app`, `umomax-premium-real-m3mk.bolt.host`, and `core-code-rho.vercel.app` using Playwright, optimize with `sharp` into `.avif` and `.webp`, and reserve Three.js/canvas work strictly as idle-loaded, pointer-fine, `hardwareConcurrency >= 6` desktop-only enhancement with clean CSS/SVG fallback.
-   - **Rationale**: Guarantees crisp visual authenticity across `/`, `/work/[slug]`, and case studies while hitting Lighthouse Performance >= 95 and LCP <= 1.8s on mobile.
+5. **Real Screens and Their Drawings**
+   - **Decision**: Show screenshots of the live projects, and trace each one as SVG data in `components/draft`. No canvas or WebGL.
+   - **Rationale**: The drawings carry the idea of the site and weigh a few kilobytes. A 3D scene would need a large library before it could show anything. The budget is a mobile Lighthouse performance score of 95 or more on every page.
+
+6. **CSS First for Motion**
+   - **Decision**: Reveals, the opening of the hero and page changes are CSS. Motion's hooks are used for two things: springs and scroll progress. They write CSS variables instead of React state.
+   - **Rationale**: The first screen moves before any script has loaded, and React has nothing to render while things move. Animated components from a library would have started after hydration.
+
+7. **Page Changes with the View Transitions API**
+   - **Decision**: `components/link.tsx` wraps the localized link and starts a view transition. If the next page takes longer than 450 ms, it appears without animation.
+   - **Rationale**: Next.js 15 has no stable support for it. The browser API degrades to a normal navigation where it is missing, and the time limit keeps a slow page from freezing the screen.
+
+8. **An Honest Receipt**
+   - **Decision**: The order form says an order was sent only when Telegram or email confirmed it. Otherwise it keeps the draft and offers a ready-to-send email.
+   - **Rationale**: Both channels are optional, so a preview without keys must not promise a reply to a message nobody received.

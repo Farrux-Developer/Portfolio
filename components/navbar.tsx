@@ -1,78 +1,71 @@
 'use client';
 
 import * as React from 'react';
-import { ArrowUpRight, Menu, Search, X } from 'lucide-react';
+import { FileText, Menu, Search, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { Link, usePathname } from '@/i18n/navigation';
+import { usePathname } from '@/i18n/navigation';
+import { Link } from '@/components/link';
 import { siteConfig } from '@/config';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { ThemeToggle } from '@/components/theme-toggle';
+import { ButtonLink } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+
+const iconButton =
+  'inline-flex h-9 items-center justify-center rounded-lg border border-line bg-card text-strong transition-colors duration-150 hover:border-ink hover:text-ink';
+
+function openCommandPalette() {
+  window.dispatchEvent(new Event('farrux-open-command'));
+}
 
 export function Navbar() {
   const t = useTranslations('nav');
   const pathname = usePathname();
   const [openForPath, setOpenForPath] = React.useState<string | null>(null);
   const mobileOpen = openForPath === pathname;
+  const closeMobile = () => setOpenForPath(null);
 
-  const toggleMobile = () =>
-    setOpenForPath((prev) => (prev === pathname ? null : pathname));
-
+  /* The contact section closes every page, so its link never leaves the page. */
   const navItems = [
-    { label: t('services'), href: '/services' },
     { label: t('work'), href: '/work' },
     { label: t('process'), href: '/#process' },
     { label: t('about'), href: '/about' },
+    { label: t('contact'), href: '#contact' },
   ];
 
-  const openCommandPalette = () => {
-    window.dispatchEvent(new Event('farrux-open-command'));
-  };
-
   return (
-    <header className="sticky top-0 z-50 h-16 border-b border-zinc-200/80 bg-white/90 backdrop-blur-md dark:border-zinc-800/80 dark:bg-[#09090B]/90">
-      <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:gap-8 lg:px-8">
-        {/* Zone 1: Clean single-line brand wordmark */}
+    <header className="site-header sticky top-0 z-50 border-b border-line bg-paper/85 backdrop-blur-md">
+      <div aria-hidden="true" className="scroll-progress" />
+      <div className="shell flex h-16 items-center justify-between gap-4">
         <Link
           href="/"
-          className="inline-flex shrink-0 items-center whitespace-nowrap font-display text-sm font-bold tracking-[0.16em] text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:text-white"
+          className="text-sm font-bold tracking-[0.16em] whitespace-nowrap text-ink"
         >
           {siteConfig.owner.shortBrand}
         </Link>
 
-        {/* Zone 2: Concise single-line text nav links */}
         <nav
           aria-label="Primary navigation"
           className="hidden items-center gap-7 md:flex"
         >
-          {navItems.map((item) => {
-            const isActive =
-              !item.href.includes('#') &&
-              (pathname === item.href || pathname.startsWith(`${item.href}/`));
+          {navItems.map(({ label, href }) => {
+            const isActive = pathname === href || pathname.startsWith(`${href}/`);
             return (
-              <Link
-                key={item.href}
-                href={item.href}
+              <NavLink
+                key={href}
+                href={href}
+                aria-current={pathname === href ? 'page' : undefined}
                 className={cn(
-                  'relative shrink-0 whitespace-nowrap py-1 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600',
-                  isActive
-                    ? 'text-zinc-950 dark:text-white'
-                    : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
+                  'underline-draw py-1 text-sm font-medium whitespace-nowrap transition-colors duration-150',
+                  isActive ? 'is-active text-ink' : 'text-soft hover:text-ink'
                 )}
               >
-                {item.label}
-                {isActive && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-0.5 h-0.5 bg-zinc-950 dark:bg-white"
-                  />
-                )}
-              </Link>
+                {label}
+              </NavLink>
             );
           })}
         </nav>
 
-        {/* Zone 3: Language, Theme, Command Trigger & Primary Order CTA */}
         <div className="flex shrink-0 items-center gap-2">
           <LanguageSwitcher />
 
@@ -81,34 +74,35 @@ export function Navbar() {
             onClick={openCommandPalette}
             aria-label={`⌘K — ${t('commandHint')}`}
             title={t('commandHint')}
-            className="hidden h-9 items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-2.5 font-mono text-xs text-zinc-600 transition-colors duration-150 hover:border-zinc-900 hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 lg:inline-flex dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-600 dark:hover:text-white"
+            className={cn(iconButton, 'hidden gap-1.5 px-2.5 font-mono text-xs lg:inline-flex')}
           >
-            <Search className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>⌘K</span>
+            <Search className="size-3.5" aria-hidden="true" />
+            ⌘K
           </button>
 
           <ThemeToggle />
 
-          <Link
-            href="/order"
-            className="hidden h-9 shrink-0 items-center gap-1.5 rounded-lg bg-zinc-950 px-3.5 text-xs font-semibold text-white whitespace-nowrap transition-colors duration-150 hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 sm:inline-flex dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+          <ButtonLink
+            href={siteConfig.owner.resumeUrl}
+            size="sm"
+            className="hidden rounded-lg sm:inline-flex"
           >
-            <span>{t('orderCta')}</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
+            <FileText className="size-3.5" aria-hidden="true" />
+            {t('cv')}
+          </ButtonLink>
 
           <button
             type="button"
-            onClick={toggleMobile}
+            onClick={() => setOpenForPath(mobileOpen ? null : pathname)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? t('closeMenu') : t('openMenu')}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-800 transition-colors hover:border-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 md:hidden dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
+            className={cn(iconButton, 'size-10 md:hidden')}
           >
             {mobileOpen ? (
-              <X className="h-5 w-5" aria-hidden="true" />
+              <X className="size-5" aria-hidden="true" />
             ) : (
-              <Menu className="h-5 w-5" aria-hidden="true" />
+              <Menu className="size-5" aria-hidden="true" />
             )}
           </button>
         </div>
@@ -117,41 +111,54 @@ export function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className="border-t border-zinc-200 bg-white px-4 py-4 shadow-lg md:hidden dark:border-zinc-800 dark:bg-[#09090B]"
+          className="border-t border-line bg-paper px-4 py-4 shadow-raised md:hidden"
         >
-          <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpenForPath(null)}
-                className="flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium text-zinc-800 transition-colors hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-900"
+          <nav
+            aria-label="Mobile navigation"
+            data-reveal="group"
+            data-shown
+            className="flex flex-col"
+          >
+            {navItems.map(({ label, href }) => (
+              <NavLink
+                key={href}
+                href={href}
+                onClick={closeMobile}
+                className="flex min-h-12 items-center border-b border-line px-1 text-lg font-semibold text-ink"
               >
-                {item.label}
-              </Link>
+                {label}
+              </NavLink>
             ))}
             <button
               type="button"
               onClick={() => {
-                setOpenForPath(null);
+                closeMobile();
                 openCommandPalette();
               }}
-              className="flex min-h-[44px] items-center gap-2 rounded-lg px-3 text-left text-base font-medium text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-900"
+              className="flex min-h-12 items-center gap-2.5 px-1 text-left font-medium text-soft"
             >
-              <Search className="h-4 w-4" aria-hidden="true" />
-              <span>{t('commandHint')}</span>
+              <Search className="size-4" aria-hidden="true" />
+              {t('commandHint')}
             </button>
-            <Link
-              href="/order"
-              onClick={() => setOpenForPath(null)}
-              className="mt-2 flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-zinc-950 px-4 py-2.5 text-sm font-semibold text-white dark:bg-white dark:text-zinc-950"
+            <ButtonLink
+              href={siteConfig.owner.resumeUrl}
+              onClick={closeMobile}
+              className="mt-2"
             >
-              <span>{t('orderCta')}</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+              <FileText className="size-4" aria-hidden="true" />
+              {t('cv')}
+            </ButtonLink>
           </nav>
         </div>
       )}
     </header>
+  );
+}
+
+function NavLink({ href, ...props }: React.ComponentProps<'a'> & { href: string }) {
+  return href.startsWith('#') ? (
+    <a href={href} {...props} />
+  ) : (
+    <Link href={href} {...props} />
   );
 }

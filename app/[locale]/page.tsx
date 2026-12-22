@@ -1,76 +1,40 @@
 import type { Metadata } from 'next';
-import { hasLocale } from 'next-intl';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { routing } from '@/i18n/routing';
-import type { LocaleCode } from '@/config';
+import { setRequestLocale } from 'next-intl/server';
+import { AboutTeaser } from '@/components/about-teaser';
+import { FactsStrip } from '@/components/facts-strip';
+import { FeaturedWork } from '@/components/featured-work';
+import { HomeHero } from '@/components/home-hero';
+import { JsonLd } from '@/components/json-ld';
+import { LabGrid } from '@/components/lab-grid';
+import { ProcessSection } from '@/components/process-section';
+import { toLocale, type LocalePageProps } from '@/lib/locale';
 import {
   buildCanonicalAlternates,
   buildPersonSchema,
   buildWebsiteSchema,
 } from '@/lib/seo';
-import { HomeHero } from '@/components/home-hero';
-import { ProofStrip } from '@/components/proof-strip';
-import { ServicesBento } from '@/components/services-bento';
-import { FeaturedWork } from '@/components/featured-work';
-import { ProcessSection } from '@/components/process-section';
-import { PackagesTeaser } from '@/components/packages-teaser';
-import { AboutTeaser } from '@/components/about-teaser';
-import { LabGrid } from '@/components/lab-grid';
-import { FaqSection } from '@/components/faq-section';
 
+/* The title and description come from the layout. */
 export async function generateMetadata({
   params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  const resolvedLocale: LocaleCode = hasLocale(routing.locales, locale)
-    ? (locale as LocaleCode)
-    : 'en';
-  const tMeta = await getTranslations({
-    locale: resolvedLocale,
-    namespace: 'meta',
-  });
-
-  return {
-    title: tMeta('homeTitle'),
-    description: tMeta('siteDescription'),
-    alternates: buildCanonicalAlternates(resolvedLocale, '/'),
-  };
+}: LocalePageProps): Promise<Metadata> {
+  const locale = toLocale((await params).locale);
+  return { alternates: buildCanonicalAlternates(locale, '/') };
 }
 
-export default async function HomePage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  const { locale } = await params;
-  const resolvedLocale: LocaleCode = hasLocale(routing.locales, locale)
-    ? (locale as LocaleCode)
-    : 'en';
-
-  setRequestLocale(resolvedLocale);
-
-  const structuredData = [
-    buildPersonSchema(resolvedLocale),
-    buildWebsiteSchema(),
-  ];
+export default async function HomePage({ params }: LocalePageProps) {
+  const locale = toLocale((await params).locale);
+  setRequestLocale(locale);
 
   return (
     <>
       <HomeHero />
-      <ProofStrip />
-      <ServicesBento />
+      <FactsStrip />
       <FeaturedWork />
       <ProcessSection />
-      <PackagesTeaser />
       <AboutTeaser />
       <LabGrid />
-      <FaqSection />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
+      <JsonLd data={[buildPersonSchema(locale), buildWebsiteSchema()]} />
     </>
   );
 }

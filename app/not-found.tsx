@@ -1,35 +1,24 @@
 import Link from 'next/link';
 import './globals.css';
 
+/** Addresses outside every language, so there are no translations to use. */
 export default function GlobalNotFound() {
   return (
     <html lang="en">
-      <body className="flex min-h-screen items-center justify-center bg-[#FCFBF9] px-4 text-zinc-950">
-        <div className="max-w-md rounded-3xl border border-zinc-200 bg-white p-8 text-center">
-          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-zinc-500">
-            404
+      <body className="flex min-h-screen items-center justify-center bg-sheet px-4 text-ink">
+        <main className="max-w-md">
+          <p className="font-mono text-sm text-faint">404</p>
+          <h1 className="mt-3 text-title font-bold">Page not found</h1>
+          <p className="mt-4 text-soft">
+            The page may have moved, or the address has a typo.
           </p>
-          <h1 className="mt-2 font-sans text-2xl font-bold tracking-tight">
-            Page not found
-          </h1>
-          <p className="mt-3 text-sm text-zinc-600">
-            Return to the portfolio homepage or configure a website order.
-          </p>
-          <div className="mt-6 flex justify-center gap-3">
-            <Link
-              href="/"
-              className="inline-flex min-h-[42px] items-center rounded-xl bg-zinc-950 px-5 py-2 text-sm font-semibold text-white"
-            >
-              Home
-            </Link>
-            <Link
-              href="/order"
-              className="inline-flex min-h-[42px] items-center rounded-xl border border-zinc-300 px-5 py-2 text-sm font-medium text-zinc-900"
-            >
-              Order a website
-            </Link>
-          </div>
-        </div>
+          <Link
+            href="/"
+            className="mt-8 inline-flex min-h-11 items-center rounded-xl bg-ink px-5 text-sm font-semibold text-paper"
+          >
+            Go to the home page
+          </Link>
+        </main>
       </body>
     </html>
   );

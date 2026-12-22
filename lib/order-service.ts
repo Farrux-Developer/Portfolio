@@ -6,9 +6,11 @@ import {
   formatOrderEmailText,
   formatTelegramOrderHtml,
   generateOrderReference,
+} from '@/lib/order-helpers';
+import {
   orderSubmissionSchema,
   type OrderSubmissionInput,
-} from '@/lib/order-helpers';
+} from '@/lib/order-schema';
 
 export type OrderActionResult =
   | {

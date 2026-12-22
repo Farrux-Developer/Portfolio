@@ -1,5 +1,6 @@
 import { createEnv } from '@t3-oss/env-nextjs';
 import { z } from 'zod';
+import { resolveSiteUrl } from './site-url';
 
 export const env = createEnv({
   server: {
@@ -20,7 +21,6 @@ export const env = createEnv({
     TURNSTILE_SECRET_KEY: z.string().min(1).optional(),
     UPSTASH_REDIS_REST_URL: z.string().url().optional(),
     UPSTASH_REDIS_REST_TOKEN: z.string().min(1).optional(),
-    DATABASE_URL: z.string().min(1).optional(),
     NODE_ENV: z.enum(['development', 'test', 'production']).optional(),
   },
   client: {
@@ -47,7 +47,6 @@ export const env = createEnv({
     TURNSTILE_SECRET_KEY: process.env.TURNSTILE_SECRET_KEY || undefined,
     UPSTASH_REDIS_REST_URL: process.env.UPSTASH_REDIS_REST_URL || undefined,
     UPSTASH_REDIS_REST_TOKEN: process.env.UPSTASH_REDIS_REST_TOKEN || undefined,
-    DATABASE_URL: process.env.DATABASE_URL || undefined,
     NODE_ENV: process.env.NODE_ENV,
     NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL || undefined,
     NEXT_PUBLIC_PRICING_PUBLIC:
@@ -64,9 +63,9 @@ export const env = createEnv({
 export const isPricingPublic = env.NEXT_PUBLIC_PRICING_PUBLIC === 'true';
 
 export function getCanonicalSiteUrl(): string {
-  return (
-    env.APP_URL ||
-    env.NEXT_PUBLIC_APP_URL ||
-    'https://portfolio-farrux2.vercel.app'
-  ).replace(/\/$/, '');
+  return resolveSiteUrl({
+    APP_URL: env.APP_URL,
+    NEXT_PUBLIC_APP_URL: env.NEXT_PUBLIC_APP_URL,
+    VERCEL_PROJECT_PRODUCTION_URL: process.env.VERCEL_PROJECT_PRODUCTION_URL,
+  });
 }

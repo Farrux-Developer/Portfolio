@@ -1,141 +1,201 @@
 import {
+  ArrowRight,
   ArrowUpRight,
+  Download,
+  FileText,
   Github,
   Linkedin,
   Mail,
-  MessageCircle,
   Send,
-  Youtube,
 } from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
-import { Link } from '@/i18n/navigation';
-import { siteConfig, type LocaleCode } from '@/config';
+import { Link } from '@/components/link';
+import { RisingHeading } from '@/components/motion/rising-heading';
+import { ButtonLink } from '@/components/ui/button';
+import { MovingIcon } from '@/components/ui/moving-icon';
+import { siteConfig } from '@/config';
+import { richText } from '@/lib/rich-text';
 
-export async function Footer() {
-  const locale = (await getLocale()) as LocaleCode;
-  const tFooter = await getTranslations('footer');
-  const tNav = await getTranslations('nav');
-  const tCta = await getTranslations('ctaBanner');
+/** Closes every page: how to reach me, then the drawing's title block. */
+export function Footer() {
+  return (
+    <footer
+      data-tone="ink"
+      className="relative isolate overflow-hidden rounded-t-[2rem] bg-paper text-ink sm:rounded-t-[2.75rem]"
+    >
+      <div aria-hidden="true" className="drafting-grid absolute inset-0 -z-10" />
+      <div aria-hidden="true" className="glow -top-[30rem] left-[-12%] -z-10" />
+      <div className="shell">
+        <Contact />
+        <TitleBlock />
+      </div>
+    </footer>
+  );
+}
 
-  const ownerName =
-    locale === 'ru'
-      ? siteConfig.owner.nameRu
-      : locale === 'uz'
-        ? siteConfig.owner.nameUz
-        : siteConfig.owner.nameEn;
+async function Contact() {
+  const t = await getTranslations('contact');
+  const { owner, socials } = siteConfig;
 
-  const socials = [
-    { label: 'GitHub', href: siteConfig.socials.github, Icon: Github },
-    { label: 'LinkedIn', href: siteConfig.socials.linkedin, Icon: Linkedin },
-    { label: 'Telegram', href: siteConfig.socials.telegramDm, Icon: Send },
-    { label: 'YouTube', href: siteConfig.socials.youtube, Icon: Youtube },
-    { label: 'WhatsApp', href: siteConfig.owner.whatsappHref, Icon: MessageCircle },
-    { label: 'Email', href: siteConfig.socials.email, Icon: Mail },
+  const channels = [
+    { label: t('email'), value: owner.email, href: socials.email, Icon: Mail },
+    {
+      label: t('telegram'),
+      value: owner.telegramUsername,
+      href: socials.telegramDm,
+      Icon: Send,
+    },
+    {
+      label: t('linkedin'),
+      value: owner.linkedinUsername,
+      href: socials.linkedin,
+      Icon: Linkedin,
+    },
+    {
+      label: t('github'),
+      value: owner.githubUsername,
+      href: socials.github,
+      Icon: Github,
+    },
+    { label: t('cv'), value: t('cvValue'), href: owner.resumeUrl, Icon: FileText },
   ];
 
   return (
-    <footer className="relative z-10 border-t border-zinc-200 bg-white pt-20 pb-12 dark:border-zinc-800 dark:bg-[#09090B]">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Monumental editorial CTA echoing CORE-CODE */}
-        <div className="mx-auto mb-16 max-w-3xl text-center">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
-            {tCta('kicker')}
-          </p>
-          <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-zinc-950 sm:text-5xl dark:text-white">
-            {tCta('headingBefore')}
-            <span className="font-serif font-normal italic text-zinc-700 dark:text-zinc-300">
-              {tCta('headingItalic')}
-            </span>
-            {tCta('headingAfter')}
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-zinc-400">
-            {tCta('body')}
-          </p>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/order"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-zinc-950 px-7 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
-            >
-              <span>{tCta('primary')}</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <a
-              href={siteConfig.socials.telegramDm}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-zinc-300 bg-white px-6 py-3 text-sm font-medium text-zinc-800 transition-colors duration-150 hover:border-zinc-950 hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-500"
-            >
-              <Send className="h-4 w-4" aria-hidden="true" />
-              <span>{tCta('secondary')}</span>
-            </a>
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="grid grid-cols-1 gap-14 pt-20 pb-20 sm:pt-28 sm:pb-28 lg:grid-cols-12 lg:gap-16"
+    >
+      <div className="lg:col-span-6">
+        <RisingHeading id="contact-heading" className="text-title font-bold">
+          {t.rich('heading', richText)}
+        </RisingHeading>
+        <p
+          data-reveal="rise"
+          style={{ '--order': 2 }}
+          className="mt-6 max-w-[46ch] text-lead text-strong"
+        >
+          {t('lead')}
+        </p>
+        <div
+          data-reveal="rise"
+          style={{ '--order': 3 }}
+          className="mt-10 border-t border-line pt-6"
+        >
+          <p className="text-soft">{t('clients')}</p>
+          <div className="mt-1 flex flex-wrap gap-x-7">
+            <ButtonLink href="/services" variant="quiet">
+              {t('clientsServices')}
+              <MovingIcon icon={ArrowRight} />
+            </ButtonLink>
+            <ButtonLink href="/order" variant="quiet">
+              {t('clientsOrder')}
+              <MovingIcon icon={ArrowRight} />
+            </ButtonLink>
           </div>
-        </div>
-
-        <div className="grid gap-8 border-t border-zinc-200 pt-10 md:grid-cols-12 dark:border-zinc-800">
-          <div className="md:col-span-4">
-            <p className="font-display text-sm font-bold tracking-[0.16em] text-zinc-950 dark:text-white">
-              {siteConfig.owner.shortBrand}
-            </p>
-            <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-              {ownerName}
-            </p>
-            <p className="mt-1 font-mono text-xs text-zinc-500 dark:text-zinc-400">
-              {tFooter('tagline')}
-            </p>
-          </div>
-
-          <div className="md:col-span-4">
-            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-              {tFooter('navHeading')}
-            </p>
-            <nav aria-label="Footer navigation" className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-              <Link href="/services" className="text-zinc-700 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white">
-                {tNav('services')}
-              </Link>
-              <Link href="/work" className="text-zinc-700 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white">
-                {tNav('work')}
-              </Link>
-              <Link href="/about" className="text-zinc-700 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white">
-                {tNav('about')}
-              </Link>
-              <Link href="/order" className="text-zinc-700 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white">
-                {tNav('orderCta')}
-              </Link>
-              <Link href="/privacy" className="text-zinc-700 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white">
-                {tFooter('privacy')}
-              </Link>
-            </nav>
-          </div>
-
-          <div className="md:col-span-4">
-            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-              {tFooter('connectHeading')}
-            </p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {socials.map(({ label, href, Icon }) => {
-                const isExternal = href.startsWith('http');
-                return (
-                  <a
-                    key={label}
-                    href={href}
-                    target={isExternal ? '_blank' : undefined}
-                    rel={isExternal ? 'noopener noreferrer' : undefined}
-                    aria-label={label}
-                    title={label}
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-700 transition-colors hover:border-zinc-900 hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-600 dark:hover:text-white"
-                  >
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-10 border-t border-zinc-200/80 pt-6 text-center text-xs text-zinc-500 md:text-left dark:border-zinc-800/80 dark:text-zinc-400">
-          © {new Date().getFullYear()} {tFooter('rights')}
         </div>
       </div>
-    </footer>
+
+      <ul data-reveal="rules" className="ruled [--rule:var(--line)] lg:col-span-6">
+        {channels.map(({ label, value, href, Icon }) => {
+          const isFile = href.endsWith('.pdf');
+          const opensNewTab = isFile || href.startsWith('http');
+          return (
+            <li key={label}>
+              <a
+                href={href}
+                {...(opensNewTab && {
+                  target: '_blank',
+                  rel: 'noopener noreferrer',
+                })}
+                className="contact-row flex items-center gap-4 py-5"
+              >
+                <Icon aria-hidden="true" className="size-5 shrink-0 text-faint" />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm text-soft">{label}</span>
+                  <span className="block font-semibold wrap-anywhere sm:text-lg">
+                    {value}
+                  </span>
+                </span>
+                <MovingIcon
+                  icon={isFile ? Download : ArrowUpRight}
+                  to={isFile ? 'down' : 'up-right'}
+                  className="size-5"
+                />
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+async function TitleBlock() {
+  const t = await getTranslations('footer');
+  const tNav = await getTranslations('nav');
+  const locale = await getLocale();
+  const { owner, socials } = siteConfig;
+
+  const pages = [
+    { label: t('home'), href: '/' },
+    { label: tNav('work'), href: '/work' },
+    { label: tNav('about'), href: '/about' },
+    { label: tNav('services'), href: '/services' },
+    { label: t('order'), href: '/order' },
+    { label: t('privacy'), href: '/privacy' },
+  ];
+  const elsewhere = [
+    { label: 'YouTube', href: socials.youtube },
+    { label: t('channel'), href: socials.telegramChannel },
+    { label: 'WhatsApp', href: owner.whatsappHref },
+    { label: t('call'), href: owner.phoneHref },
+  ];
+  const linkClass = 'underline-draw inline-block py-1 text-strong hover:text-ink';
+
+  return (
+    <div className="mb-6 grid overflow-hidden rounded-t-2xl rounded-b-[1.6rem] border border-line text-sm sm:mb-8 md:grid-cols-[1.2fr_1fr_1.6fr]">
+      <div className="border-line p-5 max-md:border-b md:border-r">
+        <p className="text-faint">{t('drawnBy')}</p>
+        <p className="mt-1.5 text-base font-semibold">{owner.name[locale]}</p>
+        <p className="text-soft">{t('role')}</p>
+        <p className="mt-5 text-faint">{t('location')}</p>
+        <p className="mt-1.5 text-strong">{owner.location[locale]}</p>
+      </div>
+      <div className="border-line p-5 max-md:border-b md:border-r">
+        <p className="text-faint">{t('connectHeading')}</p>
+        <ul className="mt-1.5">
+          {elsewhere.map(({ label, href }) => (
+            <li key={label}>
+              <a
+                href={href}
+                {...(href.startsWith('http') && {
+                  target: '_blank',
+                  rel: 'noopener noreferrer',
+                })}
+                className={linkClass}
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <nav aria-label={t('navHeading')} className="p-5">
+        <p className="text-faint">{t('navHeading')}</p>
+        <ul className="mt-1.5 grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-x-6">
+          {pages.map(({ label, href }) => (
+            <li key={href}>
+              <Link href={href} className={linkClass}>
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <p className="border-t border-line px-5 py-4 text-faint md:col-span-3">
+        © {new Date().getFullYear()} {owner.name[locale]}. {t('rights')}
+      </p>
+    </div>
   );
 }

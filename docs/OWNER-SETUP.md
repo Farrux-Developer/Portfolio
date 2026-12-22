@@ -1,6 +1,6 @@
 # Owner Setup Guide (`OWNER-SETUP.md`)
 
-Follow these steps to enable live notifications, bot protection, and custom-domain SEO on production. All variables are safe to leave blank during local previews — the app degrades gracefully and reports exact delivery status without leaking secrets.
+Follow these steps to enable live notifications, bot protection, and custom-domain SEO on production. Add keys in Vercel -> Project Settings -> Environment Variables. For local work, use `.env.local`, which Git ignores. All variables are safe to leave blank during local previews — the app degrades gracefully and reports exact delivery status without leaking secrets.
 
 ## 1. Telegram Order Alerts (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`)
 1. Message `@BotFather` on Telegram -> `/newbot` -> copy the generated HTTP API token into `TELEGRAM_BOT_TOKEN`.
@@ -19,13 +19,14 @@ Follow these steps to enable live notifications, bot protection, and custom-doma
 
 ## 4. Upstash Redis Rate Limiting (`UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`)
 1. Create a free serverless Redis DB on [Upstash](https://console.upstash.com/).
-2. Copy the REST URL and REST Token into `.env` / Vercel Environment Variables.
+2. Copy the REST URL and REST Token into Vercel Environment Variables.
 3. When unset, the Server Action falls back to an in-memory sliding-window limiter (5 submissions / 15 min per IP).
 
 ## 5. Custom Domain & Deployment Protection
 1. In Vercel -> Project Settings -> Deployment Protection, switch protection to **Preview Deployments Only** so Googlebot, Yandexbot, and clients can access Production cleanly.
-2. Connect your custom domain, set `APP_URL` and `NEXT_PUBLIC_APP_URL` to `https://yourdomain.com`, and verify ownership in Google Search Console & Yandex Webmaster.
+2. Connect your custom domain in Vercel. Canonical links, the sitemap and link previews follow it after the next deployment. Set `APP_URL` only when the site runs outside Vercel.
+3. Verify ownership in Google Search Console & Yandex Webmaster.
 
 ## 6. Turning On Public Pricing (`NEXT_PUBLIC_PRICING_PUBLIC`)
 1. Open `config/pricing.config.ts` and adjust the base prices, multipliers, add-on prices, and `USD_TO_UZS_RATE`.
-2. Set `NEXT_PUBLIC_PRICING_PUBLIC="true"` in `.env` / Vercel Settings. Until enabled, all UI packages and calculator screens display `"Get a quote"` / `"По запросу"` / `"So‘rov bo‘yicha"`.
+2. Set `NEXT_PUBLIC_PRICING_PUBLIC="true"` in Vercel Settings. Until enabled, all UI packages and calculator screens display `"Get a quote"` / `"По запросу"` / `"So‘rov bo‘yicha"`.

@@ -1,4 +1,4 @@
-import test from 'node:test';
+import { test } from 'vitest';
 import assert from 'node:assert/strict';
 import {
   calculateOrderEstimate,
@@ -11,8 +11,8 @@ import {
   formatOrderEmailText,
   formatTelegramOrderHtml,
   generateOrderReference,
-  orderSubmissionSchema,
 } from './order-helpers';
+import { orderSubmissionSchema } from './order-schema';
 import { buildCanonicalAlternates, buildLocalizedPath } from './seo';
 
 test('calculateOrderEstimate scales pricing and delivery timeline by tier & integrations', () => {

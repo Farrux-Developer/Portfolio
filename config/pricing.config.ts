@@ -1,28 +1,36 @@
-export type ProjectTypeId =
-  | 'landing-page'
-  | 'business-website'
-  | 'web-app-dashboard'
-  | 'payments-integration'
-  | 'data-automation';
+/* Every choice in the order form. The form, the schema and the prices share these lists. */
+export const PROJECT_TYPES = [
+  'landing-page',
+  'business-website',
+  'web-app-dashboard',
+  'payments-integration',
+  'data-automation',
+] as const;
+export const DESIGN_TIERS = ['essential', 'interactive', 'flagship-3d'] as const;
+export const TIMELINES = ['flexible', 'standard', 'priority'] as const;
+export const INTEGRATIONS = [
+  'multilang',
+  'payme-click',
+  'cms-admin',
+  'excel-sync',
+  'seo-analytics',
+  'telegram-bot',
+] as const;
+export const BUDGET_BRACKETS = [
+  'under-1k',
+  '1k-3k',
+  '3k-7k',
+  '7k-plus',
+  'unsure',
+] as const;
+export const CURRENCIES = ['USD', 'UZS'] as const;
 
-export type DesignTierId = 'essential' | 'interactive' | 'flagship-3d';
-export type TimelineTierId = 'flexible' | 'standard' | 'priority';
-export type OrderIntegrationId =
-  | 'multilang'
-  | 'payme-click'
-  | 'cms-admin'
-  | 'excel-sync'
-  | 'seo-analytics'
-  | 'telegram-bot';
-
-export type BudgetBracketId =
-  | 'under-1k'
-  | '1k-3k'
-  | '3k-7k'
-  | '7k-plus'
-  | 'unsure';
-
-export type DisplayCurrency = 'USD' | 'UZS';
+export type ProjectTypeId = (typeof PROJECT_TYPES)[number];
+export type DesignTierId = (typeof DESIGN_TIERS)[number];
+export type TimelineTierId = (typeof TIMELINES)[number];
+export type OrderIntegrationId = (typeof INTEGRATIONS)[number];
+export type BudgetBracketId = (typeof BUDGET_BRACKETS)[number];
+export type DisplayCurrency = (typeof CURRENCIES)[number];
 
 // TODO(owner): Confirm actual USD -> UZS reference rate and base package prices before enabling NEXT_PUBLIC_PRICING_PUBLIC=true.
 export const PRICING_CONFIG = {

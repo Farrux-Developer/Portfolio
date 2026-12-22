@@ -32,28 +32,21 @@ export function buildCanonicalAlternates(
 
 export function buildPersonSchema(locale: LocaleCode) {
   const baseUrl = getCanonicalSiteUrl();
-  const name =
-    locale === 'ru'
-      ? siteConfig.owner.nameRu
-      : locale === 'uz'
-        ? siteConfig.owner.nameUz
-        : siteConfig.owner.nameEn;
-
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
     '@id': `${baseUrl}/#person`,
-    name,
-    alternateName: [siteConfig.owner.nameEn, siteConfig.owner.githubUsername],
+    name: siteConfig.owner.name[locale],
+    alternateName: [siteConfig.owner.name.en, siteConfig.owner.githubUsername],
     url: baseUrl,
     email: siteConfig.owner.email,
-    jobTitle: 'Full-Stack Web Developer & Architect',
+    jobTitle: 'Full-stack developer',
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Tashkent',
       addressCountry: 'UZ',
     },
-    knowsAbout: siteConfig.techMarquee,
+    knowsAbout: siteConfig.stack,
     sameAs: [
       siteConfig.socials.github,
       siteConfig.socials.linkedin,
@@ -70,7 +63,7 @@ export function buildWebsiteSchema() {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     '@id': `${baseUrl}/#website`,
-    name: `${siteConfig.owner.shortBrand} — ${siteConfig.owner.nameEn}`,
+    name: `${siteConfig.owner.shortBrand} — ${siteConfig.owner.name.en}`,
     url: baseUrl,
     inLanguage: ['en', 'ru', 'uz'],
     publisher: {

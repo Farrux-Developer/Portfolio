@@ -1,41 +1,67 @@
-# Farrux Igamberdiev — Full-Stack Developer Portfolio
+# Farrux Igamberdiev, full-stack developer
 
-Production portfolio and website-intake platform built with **Next.js App Router**, **React 19**, **TypeScript (strict mode)**, **Tailwind CSS v4**, **next-intl** (`en`, `ru`, `uz`), and **Zod**.
+My portfolio: selected projects with case studies, and a small order form for website clients.
+It is a production Next.js app in three languages, and the code is meant to be read.
 
-## Featured Case Studies & Repositories
+**[Open the site](https://portfolio-eaxi.vercel.app)** · [English](https://portfolio-eaxi.vercel.app) · [Русский](https://portfolio-eaxi.vercel.app/ru) · [O‘zbekcha](https://portfolio-eaxi.vercel.app/uz)
 
-- **Kinora** — Cinema & series discovery platform (`Next.js`, `React 19`, `PostgreSQL`, `Prisma`, `NextAuth`, `Three.js`, `Lenis`, `Zod`)
-- **RepoAudit** — AI-assisted repository architecture auditor (`Next.js`, `TypeScript`, `Tailwind CSS`, `Gemini API`, `Zod`, `Node Test Runner`)
-- **UMOMAX** — Multilingual commercial web experience (`React 19`, `TypeScript`, `GSAP`, `Lenis`, `Framer Motion`, `i18next`)
-- **CORE-CODE** — Swiss-grid agency design system (`React 19`, `TypeScript`, `Tailwind CSS v4`, `Motion`)
+![The home page: a website that is half technical drawing and half finished page](docs/preview.webp)
 
-## Configuration & Content Architecture
+## What to look at
 
-- `config/index.ts` — Owner profile, contact metadata (`farruxwebsitedeveloper@gmail.com`, `@farrux_igamberdiev`), service definitions, and project repositories.
-- `config/pricing.config.ts` — Pricing brackets, timelines, and order estimate calculation logic.
-- `messages/{en,ru,uz}.json` — Localized UI copy, case studies, service descriptions, and order wizard labels.
-- `lib/order-service.ts` & `app/api/order/route.ts` — Validated, rate-limited website order processing with prefilled mailto generation, clipboard brief copy, direct delivery to `farruxwebsitedeveloper@gmail.com` (`ORDER_TO_EMAIL`), optional standard SMTP (via nodemailer), and optional Telegram Bot alerts.
-- `public/Farrux-CV.pdf` — Printable one-page PDF resume linked from the About and hero views.
+**A page that builds itself.** The hero is a real project, traced as a line drawing. The lines draw themselves, then a line sweeps across and leaves the finished website behind it. You can move that line with the mouse, a finger or the arrow keys. Further down, every project is built from its own drawing as you scroll.
 
-## Local Development
+**Motion that costs little.** Most of it is CSS. JavaScript only writes a few CSS variables, so React never renders during an animation. Page changes use the browser's View Transitions. Visitors who prefer reduced motion, print the page or block scripts get the finished page. See [`app/motion.css`](app/motion.css) and [`components/motion`](components/motion).
+
+**Three languages, rendered on the server.** English, Russian and Uzbek each have their own addresses, titles, link previews and structured data. Message keys are typed, and a test fails when a translation is missing.
+
+**An order form that does not lose a brief.** The draft survives a reload. The server checks every order again with Zod, and a hidden field, a rate limit and optional Turnstile keep bots out. Orders arrive by Telegram and email. If nothing could be delivered, the visitor gets a ready-to-send email instead of a false success message.
+
+## Stack
+
+Next.js 15 (App Router) · React 19 · TypeScript in strict mode · Tailwind CSS 4 · Motion · next-intl · Zod · Vitest
+
+## Quality
+
+| Check | Result |
+| --- | --- |
+| Lighthouse, mobile | 97 to 100 for performance, 100 for accessibility and best practices, on every type of page (local production build) |
+| Accessibility | no axe violations on any type of page, in light and dark mode |
+| Layout | no overflow or cut-off text from 320 to 1440 px, in all three languages |
+
+CI runs the type check, the linter, the unit tests and a production build on every pull request.
+
+## Run it
+
+You need [Bun](https://bun.sh) and Node.js 22.
 
 ```bash
 bun install
-cp .env.example .env.local
 bun run dev
 ```
 
-Run typechecking, unit tests, linting, and production build checks:
+The site works without any configuration. To receive orders, copy `.env.example` to `.env.local` and fill in what you need. `.env.local` stays out of Git. Production keys belong in the hosting settings.
 
 ```bash
-bun run typecheck
-npx --yes tsx --test lib/order-and-pricing.test.ts
-bun run lint
-NODE_ENV=production bun run build
+bun run check   # types, linter and unit tests
+bun run build   # production build
 ```
 
-## Vercel Deployment Checklist
+## Where things are
 
-1. **Configure Environment Variables**: Set `APP_URL`, `NEXT_PUBLIC_APP_URL`, `ORDER_TO_EMAIL=farruxwebsitedeveloper@gmail.com`, and optional SMTP (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`) / Telegram / Turnstile / Upstash keys in Vercel.
-2. **Deploy via GitHub**: Connect the repository (`Framework Preset: Next.js`) with zero custom build overrides.
-3. **Verify Routes & Delivery**: Test `/`, `/work/kinora`, `/order`, `POST /api/order`, `/sitemap.xml`, `/robots.txt`, and `/opengraph-image`.
+| Path | What it holds |
+| --- | --- |
+| `app/[locale]` | Pages, layout, 404 and link preview image |
+| `app/globals.css`, `app/motion.css` | Colours by role, type sizes, shared styles and all animation |
+| `components/draft` | The drawings: the house, the project wireframes, dimension lines and frames |
+| `components/motion` | The few parts of the motion that need JavaScript |
+| `components/order`, `lib/order-*`, `app/actions` | The order form and its delivery |
+| `components/ui` | Buttons, cards, headings, form fields |
+| `config` | Projects, contact details, services and prices |
+| `messages` | All text in English, Russian and Uzbek |
+
+More: [design notes](docs/design-dna.md) · [decisions](docs/DECISIONS.md) · [search engines](docs/SEO.md) · [setup](docs/OWNER-SETUP.md)
+
+## Contact
+
+[farruxwebsitedeveloper@gmail.com](mailto:farruxwebsitedeveloper@gmail.com) · [Telegram](https://t.me/farrux_igamberdiev) · [LinkedIn](https://www.linkedin.com/in/farrux-igamberdiev-64186a430)

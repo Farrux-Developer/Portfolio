@@ -3,10 +3,10 @@ import { siteConfig } from '@/config';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${siteConfig.owner.nameEn} — Full-Stack Web Architect`,
+    name: `${siteConfig.owner.name.en}, full-stack developer`,
     short_name: siteConfig.owner.shortBrand,
     description:
-      'Websites, custom Next.js apps, Payme/Click payment flows, and data automation portals by Farrux Igamberdiev.',
+      'Projects, code and case studies by Farrux Igamberdiev, a full-stack developer in Tashkent.',
     start_url: '/',
     display: 'standalone',
     background_color: '#FFFFFF',
