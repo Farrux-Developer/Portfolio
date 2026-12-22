@@ -2,6 +2,7 @@
   "name": "farrux-portfolio",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "bun@1.4.5",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -9,6 +10,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test:unit": "vitest run",
+    "check": "bun run typecheck && bun run lint && bun run test:unit",
     "clean": "next clean"
   },
   "dependencies": {
