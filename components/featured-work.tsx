@@ -27,10 +27,12 @@ export async function FeaturedWork() {
         <SectionHeading id="work-heading" lead={t('subheading')}>
           {t.rich('heading', richText)}
         </SectionHeading>
-        <ButtonLink href="/work" variant="secondary">
-          {t('viewAll')}
-          <MovingIcon icon={ArrowRight} />
-        </ButtonLink>
+        <div data-reveal="rise" style={{ '--order': 2 }}>
+          <ButtonLink href="/work" variant="secondary">
+            {t('viewAll')}
+            <MovingIcon icon={ArrowRight} />
+          </ButtonLink>
+        </div>
       </div>
 
       <div className="mt-16 space-y-24 sm:mt-24 lg:space-y-40">
@@ -58,7 +60,10 @@ async function FeaturedProject({
 
   return (
     <article className="grid items-center gap-x-14 gap-y-10 lg:grid-cols-12 xl:gap-x-20">
-      <div className={cn('lg:col-span-7', !screensFirst && 'lg:order-2')}>
+      <div
+        data-reveal="draw"
+        className={cn('lg:col-span-7', !screensFirst && 'lg:order-2')}
+      >
         <Dimension width={DESKTOP.width} className="mb-3" />
         <div className="relative">
           <DesktopFrame address={addressOf(project.liveUrl)}>
@@ -82,7 +87,7 @@ async function FeaturedProject({
         </div>
       </div>
 
-      <div className="lg:col-span-5">
+      <div data-reveal="group" className="lg:col-span-5">
         <h3 className="text-title font-bold text-ink">
           <Link href={`/work/${project.slug}`} className="underline-draw">
             {project.title}

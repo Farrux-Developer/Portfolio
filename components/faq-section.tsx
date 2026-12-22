@@ -16,12 +16,9 @@ export async function FaqSection() {
         <SectionHeading id="faq-heading" className="lg:col-span-5">
           {t.rich('heading', richText)}
         </SectionHeading>
-        <div className="lg:col-span-7">
+        <div data-reveal="rules" className="ruled lg:col-span-7">
           {items.map((item) => (
-            <details
-              key={item.q}
-              className="group border-t border-line-strong last:border-b"
-            >
+            <details key={item.q} className="group">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg font-semibold text-ink [&::-webkit-details-marker]:hidden">
                 {item.q}
                 <Plus

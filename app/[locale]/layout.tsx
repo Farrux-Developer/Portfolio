@@ -11,6 +11,7 @@ import { siteConfig } from '@/config';
 import { getCanonicalSiteUrl } from '@/lib/env';
 import { toLocale, type LocalePageProps } from '@/lib/locale';
 import { buildCanonicalAlternates } from '@/lib/seo';
+import { MotionRoot, MotionScript } from '@/components/motion/motion-root';
 import { ThemeProvider } from '@/components/theme-provider';
 import { ScrollProgress } from '@/components/scroll-progress';
 import { Navbar } from '@/components/navbar';
@@ -90,9 +91,13 @@ export default async function LocaleLayout({
       suppressHydrationWarning
       className={fontVariables}
     >
+      <head>
+        <MotionScript />
+      </head>
       <body className="min-h-screen bg-paper text-ink selection:bg-ink selection:text-paper">
         <NextIntlClientProvider locale={locale} messages={{ nav, command }}>
           <ThemeProvider>
+            <MotionRoot />
             <ScrollProgress />
             <a
               href="#main-content"

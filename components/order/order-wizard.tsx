@@ -238,7 +238,7 @@ export function OrderWizard({ showPrices, turnstileSiteKey }: OrderWizardProps) 
         </div>
 
         {draft.step === 1 && (
-          <fieldset className="space-y-3">
+          <fieldset data-reveal="group" data-shown className="space-y-3">
             <legend className="sr-only">{t('steps.1.title')}</legend>
             {PROJECT_TYPES.map((type) => (
               <Option
@@ -255,7 +255,7 @@ export function OrderWizard({ showPrices, turnstileSiteKey }: OrderWizardProps) 
         )}
 
         {draft.step === 2 && (
-          <fieldset className="space-y-3">
+          <fieldset data-reveal="group" data-shown className="space-y-3">
             <legend className="sr-only">{t('steps.2.title')}</legend>
             {DESIGN_TIERS.map((tier) => (
               <Option
@@ -272,7 +272,7 @@ export function OrderWizard({ showPrices, turnstileSiteKey }: OrderWizardProps) 
         )}
 
         {draft.step === 3 && (
-          <fieldset className="grid gap-3 sm:grid-cols-2">
+          <fieldset data-reveal="group" data-shown className="grid gap-3 sm:grid-cols-2">
             <legend className="sr-only">{t('steps.3.title')}</legend>
             {INTEGRATIONS.map((id) => (
               <Option
@@ -288,7 +288,7 @@ export function OrderWizard({ showPrices, turnstileSiteKey }: OrderWizardProps) 
         )}
 
         {draft.step === 4 && (
-          <div className="space-y-8">
+          <div data-reveal="group" data-shown className="space-y-8">
             <fieldset>
               <legend className="mb-3 text-sm font-semibold">{t('form.timeline')}</legend>
               <div className="grid gap-3 sm:grid-cols-3">
@@ -324,7 +324,7 @@ export function OrderWizard({ showPrices, turnstileSiteKey }: OrderWizardProps) 
         )}
 
         {draft.step === LAST_STEP && (
-          <div className="space-y-5">
+          <div data-reveal="group" data-shown className="space-y-5">
             {/* People never see this field. Bots fill it in, and their orders are refused. */}
             <div className="hidden" aria-hidden="true">
               <label htmlFor="websiteUrl">Website URL</label>

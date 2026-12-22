@@ -8,9 +8,12 @@ export async function FactsStrip() {
 
   return (
     <Section tone="sheet" aria-label={t('label')}>
-      <dl className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4 lg:gap-x-10">
+      <dl
+        data-reveal="rules"
+        className="ruled ruled-top grid grid-cols-2 gap-x-6 gap-y-10 [--rule:var(--ink)] lg:grid-cols-4 lg:gap-x-10"
+      >
         {items.map(({ value, label }) => (
-          <div key={label} className="flex flex-col-reverse justify-end border-t border-ink pt-4">
+          <div key={label} className="flex flex-col-reverse justify-end pt-4">
             <dt className="mt-1.5 max-w-[26ch] text-sm leading-snug text-soft">
               {label}
             </dt>
@@ -21,12 +24,17 @@ export async function FactsStrip() {
         ))}
       </dl>
 
-      <h2 className="mt-20 text-base font-semibold text-ink sm:mt-28">
+      <h2 data-reveal="rise" className="mt-20 text-base font-semibold text-ink sm:mt-28">
         {t('stackLabel')}
       </h2>
-      <ul className="stack-list mt-5 text-title font-medium text-ink">
+      <ul
+        data-reveal="lines"
+        className="stack-list mt-5 text-title font-medium text-ink"
+      >
         {siteConfig.stack.map((name) => (
-          <li key={name}>{name}</li>
+          <li key={name} className="word">
+            <span>{name}</span>
+          </li>
         ))}
       </ul>
     </Section>

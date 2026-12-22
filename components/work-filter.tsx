@@ -38,8 +38,10 @@ export function WorkFilter({ label, allLabel, items }: WorkFilterProps) {
       </div>
 
       <ul className="mt-12 grid gap-x-10 gap-y-20 md:grid-cols-2">
-        {visible.map(({ slug, card }) => (
-          <li key={slug}>{card}</li>
+        {visible.map(({ slug, card }, index) => (
+          <li key={slug} data-reveal="rise" data-shown={index < 2 || undefined}>
+            {card}
+          </li>
         ))}
       </ul>
     </>

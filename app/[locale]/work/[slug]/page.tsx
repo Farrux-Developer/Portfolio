@@ -100,7 +100,7 @@ export default async function WorkCasePage({ params }: WorkCasePageProps) {
 
       <Section tone="sheet" aria-label={t('screensLabel')}>
         <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-14">
-          <div>
+          <div data-reveal="draw">
             <Dimension width={DESKTOP.width} className="mb-3" />
             <DesktopFrame address={addressOf(project.liveUrl)}>
               <div className="relative aspect-[16/10]">
@@ -114,7 +114,7 @@ export default async function WorkCasePage({ params }: WorkCasePageProps) {
               </div>
             </DesktopFrame>
           </div>
-          <div className="mx-auto w-full max-w-[15rem] lg:max-w-none">
+          <div data-reveal="draw" className="mx-auto w-full max-w-[15rem] lg:max-w-none">
             <Dimension width={PHONE.width} className="mb-3" />
             <PhoneFrame>
               <Screenshot
@@ -129,9 +129,12 @@ export default async function WorkCasePage({ params }: WorkCasePageProps) {
       </Section>
 
       <Section>
-        <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
+        <div
+          data-reveal="rules"
+          className="ruled ruled-top grid gap-14 [--rule:var(--ink)] lg:grid-cols-2 lg:gap-20"
+        >
           {(['problem', 'solution'] as const).map((part) => (
-            <div key={part} className="border-t border-ink pt-6">
+            <div key={part} className="pt-6">
               <h2 className="text-heading font-bold text-ink">
                 {t(`${part}Label`)}
               </h2>
@@ -144,29 +147,27 @@ export default async function WorkCasePage({ params }: WorkCasePageProps) {
 
         <div className="mt-24 grid gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <h2 className="text-heading font-bold text-ink">
+            <h2 data-reveal="rise" className="text-heading font-bold text-ink">
               {t('architectureLabel')}
             </h2>
-            <ul className="mt-6">
+            <ul data-reveal="rules" className="ruled ruled-top mt-6">
               {highlights.map((item) => (
-                <li
-                  key={item}
-                  className="border-t border-line py-4 leading-relaxed text-soft"
-                >
-                  {item}
+                <li key={item}>
+                  <p className="py-4 leading-relaxed text-soft">{item}</p>
                 </li>
               ))}
             </ul>
-            <h2 className="mt-8 text-heading font-bold text-ink">
-              {t('stackLabel')}
-            </h2>
-            <p className="mt-3 font-mono text-sm leading-relaxed text-soft">
-              {project.techStack.join(', ')}
-            </p>
+            <div data-reveal="rise">
+              <h2 className="mt-8 text-heading font-bold text-ink">{t('stackLabel')}</h2>
+              <p className="mt-3 font-mono text-sm leading-relaxed text-soft">
+                {project.techStack.join(', ')}
+              </p>
+            </div>
           </div>
 
           <div
             data-tone="ink"
+            data-reveal="rise"
             className="self-start overflow-hidden rounded-3xl border border-line bg-paper text-ink shadow-raised lg:col-span-7"
           >
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line px-6 py-4 sm:px-8">

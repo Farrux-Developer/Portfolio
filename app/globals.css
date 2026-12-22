@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./motion.css";
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Cyrillic companion for Plus Jakarta Sans. The range keeps Latin text on Jakarta. */
@@ -130,9 +131,18 @@
     outline-offset: 3px;
   }
 
+  /* Hover effects still change colour, but nothing moves. */
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
+    }
+
+    *,
+    ::before,
+    ::after,
+    ::details-content {
+      transition-duration: 0s !important;
+      animation: none !important;
     }
   }
 }
@@ -205,6 +215,33 @@
   &.is-active::after {
     transform: none;
     transform-origin: left;
+  }
+}
+
+/* A list whose rules are elements, so they can draw themselves. */
+@utility ruled {
+  & > * {
+    position: relative;
+  }
+
+  & > *::before,
+  & > *:last-child::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
+    height: 1px;
+    background: var(--rule, var(--line-strong));
+    transform-origin: left;
+  }
+
+  & > *:last-child::after {
+    top: auto;
+    bottom: 0;
+  }
+
+  &.ruled-top > *:last-child::after {
+    content: none;
   }
 }
 

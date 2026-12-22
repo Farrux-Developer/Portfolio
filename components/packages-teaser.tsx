@@ -24,7 +24,10 @@ export async function PackagesTeaser() {
           <PackagesGridClient />
         </NextIntlClientProvider>
       ) : (
-        <div className="mt-12 grid gap-5 sm:mt-16 lg:grid-cols-3">
+        <div
+          data-reveal="group"
+          className="mt-12 grid gap-5 sm:mt-16 lg:grid-cols-3"
+        >
           {PRICING_CONFIG.packages.slice(0, 3).map((pkg) => (
             <PackageCard
               key={pkg.id}

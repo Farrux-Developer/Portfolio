@@ -63,15 +63,12 @@ export default async function AboutPage({ params }: LocalePageProps) {
             <ExperienceList headingAs="h2" />
           </div>
           <div className="lg:col-span-5">
-            <h2 className="text-base font-semibold text-soft">
+            <h2 data-reveal="rise" className="text-base font-semibold text-soft">
               {t('focusTitle')}
             </h2>
-            <dl className="mt-5">
+            <dl data-reveal="rules" className="ruled mt-5">
               {details.map(({ label, text }) => (
-                <div
-                  key={label}
-                  className="border-t border-line-strong py-7 last:border-b"
-                >
+                <div key={label} className="py-7">
                   <dt className="font-bold text-ink">{label}</dt>
                   <dd className="mt-2 leading-relaxed text-soft">{text}</dd>
                 </div>

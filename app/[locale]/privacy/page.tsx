@@ -27,12 +27,9 @@ export default async function PrivacyPage({ params }: LocalePageProps) {
     <>
       <PageHeader title={t('heading')} lead={t('updated')} />
       <Section tone="sheet" className="pb-28 sm:pb-36">
-        <div className="max-w-3xl">
+        <div data-reveal="rules" data-shown className="ruled max-w-3xl">
           {sections.map((section) => (
-            <section
-              key={section.title}
-              className="border-t border-line-strong py-8 last:border-b"
-            >
+            <section key={section.title} className="py-8">
               <h2 className="text-heading font-bold text-ink">{section.title}</h2>
               <p className="mt-3 leading-relaxed text-soft">{section.body}</p>
             </section>

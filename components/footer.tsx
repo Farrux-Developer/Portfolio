@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
+import { RisingHeading } from '@/components/motion/rising-heading';
 import { ButtonLink } from '@/components/ui/button';
 import { MovingIcon } from '@/components/ui/moving-icon';
 import { siteConfig } from '@/config';
@@ -66,11 +67,21 @@ async function Contact() {
       className="grid grid-cols-1 gap-14 pt-20 pb-20 sm:pt-28 sm:pb-28 lg:grid-cols-12 lg:gap-16"
     >
       <div className="lg:col-span-6">
-        <h2 id="contact-heading" className="text-title font-bold">
+        <RisingHeading id="contact-heading" className="text-title font-bold">
           {t.rich('heading', richText)}
-        </h2>
-        <p className="mt-6 max-w-[46ch] text-lead text-strong">{t('lead')}</p>
-        <div className="mt-10 border-t border-line pt-6">
+        </RisingHeading>
+        <p
+          data-reveal="rise"
+          style={{ '--order': 2 }}
+          className="mt-6 max-w-[46ch] text-lead text-strong"
+        >
+          {t('lead')}
+        </p>
+        <div
+          data-reveal="rise"
+          style={{ '--order': 3 }}
+          className="mt-10 border-t border-line pt-6"
+        >
           <p className="text-soft">{t('clients')}</p>
           <div className="mt-1 flex flex-wrap gap-x-7">
             <ButtonLink href="/services" variant="quiet">
@@ -85,12 +96,12 @@ async function Contact() {
         </div>
       </div>
 
-      <ul className="lg:col-span-6">
+      <ul data-reveal="rules" className="ruled [--rule:var(--line)] lg:col-span-6">
         {channels.map(({ label, value, href, Icon }) => {
           const isFile = href.endsWith('.pdf');
           const opensNewTab = isFile || href.startsWith('http');
           return (
-            <li key={label} className="border-t border-line last:border-b">
+            <li key={label}>
               <a
                 href={href}
                 {...(opensNewTab && {

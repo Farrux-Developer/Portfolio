@@ -12,15 +12,12 @@ export async function ExperienceList({
 
   return (
     <>
-      <Heading className="text-base font-semibold text-soft">
+      <Heading data-reveal="rise" className="text-base font-semibold text-soft">
         {t('experienceTitle')}
       </Heading>
-      <ul className="mt-5">
+      <ul data-reveal="rules" className="ruled mt-5">
         {items.map((item) => (
-          <li
-            key={item.title}
-            className="border-t border-line-strong py-7 last:border-b"
-          >
+          <li key={item.title} className="py-7">
             <ItemHeading className="text-heading font-bold text-ink">
               {item.title}
             </ItemHeading>

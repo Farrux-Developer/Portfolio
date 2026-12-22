@@ -1,0 +1,125 @@
+/*
+ * Motion: drafted, then built. Lines draw themselves and headings rise out of
+ * their baseline.
+ *
+ * Content only waits out of sight below html[data-motion="on"], which a script
+ * in the layout sets when the visitor accepts motion. With reduced motion, in
+ * print and without JavaScript, everything is simply there.
+ *
+ *   data-reveal="rise"    the element fades and rises
+ *   data-reveal="group"   its children do, one after another
+ *   data-reveal="lines"   a heading rises line by line (components/motion/rising-heading.tsx)
+ *   data-reveal="rules"   list items: the rule draws itself, the content follows
+ *   data-reveal="draw"    the dimension lines inside draw themselves
+ *
+ * The observer in components/motion/motion-root.tsx adds data-shown. Elements at
+ * the top of a page carry data-shown from the server, so they start at first paint.
+ */
+
+@keyframes rise {
+  from {
+    opacity: var(--faint-start, 0);
+    transform: translateY(1.75rem);
+  }
+}
+
+@keyframes rise-line {
+  from {
+    transform: translateY(130%);
+  }
+}
+
+@keyframes draw-rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@layer components {
+  .word,
+  .word > span {
+    display: inline-block;
+  }
+
+  /* Order within a group. A longer list shares the last step. */
+  :is([data-reveal="group"], [data-reveal="rules"]) > * {
+    &:nth-child(n + 2) {
+      --order: 1;
+    }
+    &:nth-child(n + 3) {
+      --order: 2;
+    }
+    &:nth-child(n + 4) {
+      --order: 3;
+    }
+    &:nth-child(n + 5) {
+      --order: 4;
+    }
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    html[data-motion="on"] {
+      [data-reveal="rise"]:not([data-shown]),
+      [data-reveal="group"]:not([data-shown]) > *,
+      [data-reveal="rules"]:not([data-shown]) > * > * {
+        opacity: 0;
+      }
+
+      [data-reveal="rise"][data-shown],
+      [data-reveal="group"][data-shown] > *,
+      [data-reveal="rules"][data-shown] > * > * {
+        animation: rise 0.9s var(--ease-settle) calc(var(--order, 0) * 90ms) backwards;
+      }
+
+      /*
+       * "true" comes from the server, so this is the first screen of a page. It has
+       * to be there at once, and until a fade from zero is over, browsers do not
+       * count an element as painted.
+       */
+      :is([data-reveal="rise"], [data-reveal="group"], [data-reveal="rules"])[data-shown="true"] {
+        --faint-start: 0.3;
+      }
+
+      /* Room for italic overhangs at the sides and accents above. */
+      .word {
+        clip-path: inset(-0.2em -0.3em -0.22em);
+      }
+
+      [data-reveal="lines"]:not([data-shown]) .word > span {
+        transform: translateY(130%);
+      }
+
+      [data-reveal="lines"][data-shown] .word > span {
+        animation: rise-line 1s var(--ease-settle)
+          calc(var(--order, 0) * 90ms + var(--line, 0) * 110ms) backwards;
+      }
+
+      /* The slashes between technologies follow their words. */
+      [data-reveal="lines"]:not([data-shown]) .word::after {
+        opacity: 0;
+      }
+
+      [data-reveal="lines"][data-shown] .word::after {
+        animation: appear 0.5s calc(400ms + var(--line, 0) * 110ms) backwards;
+      }
+
+      [data-reveal="rules"]:not([data-shown]) > *::before,
+      [data-reveal="rules"]:not([data-shown]) > *::after,
+      [data-reveal="draw"]:not([data-shown]) .dimension-rule {
+        transform: scaleX(0);
+      }
+
+      [data-reveal="rules"][data-shown] > *::before,
+      [data-reveal="rules"][data-shown] > *::after,
+      [data-reveal="draw"][data-shown] .dimension-rule {
+        animation: draw-rule 1.1s var(--ease-settle) calc(var(--order, 0) * 90ms) backwards;
+      }
+    }
+  }
+}

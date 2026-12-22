@@ -81,25 +81,24 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       <Section tone="sheet" className="pb-28 sm:pb-36">
         <div className="grid gap-16 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
-            <h2 className="text-heading font-bold text-ink">
+            <h2 data-reveal="rise" className="text-heading font-bold text-ink">
               {t('deliverablesLabel')}
             </h2>
-            <ul className="mt-6">
+            <ul data-reveal="rules" className="ruled mt-6">
               {deliverables.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-baseline gap-4 border-t border-line-strong py-5 leading-relaxed text-ink last:border-b"
-                >
-                  <Check
-                    aria-hidden="true"
-                    className="size-4 shrink-0 translate-y-0.5 text-accent"
-                  />
-                  {item}
+                <li key={item}>
+                  <p className="flex items-baseline gap-4 py-5 leading-relaxed text-ink">
+                    <Check
+                      aria-hidden="true"
+                      className="size-4 shrink-0 translate-y-0.5 text-accent"
+                    />
+                    {item}
+                  </p>
                 </li>
               ))}
             </ul>
 
-            <dl className="mt-12 grid gap-10 sm:grid-cols-2">
+            <dl data-reveal="group" className="mt-12 grid gap-10 sm:grid-cols-2">
               <div>
                 <dt className="font-bold text-ink">{t('forWhomLabel')}</dt>
                 <dd className="mt-2 leading-relaxed text-soft">
@@ -116,7 +115,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           </div>
 
           {example && (
-            <aside className="lg:col-span-5">
+            <aside data-reveal="rise" className="lg:col-span-5">
               <h2 className="text-base font-semibold text-soft">
                 {t('matchedCaseLabel')}
               </h2>

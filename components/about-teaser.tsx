@@ -19,7 +19,11 @@ export async function AboutTeaser() {
             <SectionHeading id="about-heading">
               {t.rich('statement', richText)}
             </SectionHeading>
-            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <div
+              data-reveal="rise"
+              style={{ '--order': 3 }}
+              className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3"
+            >
               <ButtonLink href={siteConfig.owner.resumeUrl}>
                 {t('downloadCv')}
                 <MovingIcon icon={Download} to="down" />

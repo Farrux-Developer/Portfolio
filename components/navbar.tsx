@@ -111,7 +111,12 @@ export function Navbar() {
           id="mobile-nav-drawer"
           className="border-t border-line bg-paper px-4 py-4 shadow-raised md:hidden"
         >
-          <nav aria-label="Mobile navigation" className="flex flex-col">
+          <nav
+            aria-label="Mobile navigation"
+            data-reveal="group"
+            data-shown
+            className="flex flex-col"
+          >
             {navItems.map(({ label, href }) => (
               <NavLink
                 key={href}

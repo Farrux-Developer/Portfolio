@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { RisingHeading } from '@/components/motion/rising-heading';
 import { cn } from '@/lib/utils';
 
 type SectionHeadingProps = {
@@ -11,17 +12,25 @@ type SectionHeadingProps = {
 
 export function SectionHeading({
   id,
-  as: Tag = 'h2',
+  as,
   children,
   lead,
   className,
 }: SectionHeadingProps) {
   return (
     <div className={cn('max-w-3xl', className)}>
-      <Tag id={id} className="text-title font-bold text-ink">
+      <RisingHeading as={as} id={id} className="text-title font-bold text-ink">
         {children}
-      </Tag>
-      {lead && <p className="mt-5 max-w-[60ch] text-lead text-soft">{lead}</p>}
+      </RisingHeading>
+      {lead && (
+        <p
+          data-reveal="rise"
+          style={{ '--order': 2 }}
+          className="mt-5 max-w-[60ch] text-lead text-soft"
+        >
+          {lead}
+        </p>
+      )}
     </div>
   );
 }

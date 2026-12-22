@@ -17,7 +17,10 @@ export async function LabGrid() {
         {t.rich('heading', richText)}
       </SectionHeading>
 
-      <div className="mt-12 grid gap-5 sm:mt-16 md:grid-cols-3">
+      <div
+        data-reveal="group"
+        className="mt-12 grid gap-5 sm:mt-16 md:grid-cols-3"
+      >
         {siteConfig.labRepos.map((repo) => (
           <Card as="article" key={repo.slug} className="flex h-full flex-col">
             <h3 className="text-xl font-bold tracking-tight">{repo.title}</h3>

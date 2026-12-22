@@ -26,7 +26,11 @@ export async function ServicesGrid() {
   const t = await getTranslations('services');
 
   return (
-    <div className="grid gap-5 md:grid-cols-6">
+    <div
+      data-reveal="group"
+      data-shown
+      className="grid gap-5 md:grid-cols-6"
+    >
       {siteConfig.services.map((service, index) => {
         const Icon = ICONS[service.iconName];
         return (

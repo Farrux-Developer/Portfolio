@@ -23,7 +23,7 @@ export function MovingIcon({ icon: Icon, to = 'right', className }: MovingIconPr
     <span
       aria-hidden="true"
       className={cn('moving-icon size-4', className)}
-      style={{ '--dx': x, '--dy': y } as React.CSSProperties}
+      style={{ '--dx': x, '--dy': y }}
     >
       <Icon />
       <Icon />

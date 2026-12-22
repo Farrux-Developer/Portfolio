@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { ButtonLink } from '@/components/ui/button';
 import { MovingIcon } from '@/components/ui/moving-icon';
 import { HeroStage } from '@/components/hero-stage';
+import { RisingHeading } from '@/components/motion/rising-heading';
 import { siteConfig } from '@/config';
 import { richText } from '@/lib/rich-text';
 
@@ -20,23 +21,37 @@ export async function HomeHero() {
 
       <div className="shell grid items-center gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12 xl:gap-16">
         <div>
-          <p className="text-base text-soft">
+          <p data-reveal="rise" data-shown className="text-base text-soft">
             <span className="block font-semibold text-ink sm:text-lg">
               {siteConfig.owner.name[locale]}
             </span>
             {t('role')}
           </p>
 
-          <h1
+          <RisingHeading
+            as="h1"
             id="hero-heading"
+            data-shown
             className="mt-6 text-display font-bold text-ink"
           >
             {t.rich('headline', richText)}
-          </h1>
+          </RisingHeading>
 
-          <p className="mt-7 max-w-[54ch] text-lead text-soft">{t('lead')}</p>
+          <p
+            data-reveal="rise"
+            data-shown
+            style={{ '--order': 3 }}
+            className="mt-7 max-w-[54ch] text-lead text-soft"
+          >
+            {t('lead')}
+          </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-x-4 gap-y-3">
+          <div
+            data-reveal="rise"
+            data-shown
+            style={{ '--order': 4 }}
+            className="mt-9 flex flex-wrap items-center gap-x-4 gap-y-3"
+          >
             <ButtonLink href="#work" size="lg">
               {t('seeWork')}
               <MovingIcon icon={ArrowRight} />

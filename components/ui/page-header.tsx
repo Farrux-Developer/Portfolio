@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
+import { RisingHeading } from '@/components/motion/rising-heading';
 import { MovingIcon } from '@/components/ui/moving-icon';
 
 type PageHeaderProps = {
@@ -30,10 +31,32 @@ export function PageHeader({ note, title, lead, back, children }: PageHeaderProp
           </Link>
         )}
         {note && <p className="mb-4 font-mono text-sm text-faint">{note}</p>}
-        <h1 className="max-w-4xl text-display font-bold text-ink">{title}</h1>
-        {lead && <div className="mt-6 max-w-[62ch] text-lead text-soft">{lead}</div>}
+        <RisingHeading
+          as="h1"
+          data-shown
+          className="max-w-4xl text-display font-bold text-ink"
+        >
+          {title}
+        </RisingHeading>
+        {lead && (
+          <div
+            data-reveal="rise"
+            data-shown
+            style={{ '--order': 2 }}
+            className="mt-6 max-w-[62ch] text-lead text-soft"
+          >
+            {lead}
+          </div>
+        )}
         {children && (
-          <div className="mt-9 flex flex-wrap items-center gap-3">{children}</div>
+          <div
+            data-reveal="rise"
+            data-shown
+            style={{ '--order': 3 }}
+            className="mt-9 flex flex-wrap items-center gap-3"
+          >
+            {children}
+          </div>
         )}
       </div>
     </header>

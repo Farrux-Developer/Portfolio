@@ -19,7 +19,7 @@ export async function HeroStage() {
   const t = await getTranslations('hero.stage');
 
   return (
-    <figure>
+    <figure data-reveal="draw" data-shown>
       <Dimension width={DESKTOP.width} className="mb-3" />
       <div className="relative">
         <DesktopFrame address={addressOf(project.liveUrl)}>
